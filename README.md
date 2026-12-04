@@ -148,9 +148,13 @@ n'en change pas le fond. La recette est réutilisable hors `Card` via les export
 `UseRefractionFilterResult`, `CanopRefractionSupport`. La carte de déplacement n'est calculée que
 sur la bande du biseau, une fois par frame au redimensionnement, et partagée entre surfaces de même
 géométrie ; le `url(#id)` propre à chaque surface passe en `style` inline pour que le `sx` reste
-commun à toutes les cartes. Pour détacher une action
-secondaire mais désirable, `IconActionButton variant="accent"` : fond `accent.main`, glyphe
-`accent.contrastText`, même rendu dans les deux thèmes (#88).
+commun à toutes les cartes.
+
+`StatCard variant="frosted"` est posée sur une `Card variant="frosted"` aux réglages par défaut :
+même verre, même rayon, même marge intérieure ; seul le contenu diffère.
+
+Pour détacher une action secondaire mais désirable, `IconActionButton variant="accent"` : fond
+`accent.main`, glyphe `accent.contrastText`, même rendu dans les deux thèmes (#88).
 
 ```tsx
 <CanopyBackground>

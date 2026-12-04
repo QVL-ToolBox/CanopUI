@@ -6,6 +6,7 @@ import { hoverOrKeyboardFocus } from "../../interaction";
 import { squircleClipPath } from "../../squircle";
 import { SQUIRCLE_CLIP_VAR } from "../../squircle/squircleSx";
 import { glowFilter, useNeonGlow } from "../../theme/neonGlow";
+import { singleLineEllipsis } from "../_shared/truncation";
 import { Icon } from "../Icon";
 import { SlidingIndicator } from "../SlidingIndicator";
 import { SegmentedControlBadge } from "./SegmentedControlBadge";
@@ -65,9 +66,9 @@ export function SegmentedControlOption<T extends string>({
       sx={{
         position: "relative",
         [SQUIRCLE_CLIP_VAR]: squircleClipPath(indicatorRadius),
-        flex: fullWidth ? 1 : "0 0 auto",
+        flex: fullWidth ? 1 : "0 1 auto",
         minHeight,
-        minWidth: iconOnly ? minHeight : undefined,
+        minWidth: iconOnly ? minHeight : 0,
         paddingX: padding.x,
         paddingY: padding.y,
         color: selected
@@ -94,6 +95,8 @@ export function SegmentedControlOption<T extends string>({
           justifyContent: "center",
           position: "relative",
           zIndex: 1,
+          minWidth: 0,
+          maxWidth: "100%",
         }}
       >
         {option.icon ? (
@@ -107,10 +110,11 @@ export function SegmentedControlOption<T extends string>({
         {iconOnly ? null : (
           <Typography
             component="span"
+            title={option.label}
             sx={{
               fontFamily: tokens.typography.fontFamily,
               ...tokens.typography.app.label,
-              whiteSpace: "nowrap",
+              ...singleLineEllipsis,
             }}
           >
             {option.label}

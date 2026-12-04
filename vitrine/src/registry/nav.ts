@@ -412,6 +412,14 @@ const dataDisplayCategory: NavCategory = {
       },
     },
     {
+      path: "/components/bar-chart",
+      title: same("BarChart"),
+      description: {
+        fr: "Graphique à barres avec barre maximale mise en avant et valeurs au survol.",
+        en: "Bar chart with the highest bar highlighted and values on hover.",
+      },
+    },
+    {
       path: "/components/thermometer",
       title: same("Thermometer"),
       description: {

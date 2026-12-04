@@ -273,7 +273,12 @@ export {
   type CanopBadgePlacement,
   type CanopBadgeVariant,
 } from "./Badge";
-export { StatCard, type CanopStatCardProps } from "./StatCard";
+export {
+  StatCard,
+  type CanopStatCardProps,
+  type CanopStatCardTrend,
+  type CanopStatCardVariant,
+} from "./StatCard";
 export { Separator, type CanopSeparatorProps, type CanopSeparatorVariant } from "./Separator";
 export { SettingsMenu, type CanopSettingsMenuProps } from "./SettingsMenu";
 export {
@@ -363,6 +368,17 @@ export {
   type CanopQuickAddProps,
 } from "./QuickAdd";
 export { BulletList, type CanopBulletListItem, type CanopBulletListProps } from "./BulletList";
+export {
+  BarChart,
+  useBarChart,
+  type CanopBarChartBar,
+  type CanopBarChartBarView,
+  type CanopBarChartColor,
+  type CanopBarChartProps,
+  type CanopBarChartValueLane,
+  type UseBarChartParams,
+  type UseBarChartResult,
+} from "./BarChart";
 export {
   Donut,
   type CanopDonutProps,

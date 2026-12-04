@@ -41,6 +41,13 @@ const forgeCode = `<Icon name="gitBranch" size="lg" />
 <Icon name="pullRequest" variant="solid" size="lg" />
 <Icon name="pipeline" variant="solid" size="lg" />`;
 
+const volumeIcons = ["keg", "bathtub"] as const;
+
+const volumeCode = `<Icon name="keg" size="lg" />
+<Icon name="bathtub" size="lg" />
+<Icon name="keg" variant="solid" size="lg" />
+<Icon name="bathtub" variant="solid" size="lg" />`;
+
 const fr = {
   intro:
     "Jeu d'icônes SVG CanopUI. Deux variantes de tracé, cinq tailles calées sur le rem et neuf couleurs sémantiques du thème, avec une gestion native de l'accessibilité.",
@@ -74,6 +81,12 @@ const fr = {
       demoTitle: "Branche, commit, pull request, pipeline",
       demoDescription:
         "Quatre icônes pour les écrans de dépôts et d'intégration continue, dessinées sur la même grille de 24 et le même trait de 1,5 que le reste du jeu. La variante solid remplit les nœuds.",
+    },
+    volume: {
+      title: "Volumes",
+      demoTitle: "Fût et baignoire",
+      demoDescription:
+        "Deux contenants pour exprimer un volume en équivalences : un fût cerclé et une baignoire sur pieds, sur la même grille de 24 et le même trait de 1,5, terminaisons arrondies. En solid, le fût est plein et ses cercles deviennent des fentes, la cuve de la baignoire est pleine.",
     },
     gallery: {
       title: "Galerie complète",
@@ -127,6 +140,12 @@ const en: typeof fr = {
       demoTitle: "Branch, commit, pull request, pipeline",
       demoDescription:
         "Four icons for repository and continuous integration screens, drawn on the same 24 grid and the same 1.5 stroke as the rest of the set. The solid variant fills the nodes.",
+    },
+    volume: {
+      title: "Volumes",
+      demoTitle: "Keg and bathtub",
+      demoDescription:
+        "Two containers to express a volume as equivalents: a hooped keg and a clawfoot bathtub, on the same 24 grid and the same 1.5 stroke, with round caps. In solid, the keg is filled and its hoops become slits, the bathtub basin is filled.",
     },
     gallery: {
       title: "Full gallery",
@@ -254,6 +273,20 @@ export default function IconDoc() {
             <Icon key={name} name={name} size="lg" />
           ))}
           {forgeIcons.map((name) => (
+            <Icon key={`${name}-solid`} name={name} variant="solid" size="lg" />
+          ))}
+        </DemoCard>
+      </DocSection>
+      <DocSection title={t.sections.volume.title}>
+        <DemoCard
+          title={t.sections.volume.demoTitle}
+          description={t.sections.volume.demoDescription}
+          code={volumeCode}
+        >
+          {volumeIcons.map((name) => (
+            <Icon key={name} name={name} size="lg" />
+          ))}
+          {volumeIcons.map((name) => (
             <Icon key={`${name}-solid`} name={name} variant="solid" size="lg" />
           ))}
         </DemoCard>

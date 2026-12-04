@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { useState } from "react";
 import {
   SegmentedControl,
@@ -31,6 +32,16 @@ function ViewSwitch() {
 
 const sizesCode = `<SegmentedControl size="small" options={options} value={value} onChange={setValue} ariaLabel="Période" />
 <SegmentedControl size="medium" options={options} value={value} onChange={setValue} ariaLabel="Période" />`;
+
+const longLabelsCode = `const options = [
+  { value: "all", label: "Depuis le début" },
+  { value: "week", label: "Cette semaine" },
+  { value: "month", label: "Ce mois-ci" },
+];
+
+<Box sx={{ maxWidth: "20rem" }}>
+  <SegmentedControl fullWidth options={options} value={value} onChange={setValue} ariaLabel="Période" />
+</Box>`;
 
 const fullWidthCode = `<SegmentedControl
   fullWidth
@@ -177,6 +188,42 @@ function BadgeDemo() {
   );
 }
 
+const longLabelOptions: CanopSegmentedControlOption[] = [
+  { value: "all", label: "Depuis le début" },
+  { value: "week", label: "Cette semaine" },
+  { value: "month", label: "Ce mois-ci" },
+];
+
+const narrowFrameSx = { width: "100%", maxWidth: "20rem" } as const;
+
+const narrowerFrameSx = { width: "100%", maxWidth: "15rem" } as const;
+
+function LongLabelsDemo() {
+  const [value, setValue] = useState("all");
+  return (
+    <>
+      <Box sx={narrowFrameSx}>
+        <SegmentedControl
+          fullWidth
+          options={longLabelOptions}
+          value={value}
+          onChange={setValue}
+          ariaLabel="Période, pleine largeur sur 20rem"
+        />
+      </Box>
+      <Box sx={narrowerFrameSx}>
+        <SegmentedControl
+          size="small"
+          options={longLabelOptions}
+          value={value}
+          onChange={setValue}
+          ariaLabel="Période, largeur naturelle sur 15rem"
+        />
+      </Box>
+    </>
+  );
+}
+
 function FullWidthDemo() {
   const [value, setValue] = useState("all");
   return (
@@ -199,6 +246,7 @@ const fr = {
     iconOnly: "Icônes seules",
     badges: "Badges",
     fullWidth: "Pleine largeur",
+    longLabels: "Libellés longs",
     api: "API",
     optionApi: "Champs d'une option",
   },
@@ -218,6 +266,9 @@ const fr = {
     fullWidthTitle: "fullWidth",
     fullWidthDescription:
       "Étire le sélecteur sur toute la largeur, chaque segment occupant une part égale.",
+    longLabelsTitle: "Conteneur étroit",
+    longLabelsDescription:
+      "Un libellé ne sort jamais de son segment ni du contrôle : quand la place manque, les segments rétrécissent et le texte se tronque sur une ligne avec des points de suspension. Le libellé complet reste le nom accessible du segment et s'affiche en infobulle native au survol. Quand le texte tient, rien ne change. Ici, pleine largeur sur 20rem (320 px), puis largeur naturelle en small sur 15rem.",
   },
   optionProps: {
     value: "Valeur de l'option, transmise à onChange.",
@@ -251,6 +302,7 @@ const en: typeof fr = {
     iconOnly: "Icons only",
     badges: "Badges",
     fullWidth: "Full width",
+    longLabels: "Long labels",
     api: "API",
     optionApi: "Option fields",
   },
@@ -269,6 +321,9 @@ const en: typeof fr = {
     fullWidthTitle: "fullWidth",
     fullWidthDescription:
       "Stretches the control to the full width, each segment taking an equal share.",
+    longLabelsTitle: "Narrow container",
+    longLabelsDescription:
+      "A label never spills out of its segment or of the control: when space runs short, segments shrink and the text is truncated on one line with an ellipsis. The full label stays the accessible name of the segment and shows as a native tooltip on hover. When the text fits, nothing changes. Here, full width within 20rem (320 px), then natural width in small within 15rem.",
   },
   optionProps: {
     value: "Option value, passed to onChange.",
@@ -386,6 +441,16 @@ export default function SegmentedControlDoc() {
           align="stretch"
         >
           <FullWidthDemo />
+        </DemoCard>
+      </DocSection>
+      <DocSection title={t.sections.longLabels}>
+        <DemoCard
+          title={t.demos.longLabelsTitle}
+          description={t.demos.longLabelsDescription}
+          code={longLabelsCode}
+          align="start"
+        >
+          <LongLabelsDemo />
         </DemoCard>
       </DocSection>
       <DocSection title={t.sections.api}>

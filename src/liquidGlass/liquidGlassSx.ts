@@ -17,6 +17,8 @@ const INNER_SHADOW_SPREAD = "2rem";
 const INNER_SHADOW_SOFTNESS = "0.375rem";
 const INNER_SHADOW_FALL = "translate(-0.5rem, -0.75rem)";
 
+const OVERFLOW_AS_INK_ONLY = "layout";
+
 function share(color: string, percent: number): string {
   const bounded = Math.min(100, Math.max(0, Number(percent.toFixed(2))));
   return `color-mix(in srgb, ${color} ${bounded}%, transparent)`;
@@ -103,6 +105,7 @@ export function liquidGlassLayersSx(
     inset: 0,
     zIndex: -1,
     pointerEvents: "none",
+    contain: OVERFLOW_AS_INK_ONLY,
     clipPath: `var(${SQUIRCLE_CLIP_VAR})`,
     ...(specular > 0
       ? {

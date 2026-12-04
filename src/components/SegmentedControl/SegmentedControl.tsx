@@ -75,6 +75,8 @@ export function SegmentedControl<T extends string = string>({
           padding: iconOnly ? ICON_ONLY_PADDING : 0.5,
           display: "inline-flex",
           width: fullWidth ? "100%" : "auto",
+          maxWidth: "100%",
+          minWidth: 0,
           ...squircleSurface({
             radius: iconOnly ? iconOnlyRadiusBySize[size] : "var(--canop-radius-lg)",
             shape: iconOnly ? "pill" : undefined,

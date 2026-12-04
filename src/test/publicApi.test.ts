@@ -86,12 +86,14 @@ const motionExports = [
   "motionEasing",
   "Presence",
   "PresenceItem",
+  "useCountUp",
 ];
 
 const componentExports = [
   "AddButton",
   "ApproveButton",
   "Badge",
+  "BarChart",
   "Breadcrumb",
   "BulletList",
   "Button",
@@ -178,6 +180,7 @@ const componentExports = [
   "Toast",
   "Toggle",
   "Toolbar",
+  "useBarChart",
   "useBreadcrumb",
   "useCarousel",
   "useCommandPalette",

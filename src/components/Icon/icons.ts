@@ -247,6 +247,10 @@ import BatOutline from "../../assets/icons/bat-outline.svg?react";
 import BatSolid from "../../assets/icons/bat-solid.svg?react";
 import PowerButtonOutline from "../../assets/icons/power-button-outline.svg?react";
 import PowerButtonSolid from "../../assets/icons/power-button-solid.svg?react";
+import KegOutline from "../../assets/icons/keg-outline.svg?react";
+import KegSolid from "../../assets/icons/keg-solid.svg?react";
+import BathtubOutline from "../../assets/icons/bathtub-outline.svg?react";
+import BathtubSolid from "../../assets/icons/bathtub-solid.svg?react";
 
 export const icons = {
   moon: { outline: MoonOutline, solid: MoonSolid },
@@ -393,6 +397,8 @@ export const icons = {
   pumpkin: { outline: PumpkinOutline, solid: PumpkinSolid },
   bat: { outline: BatOutline, solid: BatSolid },
   power: { outline: PowerButtonOutline, solid: PowerButtonSolid },
+  keg: { outline: KegOutline, solid: KegSolid },
+  bathtub: { outline: BathtubOutline, solid: BathtubSolid },
 } as const;
 
 export type CanopIconName = keyof typeof icons;

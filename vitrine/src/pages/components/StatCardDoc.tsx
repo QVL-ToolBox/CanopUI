@@ -1,4 +1,5 @@
-import { StatCard } from "@canop/ui";
+import Box from "@mui/material/Box";
+import { CanopyBackground, ProgressBar, StatCard, squircleClip, tokens } from "@canop/ui";
 import { DemoCard } from "../../kit/DemoCard";
 import { DocPage } from "../../kit/DocPage";
 import { DocSection } from "../../kit/DocSection";
@@ -45,6 +46,40 @@ const clickableCode = `<StatCard
   ariaLabel="Ouvrir les 12 demandes à traiter"
 />`;
 
+const frostedCode = `<CanopyBackground minHeight="22rem" contentSx={{ padding: tokens.spacing.md }}>
+  <StatCard variant="frosted" label="Bières" value={100} icon="glass" />
+  <StatCard
+    variant="frosted"
+    label="7 derniers jours"
+    value={33}
+    icon="calendar"
+    variation={14}
+    variationLabel="vs les 7 jours d'avant (29)"
+    formatVariation={(variation) => \`\${variation > 0 ? "+" : ""}\${variation} %\`}
+  />
+  <StatCard
+    variant="frosted"
+    label="Série en cours"
+    value={25}
+    unit="jours d'affilée"
+    icon="fire"
+    footer={<ProgressBar value={80} color="accent" label="Objectif du mois" />}
+  />
+</CanopyBackground>`;
+
+const frostedFrameSx = {
+  ...squircleClip(tokens.radius.sm),
+  overflow: "hidden",
+  width: "100%",
+} as const;
+
+const frostedGridSx = {
+  display: "grid",
+  gap: tokens.spacing.md,
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 14rem), 1fr))",
+  width: "100%",
+} as const;
+
 const fr = {
   intro:
     "Carte de métrique pour tableaux de bord. Un libellé, une valeur mise en avant, une variation colorée selon qu'elle est favorable ou non, et une icône teintée. La carte s'anime à l'apparition, sauf préférence de mouvement réduit.",
@@ -53,9 +88,13 @@ const fr = {
     variation: "Variation",
     inverted: "Sens de la variation",
     clickable: "Carte cliquable",
+    frosted: "Verre liquide",
     api: "API",
   },
   demos: {
+    frostedTitle: "variant frosted, compteur, unité et pied",
+    frostedDescription:
+      "La variante frosted pose la carte sur le même verre liquide que Card frosted, sans voile ajouté, pour un fond photo comme CanopyBackground. La pastille d'icône est pleine : dégradé de la couleur vers sa teinte principale et glyphe contrastText en clair (10,6:1 mesuré en accent), verre teinté et glyphe de la couleur en sombre (au moins 4,9:1 en accent) ; accent par défaut. La variation devient une pastille colorée avec une flèche. Une value numérique monte depuis zéro, coupée en mouvement réduit ou avec animated={false} ; le lecteur d'écran lit toujours la valeur finale. unit se pose à côté de la valeur, footer sous la variation. onClick est ignoré dans cette variante.",
     clickableTitle: "onClick et tone info",
     clickableDescription:
       "Avec onClick, la carte devient un bouton : focus clavier, Entrée et Espace, curseur, léger soulèvement au survol (immobile en mouvement réduit). Elle garde son fond de carte stat. Le ton info signale une information à consulter, sans connotation de réussite ni d'alerte.",
@@ -72,7 +111,15 @@ const fr = {
   props: {
     tone: "Teinte la carte entière selon ce que la valeur signifie : un solde prévisionnel positif en vert, négatif en rouge. À distinguer de iconColor, qui n'habille que l'icône, et de variation, qui parle de l'écart et non du niveau.",
     label: "Libellé de la métrique, affiché en capitales discrètes.",
-    value: "Valeur principale mise en avant.",
+    value:
+      "Valeur principale mise en avant. Un nombre est formaté selon la langue et monte depuis zéro avec animated ; une chaîne est affichée telle quelle.",
+    formatValue: "Formatage d'une value numérique, appliqué aussi à chaque étape du compteur.",
+    unit: "Unité affichée à côté de la valeur, en texte secondaire.",
+    formatVariation: "Formatage du texte de la variation. Par défaut : +12.4%.",
+    variant:
+      "stat : carte de métrique sur surface pleine. frosted : verre liquide de Card frosted, pastille d'icône pleine et pastille de variation, pour un fond photo.",
+    footer: "Contenu libre posé sous la variation, par exemple une jauge.",
+    fill: "Étire la carte sur toute la hauteur de sa cellule et pousse la variation et le pied vers le bas.",
     variation: "Delta signé affiché sous la valeur. Masqué si absent.",
     variationLabel: "Texte de contexte affiché à côté de la variation.",
     icon: "Icône CanopUI affichée dans une pastille teintée.",
@@ -93,9 +140,13 @@ const en: typeof fr = {
     variation: "Variation",
     inverted: "Variation direction",
     clickable: "Clickable card",
+    frosted: "Liquid glass",
     api: "API",
   },
   demos: {
+    frostedTitle: "frosted variant, counter, unit and footer",
+    frostedDescription:
+      "The frosted variant lays the card on the same liquid glass as Card frosted, with no added veil, for a photo background such as CanopyBackground. The icon badge is solid: a gradient of the colour towards its main shade with a contrastText glyph in light (10.6:1 measured on accent), a tinted glass with a glyph in the colour in dark (at least 4.9:1 on accent); accent by default. The variation becomes a coloured chip with an arrow. A numeric value counts up from zero, turned off under reduced motion or with animated={false}; screen readers always read the final value. unit sits next to the value, footer below the variation. onClick is ignored in this variant.",
     clickableTitle: "onClick and the info tone",
     clickableDescription:
       "With onClick the card becomes a button: keyboard focus, Enter and Space, pointer cursor, a slight lift on hover (none under reduced motion). It keeps its stat card background. The info tone flags something worth a look, with no success or alert connotation.",
@@ -112,7 +163,15 @@ const en: typeof fr = {
   props: {
     tone: "Tints the whole card according to what the value means: a positive forecast balance in green, a negative one in red. Distinct from iconColor, which only dresses the icon, and from variation, which speaks of the change rather than the level.",
     label: "Metric label, displayed in subtle uppercase.",
-    value: "Highlighted primary value.",
+    value:
+      "Highlighted primary value. A number is formatted for the locale and counts up from zero with animated; a string is shown as is.",
+    formatValue: "Formatting of a numeric value, also applied to every step of the counter.",
+    unit: "Unit shown next to the value, as secondary text.",
+    formatVariation: "Formatting of the variation text. Default: +12.4%.",
+    variant:
+      "stat: metric card on a solid surface. frosted: the Card frosted liquid glass, solid icon badge and variation chip, for a photo background.",
+    footer: "Free content set below the variation, such as a gauge.",
+    fill: "Stretches the card to the full height of its cell and pushes the variation and footer down.",
     variation: "Signed delta displayed below the value. Hidden when absent.",
     variationLabel: "Context text shown next to the variation.",
     icon: "CanopUI icon displayed in a tinted pill.",
@@ -132,14 +191,33 @@ export default function StatCardDoc() {
 
   const propRows: PropRow[] = [
     { name: "label", type: "string", required: true, description: t.props.label },
-    { name: "value", type: "string", required: true, description: t.props.value },
+    { name: "value", type: "string | number", required: true, description: t.props.value },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: t.props.formatValue,
+    },
+    { name: "unit", type: "string", description: t.props.unit },
     { name: "variation", type: "number", description: t.props.variation },
     { name: "variationLabel", type: "string", description: t.props.variationLabel },
+    {
+      name: "formatVariation",
+      type: "(variation: number) => string",
+      description: t.props.formatVariation,
+    },
+    {
+      name: "variant",
+      type: '"stat" | "frosted"',
+      defaultValue: '"stat"',
+      description: t.props.variant,
+    },
+    { name: "footer", type: "ReactNode", description: t.props.footer },
+    { name: "fill", type: "boolean", defaultValue: "false", description: t.props.fill },
     { name: "icon", type: "CanopIconName", description: t.props.icon },
     {
       name: "iconColor",
       type: '"primary" | "secondary" | "accent" | "info" | "success" | "warning" | "error" | "inherit"',
-      defaultValue: '"primary"',
+      defaultValue: '"primary", "accent" en frosted',
       description: t.props.iconColor,
     },
     {
@@ -229,6 +307,41 @@ export default function StatCardDoc() {
             onClick={() => undefined}
             ariaLabel="Ouvrir les 12 demandes à traiter"
           />
+        </DemoCard>
+      </DocSection>
+      <DocSection title={t.sections.frosted}>
+        <DemoCard
+          title={t.demos.frostedTitle}
+          description={t.demos.frostedDescription}
+          code={frostedCode}
+          align="stretch"
+        >
+          <Box sx={frostedFrameSx}>
+            <CanopyBackground minHeight="22rem" contentSx={{ padding: tokens.spacing.md }}>
+              <Box sx={frostedGridSx}>
+                <StatCard variant="frosted" label="Bières" value={100} icon="glass" fill />
+                <StatCard
+                  variant="frosted"
+                  label="7 derniers jours"
+                  value={33}
+                  icon="calendar"
+                  variation={14}
+                  variationLabel="vs les 7 jours d'avant (29)"
+                  formatVariation={(variation) => `${variation > 0 ? "+" : ""}${variation} %`}
+                  fill
+                />
+                <StatCard
+                  variant="frosted"
+                  label="Série en cours"
+                  value={25}
+                  unit="jours d'affilée"
+                  icon="fire"
+                  footer={<ProgressBar value={80} color="accent" label="Objectif du mois" />}
+                  fill
+                />
+              </Box>
+            </CanopyBackground>
+          </Box>
         </DemoCard>
       </DocSection>
       <DocSection title={t.sections.api}>
