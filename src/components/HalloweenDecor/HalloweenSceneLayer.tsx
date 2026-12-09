@@ -2,9 +2,9 @@ import Box from "@mui/material/Box";
 import { HalloweenBackdrop } from "./HalloweenBackdrop";
 import { HalloweenForeground } from "./HalloweenForeground";
 import { HalloweenMidground } from "./HalloweenMidground";
-import { decorLayerSx } from "./halloweenLayerSx";
+import { decorLayerSx } from "../_shared/decorLayerSx";
+import { useDecorLayerPause } from "../_shared/useDecorLayerPause";
 import type { CanopHalloweenDecorScope, HalloweenScene } from "./halloweenSceneTypes";
-import { useHalloweenLayerPause } from "./useHalloweenLayerPause";
 
 interface HalloweenSceneLayerProps {
   scene: HalloweenScene;
@@ -23,7 +23,7 @@ export function HalloweenSceneLayer({
   revealed,
   toneVariables,
 }: HalloweenSceneLayerProps) {
-  const { ref, paused } = useHalloweenLayerPause(tabHidden);
+  const { ref, paused } = useDecorLayerPause(tabHidden);
 
   return (
     <Box

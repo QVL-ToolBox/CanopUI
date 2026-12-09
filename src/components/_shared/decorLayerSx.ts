@@ -1,5 +1,8 @@
-import type { CSSObject } from "@mui/material/styles";
-import type { CanopHalloweenDecorScope } from "./halloweenSceneTypes";
+import type { CSSObject, Theme } from "@mui/material/styles";
+
+export type DecorBudget = "full" | "lite";
+
+export type DecorScope = "container" | "viewport";
 
 const PAUSED_EVERYWHERE: CSSObject = {
   "&, & *": { animationPlayState: "paused !important" },
@@ -17,8 +20,8 @@ export function decorRootSx(behindPageContent: boolean): CSSObject {
   return behindPageContent ? BEHIND_PAGE_CONTENT : DECOR_ROOT;
 }
 
-export interface DecorLayerState {
-  scope: CanopHalloweenDecorScope;
+interface DecorLayerState {
+  scope: DecorScope;
   paused: boolean;
   revealed: boolean;
 }
@@ -44,4 +47,8 @@ export function decorLayerSx({ scope, paused, revealed }: DecorLayerState): CSSO
 
 export function overlayLayerSx(state: DecorLayerState, zIndex: number): CSSObject {
   return { ...decorLayerSx(state), zIndex };
+}
+
+export function decorOverlayZIndex(theme: Theme): number {
+  return theme.zIndex.tooltip + 1;
 }

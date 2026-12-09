@@ -718,6 +718,14 @@ const layoutCategory: NavCategory = {
       },
     },
     {
+      path: "/components/christmas-theme",
+      title: { fr: "Thème de Noël", en: "Christmas theme" },
+      description: {
+        fr: "Saison de Noël : neige, sapins éclairés, bonhomme de neige, guirlande et traîneau.",
+        en: "Christmas season: snow, lit fir trees, a snowman, a string of lights and a sleigh.",
+      },
+    },
+    {
       path: "/components/visually-hidden",
       title: same("VisuallyHidden"),
       description: {

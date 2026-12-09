@@ -1,11 +1,11 @@
-import { useInView } from "../_shared/useInView";
+import { useInView } from "./useInView";
 
-interface HalloweenLayerPause {
+interface DecorLayerPause {
   ref: (node: HTMLDivElement | null) => void;
   paused: boolean;
 }
 
-export function useHalloweenLayerPause(tabHidden: boolean): HalloweenLayerPause {
+export function useDecorLayerPause(tabHidden: boolean): DecorLayerPause {
   const { ref, inView } = useInView<HTMLDivElement>({ once: false, amount: 0 });
   return { ref, paused: tabHidden || !inView };
 }

@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-export type VitrineSeasonChoice = "auto" | "halloween" | "off";
+export type VitrineSeasonChoice = "auto" | "halloween" | "christmas" | "off";
 
 export interface VitrineSeasonValue {
   choice: VitrineSeasonChoice;

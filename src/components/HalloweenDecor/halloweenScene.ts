@@ -7,9 +7,9 @@ import {
   graveGhost,
   pumpkinPatch,
 } from "./halloweenSceneData";
+import type { DecorBudget } from "../_shared/decorLayerSx";
 import type {
   CanopHalloweenDecorDensity,
-  HalloweenDecorBudget,
   HalloweenDepth,
   HalloweenFireflySpec,
   HalloweenGhostSpec,
@@ -38,10 +38,7 @@ interface HalloweenCounts {
   witchCycle: number;
 }
 
-const densityCounts: Record<
-  CanopHalloweenDecorDensity,
-  Record<HalloweenDecorBudget, HalloweenCounts>
-> = {
+const densityCounts: Record<CanopHalloweenDecorDensity, Record<DecorBudget, HalloweenCounts>> = {
   low: {
     full: {
       stars: 16,
@@ -183,7 +180,7 @@ function generate<T>(count: number, build: (index: number) => T): T[] {
 
 export function halloweenScene(
   density: CanopHalloweenDecorDensity,
-  budget: HalloweenDecorBudget,
+  budget: DecorBudget,
 ): HalloweenScene {
   const counts = densityCounts[density][budget];
   return {

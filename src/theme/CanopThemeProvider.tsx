@@ -1,9 +1,9 @@
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
-import { SeasonalDecorContext } from "../components/HalloweenDecor/SeasonalDecorContext";
-import { LazyHalloweenSeasonBackdrop } from "../components/_shared/LazyHalloweenSeasonBackdrop";
-import { LazyHalloweenSeasonOverlay } from "../components/_shared/LazyHalloweenSeasonOverlay";
+import { LazySeasonBackdrop } from "../components/_shared/LazySeasonBackdrop";
+import { LazySeasonOverlay } from "../components/_shared/LazySeasonOverlay";
+import { SeasonalDecorContext } from "../components/_shared/SeasonalDecorContext";
 import {
   canopTheme,
   createCanopTheme,
@@ -55,7 +55,10 @@ export function CanopThemeProvider({
   children,
 }: CanopThemeProviderProps) {
   const season = useResolvedSeason(requestedSeason);
-  const seasonalDecorState = useSeasonalDecor(season, seasonalDecor);
+  const { contextValue, overlaySeason, fallbackBackdropSeason } = useSeasonalDecor(
+    season,
+    seasonalDecor,
+  );
   const isControlled = controlledMode !== undefined;
 
   const [preference, setPreference] = useState<CanopThemePreference>(() =>
@@ -106,13 +109,13 @@ export function CanopThemeProvider({
     <CanopThemeContext.Provider value={ctx}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        {seasonalDecorState.rendersFallbackBackdrop ? (
-          <LazyHalloweenSeasonBackdrop behindPageContent />
+        {fallbackBackdropSeason ? (
+          <LazySeasonBackdrop season={fallbackBackdropSeason} behindPageContent />
         ) : null}
-        <SeasonalDecorContext.Provider value={seasonalDecorState.contextValue}>
+        <SeasonalDecorContext.Provider value={contextValue}>
           {children}
         </SeasonalDecorContext.Provider>
-        {seasonalDecorState.rendersOverlay ? <LazyHalloweenSeasonOverlay /> : null}
+        {overlaySeason ? <LazySeasonOverlay season={overlaySeason} /> : null}
       </ThemeProvider>
     </CanopThemeContext.Provider>
   );

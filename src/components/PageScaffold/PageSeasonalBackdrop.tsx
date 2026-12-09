@@ -1,7 +1,9 @@
-import { useSeasonalBackdropHost } from "../HalloweenDecor/useSeasonalBackdropHost";
-import { LazyHalloweenSeasonBackdrop } from "../_shared/LazyHalloweenSeasonBackdrop";
+import { LazySeasonBackdrop } from "../_shared/LazySeasonBackdrop";
+import { useSeasonalBackdropHost } from "../_shared/useSeasonalBackdropHost";
 
 export function PageSeasonalBackdrop() {
-  const hostsBackdrop = useSeasonalBackdropHost();
-  return hostsBackdrop ? <LazyHalloweenSeasonBackdrop behindPageContent={false} /> : null;
+  const hostedSeason = useSeasonalBackdropHost();
+  return hostedSeason ? (
+    <LazySeasonBackdrop season={hostedSeason} behindPageContent={false} />
+  ) : null;
 }

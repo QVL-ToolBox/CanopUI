@@ -6,9 +6,9 @@ import {
   mockMatchMedia,
   preparerDecorDeterministe,
   quitterDecor,
-  renderDecor,
   runningAnimations,
-} from "../../../test/halloweenDecorTestKit";
+} from "../../../test/seasonDecorTestKit";
+import { renderDecor } from "./renderHalloweenDecor";
 
 const halloweenIcons = ["ghost", "pumpkin", "bat"] as const;
 

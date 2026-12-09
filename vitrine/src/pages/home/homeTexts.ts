@@ -77,7 +77,7 @@ const fr: HomeTexts = {
       season: {
         title: "Thème saisonnier",
         description:
-          "Une palette et un décor d'Halloween qui s'invitent à la bonne période, puis s'effacent.",
+          "Des palettes et des décors d'Halloween puis de Noël qui s'invitent à la bonne période, puis s'effacent.",
       },
       typed: {
         title: "TypeScript strict",
@@ -135,7 +135,7 @@ const en: HomeTexts = {
       season: {
         title: "Seasonal theme",
         description:
-          "A Halloween palette and decor that show up at the right time, then fade away.",
+          "Halloween, then Christmas palettes and decors that show up at the right time, then fade away.",
       },
       typed: {
         title: "Strict TypeScript",

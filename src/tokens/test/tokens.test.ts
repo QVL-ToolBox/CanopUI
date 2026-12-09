@@ -4,6 +4,8 @@ import {
   map,
   motion,
   palette,
+  paletteChristmas,
+  paletteChristmasDark,
   paletteDark,
   paletteHalloween,
   paletteHalloweenDark,
@@ -17,12 +19,14 @@ import {
 } from "../index";
 
 describe("tokens", () => {
-  it("regroupe les treize familles de tokens", () => {
+  it("regroupe les quinze familles de tokens", () => {
     expect(tokens).toEqual({
       palette,
       paletteDark,
       paletteHalloween,
       paletteHalloweenDark,
+      paletteChristmas,
+      paletteChristmasDark,
       typography,
       spacing,
       radius,

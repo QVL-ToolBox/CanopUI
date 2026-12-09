@@ -1,5 +1,5 @@
+import { useSeasonalDecorContext } from "../_shared/SeasonalDecorContext";
 import type { CanopHalloweenDecorScope } from "./halloweenSceneTypes";
-import { useSeasonalDecorContext } from "./SeasonalDecorContext";
 
 interface HalloweenDecorPlacement {
   alreadyRenderedByTheme: boolean;
@@ -10,10 +10,10 @@ export function useHalloweenDecorPlacement(
   scope: CanopHalloweenDecorScope,
   hasChildren: boolean,
 ): HalloweenDecorPlacement {
-  const { managedByTheme } = useSeasonalDecorContext();
+  const { season } = useSeasonalDecorContext();
   const pinnedToViewport = scope === "viewport";
   return {
-    alreadyRenderedByTheme: pinnedToViewport && managedByTheme,
+    alreadyRenderedByTheme: pinnedToViewport && season === "halloween",
     behindPageContent: pinnedToViewport && !hasChildren,
   };
 }

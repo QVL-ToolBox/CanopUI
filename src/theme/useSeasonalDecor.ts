@@ -3,19 +3,19 @@ import {
   UNMANAGED_SEASONAL_DECOR,
   useSeasonalDecorContext,
   type SeasonalDecorValue,
-} from "../components/HalloweenDecor/SeasonalDecorContext";
+} from "../components/_shared/SeasonalDecorContext";
 import type { CanopSeason } from "./createCanopTheme";
 
 interface SeasonalDecorState {
   contextValue: SeasonalDecorValue;
-  rendersOverlay: boolean;
-  rendersFallbackBackdrop: boolean;
+  overlaySeason: CanopSeason | null;
+  fallbackBackdropSeason: CanopSeason | null;
 }
 
 export function useSeasonalDecor(season: CanopSeason | null, enabled: boolean): SeasonalDecorState {
   const outer = useSeasonalDecorContext();
   const [backdropHosts, setBackdropHosts] = useState<readonly string[]>([]);
-  const managesDecor = enabled && season === "halloween" && !outer.managedByTheme;
+  const decorSeason = enabled && outer.season === null ? season : null;
 
   const registerBackdropHost = useCallback((hostId: string) => {
     setBackdropHosts((hosts) => [...hosts, hostId]);
@@ -26,15 +26,15 @@ export function useSeasonalDecor(season: CanopSeason | null, enabled: boolean): 
 
   const ownValue = useMemo<SeasonalDecorValue>(
     () =>
-      managesDecor
-        ? { managedByTheme: true, backdropHost, registerBackdropHost }
-        : UNMANAGED_SEASONAL_DECOR,
-    [managesDecor, backdropHost, registerBackdropHost],
+      decorSeason === null
+        ? UNMANAGED_SEASONAL_DECOR
+        : { season: decorSeason, backdropHost, registerBackdropHost },
+    [decorSeason, backdropHost, registerBackdropHost],
   );
 
   return {
-    contextValue: outer.managedByTheme ? outer : ownValue,
-    rendersOverlay: managesDecor,
-    rendersFallbackBackdrop: managesDecor && backdropHost === null,
+    contextValue: outer.season === null ? ownValue : outer,
+    overlaySeason: decorSeason,
+    fallbackBackdropSeason: backdropHost === null ? decorSeason : null,
   };
 }

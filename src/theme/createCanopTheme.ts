@@ -23,7 +23,7 @@ import {
 
 export type CanopThemeMode = "light" | "dark";
 
-export type CanopSeason = "halloween";
+export type CanopSeason = "halloween" | "christmas";
 
 declare module "@mui/material/styles" {
   interface BreakpointOverrides {
@@ -181,10 +181,13 @@ const headingBase = {
 const HALLOWEEN_HEADING_GLOW =
   "0 0 1.25rem color-mix(in srgb, var(--canop-palette-primary-main) 40%, transparent)";
 
+const seasonPalettes = {
+  halloween: { light: tokens.paletteHalloween, dark: tokens.paletteHalloweenDark },
+  christmas: { light: tokens.paletteChristmas, dark: tokens.paletteChristmasDark },
+} satisfies Record<CanopSeason, Record<CanopThemeMode, object>>;
+
 function paletteFor(mode: CanopThemeMode, season: CanopSeason | null) {
-  if (season === "halloween") {
-    return mode === "dark" ? tokens.paletteHalloweenDark : tokens.paletteHalloween;
-  }
+  if (season !== null) return seasonPalettes[season][mode];
   return mode === "dark" ? tokens.paletteDark : tokens.palette;
 }
 

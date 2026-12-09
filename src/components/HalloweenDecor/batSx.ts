@@ -1,6 +1,6 @@
 import type { CSSObject } from "@mui/material/styles";
 import { glyphFrameSx } from "./glyphLayerSx";
-import { keyframes, loop, when } from "./halloweenMotion";
+import { keyframes, loop, when } from "../_shared/decorMotion";
 import type {
   HalloweenBatAltitude,
   HalloweenBatCruise,

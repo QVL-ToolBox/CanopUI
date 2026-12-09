@@ -2,11 +2,11 @@ import { IconActionButton } from "@canop/ui";
 import { useSeasonToggle } from "./useSeasonToggle";
 
 export function SeasonButton() {
-  const { active, label, toggle } = useSeasonToggle();
+  const { active, icon, label, toggle } = useSeasonToggle();
 
   return (
     <IconActionButton
-      icon="pumpkin"
+      icon={icon}
       variant={active ? "accent" : "secondary"}
       ariaLabel={label}
       tooltip

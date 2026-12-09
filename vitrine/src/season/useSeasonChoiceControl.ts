@@ -1,6 +1,6 @@
 import type { CanopSegmentedControlOption } from "@canop/ui";
-import { useSeasonChoice } from "../../../season/useSeasonChoice";
-import type { VitrineSeasonChoice } from "../../../season/VitrineSeasonContext";
+import { useSeasonChoice } from "./useSeasonChoice";
+import type { VitrineSeasonChoice } from "./VitrineSeasonContext";
 
 export type SeasonChoiceLabels = Record<VitrineSeasonChoice, string>;
 
@@ -10,7 +10,7 @@ export interface UseSeasonChoiceControlResult {
   choose: (choice: VitrineSeasonChoice) => void;
 }
 
-const CHOICE_ORDER: VitrineSeasonChoice[] = ["auto", "halloween", "off"];
+const CHOICE_ORDER: VitrineSeasonChoice[] = ["auto", "halloween", "christmas", "off"];
 
 export function useSeasonChoiceControl(labels: SeasonChoiceLabels): UseSeasonChoiceControlResult {
   const { choice, choose } = useSeasonChoice();

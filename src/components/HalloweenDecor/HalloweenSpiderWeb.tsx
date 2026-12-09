@@ -1,7 +1,7 @@
 import Box from "@mui/material/Box";
 import { HalloweenGlyphLayer } from "./HalloweenGlyphLayer";
 import type { HalloweenWebSpec } from "./halloweenSceneTypes";
-import { hiddenOnMobileSx } from "./hiddenOnMobileSx";
+import { hiddenOnMobileSx } from "../_shared/hiddenOnMobileSx";
 import { dewSx, webAnchorSx, webSx } from "./spiderSx";
 import { spiderWebGeometry } from "./spiderWebGeometry";
 

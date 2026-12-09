@@ -1,7 +1,14 @@
 import { breakpoints } from "./breakpoints";
 import { map } from "./map";
 import { motion } from "./motion";
-import { palette, paletteDark, paletteHalloween, paletteHalloweenDark } from "./palette";
+import {
+  palette,
+  paletteChristmas,
+  paletteChristmasDark,
+  paletteDark,
+  paletteHalloween,
+  paletteHalloweenDark,
+} from "./palette";
 import { radius } from "./radius";
 import { scrollbar } from "./scrollbar";
 import { shadows } from "./shadows";
@@ -14,6 +21,8 @@ export const tokens = {
   paletteDark,
   paletteHalloween,
   paletteHalloweenDark,
+  paletteChristmas,
+  paletteChristmasDark,
   typography,
   spacing,
   radius,
@@ -32,6 +41,8 @@ export {
   paletteDark,
   paletteHalloween,
   paletteHalloweenDark,
+  paletteChristmas,
+  paletteChristmasDark,
   typography,
   spacing,
   radius,

@@ -175,8 +175,10 @@ cours de saisie garde son aspect. Pour un élément maison, `withoutFocusRing` e
 ### Thème saisonnier — `season` et `HalloweenDecor`
 
 `CanopThemeProvider` habille seul le portail aux couleurs d'Halloween du 15 octobre au
-1er novembre, chaque année, et pose le décor animé, au-dessus du fond de `PageScaffold` et
-sous le contenu : aucune intégration côté portail. `season="halloween"` force la saison, `season={null}` la coupe,
+1er novembre, et de Noël du 15 décembre au 15 janvier, chaque année, et pose le décor animé
+de la saison, au-dessus du fond de `PageScaffold` et sous le contenu, à l'exception de la
+sorcière et des araignées d'Halloween, de la guirlande du haut et du traîneau de Noël, qui passent au premier plan :
+aucune intégration côté portail. `season="halloween"` ou `season="christmas"` force la saison, `season={null}` la coupe,
 `seasonalDecor={false}` garde la palette sans le décor. Détails :
 [docs/THEMING.md](docs/THEMING.md#thème-saisonnier).
 

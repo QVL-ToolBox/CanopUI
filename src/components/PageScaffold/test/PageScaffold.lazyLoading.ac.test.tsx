@@ -10,7 +10,7 @@ import {
   mockMatchMedia,
   preparerDecorDeterministe,
   quitterDecor,
-} from "../../../test/halloweenDecorTestKit";
+} from "../../../test/seasonDecorTestKit";
 
 const chargements = vi.hoisted(() => ({ fondSaisonnier: 0, overlaySaisonnier: 0 }));
 

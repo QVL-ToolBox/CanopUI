@@ -11,6 +11,7 @@ export interface VitrineSeasonState {
 const seasonOfChoice: Record<VitrineSeasonChoice, CanopSeason | null | undefined> = {
   auto: undefined,
   halloween: "halloween",
+  christmas: "christmas",
   off: null,
 };
 

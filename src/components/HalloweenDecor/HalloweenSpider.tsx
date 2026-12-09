@@ -1,7 +1,7 @@
 import Box from "@mui/material/Box";
 import { HalloweenGlyphLayer } from "./HalloweenGlyphLayer";
 import type { HalloweenSpiderSpec } from "./halloweenSceneTypes";
-import { hiddenOnMobileSx } from "./hiddenOnMobileSx";
+import { hiddenOnMobileSx } from "../_shared/hiddenOnMobileSx";
 import { spiderAnchorSx, spiderBodySx, spiderLegsSx, threadSx } from "./spiderSx";
 
 const VIEW_BOX = "0 0 24 24";

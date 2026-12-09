@@ -1,6 +1,6 @@
 import type { CSSObject } from "@mui/material/styles";
 import { glyphFrameSx } from "./glyphLayerSx";
-import { keyframes, loop } from "./halloweenMotion";
+import { keyframes, loop } from "../_shared/decorMotion";
 import type { HalloweenSparkleSpec, HalloweenWitchSpec } from "./halloweenSceneTypes";
 import { halloweenTone } from "./halloweenTones";
 

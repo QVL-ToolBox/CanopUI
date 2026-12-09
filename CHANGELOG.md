@@ -4,6 +4,13 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/) et le versioni
 
 ## [Non publié]
 
+## [2.4.0] - 2026-12-09
+
+### Ajouté
+
+- **Thème saisonnier de Noël.** `CanopSeason` devient `"halloween" | "christmas"` : sans prop `season`, `CanopThemeProvider` applique `"christmas"` du 15 décembre au 15 janvier inclus, en heure locale, d'une année sur l'autre (`canopSeasonAt` renvoie `"christmas"` sur cette période), et `season="christmas"` force la saison. Palettes `paletteChristmas` (neige fraîche : fond `#f6f9fb`, rouge canneberge `#b3262e`, vert sapin `#1f5d43`, or doux `#c99a2e`) et `paletteChristmasDark` (nuit d'hiver : fond `#0c1420`, rouge clair `#ff6b6b`, vert sapin clair `#6fcf97`, or `#f3c969`), de même structure que `palette`, exportées et exposées par `tokens` ; `success`, `warning`, `error` et `info` gardent les valeurs CanopUI, pas de lueur des titres. Décor posé par le provider et `PageScaffold` aux places de la scène d'Halloween, sous le contenu : neige sur trois plans qui tombe en se balançant (36 flocons, 18 sur petit écran ou machine modeste), étoiles discrètes en sombre, fine ligne de congères au bas de l'écran, sapins enneigés sur les bords dont les plus grands portent des guirlandes de lumières, et bonhomme de neige dans le bosquet de droite. Au premier plan, dans un calque supérieur posé par le provider au niveau de la sorcière d'Halloween : la guirlande lumineuse du haut de l'écran et le traîneau du père Noël tiré par ses rennes, qui passe devant elle toutes les 53 s. Les couleurs des lumières, guirlande et sapins, défilent de gauche à droite à raison de 0,30 s par pas, en fondu, sans clignotement. Chargé à la demande, en pause onglet masqué, `aria-hidden` et transparent aux clics ; en mouvement réduit, pose fixe : neige figée, pas de traîneau, lumières allumées et fixes. Aucun composant public. Sous un provider en période de Noël, un `HalloweenDecor` en `scope="viewport"` reste rendu.
+- **Vitrine : page « Thème de Noël »**, choix Noël dans le sélecteur de saison, palettes de Noël sur la page Theming, et bouton de saison de la barre qui passe d'aucune saison à Halloween, puis à Noël, puis à aucune.
+
 ## [2.3.0] - 2026-12-04
 
 ### Ajouté

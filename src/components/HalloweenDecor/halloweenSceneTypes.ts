@@ -1,8 +1,8 @@
+import type { DecorScope } from "../_shared/decorLayerSx";
+
 export type CanopHalloweenDecorDensity = "low" | "medium";
 
-export type CanopHalloweenDecorScope = "container" | "viewport";
-
-export type HalloweenDecorBudget = "full" | "lite";
+export type CanopHalloweenDecorScope = DecorScope;
 
 export type HalloweenSide = "left" | "right";
 

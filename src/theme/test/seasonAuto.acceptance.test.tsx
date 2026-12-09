@@ -16,7 +16,7 @@ import {
   mockMatchMedia,
   preparerDecorDeterministe,
   quitterDecor,
-} from "../../test/halloweenDecorTestKit";
+} from "../../test/seasonDecorTestKit";
 
 const IN_SEASON_DAY = new Date(2026, 9, 20, 12);
 const OFF_SEASON_DAY = new Date(2026, 5, 10, 12);

@@ -1,7 +1,8 @@
 import { createContext, useContext } from "react";
+import type { CanopSeason } from "../../theme/createCanopTheme";
 
 export interface SeasonalDecorValue {
-  managedByTheme: boolean;
+  season: CanopSeason | null;
   backdropHost: string | null;
   registerBackdropHost: (hostId: string) => () => void;
 }
@@ -9,7 +10,7 @@ export interface SeasonalDecorValue {
 const unregisterNothing = (): void => undefined;
 
 export const UNMANAGED_SEASONAL_DECOR: SeasonalDecorValue = {
-  managedByTheme: false,
+  season: null,
   backdropHost: null,
   registerBackdropHost: () => unregisterNothing,
 };

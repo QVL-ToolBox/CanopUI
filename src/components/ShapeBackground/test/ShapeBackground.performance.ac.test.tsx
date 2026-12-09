@@ -11,7 +11,7 @@ import {
   simulerMouvementReduit,
   type EnvironnementLave,
 } from "./lavaTestKit";
-import { oublierMachine, simulerMachine } from "../../../test/halloweenDecorTestKit";
+import { oublierMachine, simulerMachine } from "../../../test/seasonDecorTestKit";
 
 interface Redimensionneur {
   redimensionner: (largeur: number, hauteur: number) => void;

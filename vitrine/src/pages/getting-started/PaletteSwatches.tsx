@@ -1,18 +1,29 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { palette, paletteDark, paletteHalloween, paletteHalloweenDark, Stack } from "@canop/ui";
+import {
+  palette,
+  paletteChristmas,
+  paletteChristmasDark,
+  paletteDark,
+  paletteHalloween,
+  paletteHalloweenDark,
+  Stack,
+} from "@canop/ui";
 import { squircleClip, tokens } from "@canop/ui";
 import { monoFontFamily } from "../../kit/codeStyle";
 
 type PaletteFamily = { main: string; light: string; dark: string; contrastText: string };
 
-export type PaletteSwatchesSource = "light" | "dark" | "halloween" | "halloweenDark";
+export type PaletteSwatchesSource =
+  "light" | "dark" | "halloween" | "halloweenDark" | "christmas" | "christmasDark";
 
 const sources = {
   light: palette,
   dark: paletteDark,
   halloween: paletteHalloween,
   halloweenDark: paletteHalloweenDark,
+  christmas: paletteChristmas,
+  christmasDark: paletteChristmasDark,
 } as const;
 
 const familyNames = [

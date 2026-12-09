@@ -7,9 +7,9 @@ import {
   mockMatchMedia,
   preparerDecorDeterministe,
   quitterDecor,
-  renderDecor,
   runningAnimations,
-} from "../../../test/halloweenDecorTestKit";
+} from "../../../test/seasonDecorTestKit";
+import { renderDecor } from "./renderHalloweenDecor";
 
 const densities: CanopHalloweenDecorDensity[] = ["low", "medium"];
 const spiderSelector = 'svg:has([data-part="legs"])';

@@ -8,8 +8,11 @@ const fr = {
   searchResults: "Pages trouvées",
   searchEmpty: (query: string) => `Aucune page ne correspond à « ${query} ».`,
   searchFound: (count: number) => (count === 1 ? "1 page trouvée" : `${count} pages trouvées`),
-  seasonOn: "Activer le thème Halloween",
-  seasonOff: "Couper le thème Halloween",
+  seasonNext: {
+    none: "Activer le thème Halloween",
+    halloween: "Passer au thème de Noël",
+    christmas: "Couper le thème de Noël",
+  },
 };
 
 const en: typeof fr = {
@@ -22,8 +25,11 @@ const en: typeof fr = {
   searchResults: "Matching pages",
   searchEmpty: (query: string) => `No page matches “${query}”.`,
   searchFound: (count: number) => (count === 1 ? "1 page found" : `${count} pages found`),
-  seasonOn: "Turn the Halloween theme on",
-  seasonOff: "Turn the Halloween theme off",
+  seasonNext: {
+    none: "Turn the Halloween theme on",
+    halloween: "Switch to the Christmas theme",
+    christmas: "Turn the Christmas theme off",
+  },
 };
 
 export const shellTexts = { fr, en };

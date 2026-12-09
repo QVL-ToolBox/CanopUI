@@ -89,7 +89,7 @@ function ThemeToggle() {
 - `resolvedMode` — le mode effectivement appliqué (`"light" | "dark"`), avec `"system"` résolu via `prefers-color-scheme` et re-résolu si le réglage système change en cours de session
 - `setMode(mode)` — fixe explicitement la préférence
 - `toggleMode()` — alterne clair ⇄ sombre
-- `season` — la saison effectivement appliquée (`"halloween" | null`), en lecture seule : la saison du calendrier sans prop `season`, la valeur de la prop sinon
+- `season` — la saison effectivement appliquée (`"halloween" | "christmas" | null`), en lecture seule : la saison du calendrier sans prop `season`, la valeur de la prop sinon
 
 Appelé hors d'un `CanopThemeProvider`, `useCanopTheme()` lève une erreur explicite.
 
@@ -100,7 +100,7 @@ Appelé hors d'un `CanopThemeProvider`, `useCanopTheme()` lève une erreur expli
 | `mode` | `"light" \| "dark"` | — | Mode **forcé** (composant contrôlé) : la bascule runtime et l'écriture en `localStorage` sont alors désactivées |
 | `defaultMode` | `"light" \| "dark" \| "system"` | `"system"` | Préférence initiale si rien n'est stocké |
 | `storageKey` | `string \| null` | `"canop-theme-mode"` | Clé de persistance ; `null` désactive la persistance |
-| `season` | `"halloween" \| null` | — | Absente : saison du calendrier, lue au montage. `"halloween"` la force, `null` coupe toute saison (voir « Thème saisonnier ») |
+| `season` | `"halloween" \| "christmas" \| null` | — | Absente : saison du calendrier, lue au montage. `"halloween"` ou `"christmas"` la force, `null` coupe toute saison (voir « Thème saisonnier ») |
 | `seasonalDecor` | `boolean` | `true` | `false` garde la palette de la saison sans le décor animé rendu par le provider |
 
 ### Persistance
@@ -111,14 +111,16 @@ Les accès à `localStorage` sont protégés : environnement sans `window` (SSR)
 
 ## Thème saisonnier
 
-`CanopThemeProvider` habille seul le portail aux couleurs de la saison en cours, en clair comme en sombre, et pose avec `PageScaffold` le décor animé qui va avec : aucun code n'est à écrire côté portail. Une seule saison existe : `"halloween"` (`CanopSeason`), du 15 octobre au 1er novembre inclus. Hors saison, le rendu est strictement celui de la palette CanopUI.
+`CanopThemeProvider` habille seul le portail aux couleurs de la saison en cours, en clair comme en sombre, et pose avec `PageScaffold` le décor animé qui va avec : aucun code n'est à écrire côté portail. Deux saisons existent (`CanopSeason`) : `"halloween"` du 15 octobre au 1er novembre inclus, `"christmas"` du 15 décembre au 15 janvier inclus. Hors saison, le rendu est strictement celui de la palette CanopUI.
 
-| Mode | Palette | Identité |
-|---|---|---|
-| Clair | `paletteHalloween` | Parchemin de grimoire : fond `#fbf3e6`, citrouille brûlée `#a8430a`, violet `#5f4682`, maïs bonbon `#f2a516` |
-| Sombre | `paletteHalloweenDark` | Nuit de la Canopée : fond `#100b16`, citrouille `#ff8a1f`, violet de sorcière `#a58bd6`, ectoplasme `#a3e35b` |
+| Saison | Mode | Palette | Identité |
+|---|---|---|---|
+| Halloween | Clair | `paletteHalloween` | Parchemin de grimoire : fond `#fbf3e6`, citrouille brûlée `#a8430a`, violet `#5f4682`, maïs bonbon `#f2a516` |
+| Halloween | Sombre | `paletteHalloweenDark` | Nuit de la Canopée : fond `#100b16`, citrouille `#ff8a1f`, violet de sorcière `#a58bd6`, ectoplasme `#a3e35b` |
+| Noël | Clair | `paletteChristmas` | Neige fraîche : fond `#f6f9fb`, rouge canneberge `#b3262e`, vert sapin `#1f5d43`, or doux `#c99a2e` |
+| Noël | Sombre | `paletteChristmasDark` | Nuit d'hiver : fond `#0c1420`, rouge clair `#ff6b6b`, vert sapin clair `#6fcf97`, or `#f3c969` |
 
-Les deux palettes ont exactement la structure de `palette` et `paletteDark`, et sont aussi exposées par `tokens`. `success`, `warning`, `error` et `info` gardent les valeurs de la palette CanopUI. En sombre, les titres `h1` à `h6` prennent une lueur douce de `primary.main`, sans changer de police.
+Les palettes saisonnières ont exactement la structure de `palette` et `paletteDark`, et sont aussi exposées par `tokens`. `success`, `warning`, `error` et `info` gardent les valeurs de la palette CanopUI. En sombre et pour Halloween seulement, les titres `h1` à `h6` prennent une lueur douce de `primary.main`, sans changer de police.
 
 ### Activation automatique
 
@@ -128,20 +130,20 @@ Les deux palettes ont exactement la structure de `palette` et `paletteDark`, et 
 </CanopThemeProvider>
 ```
 
-À partir de 1.3.1, sans prop `season`, le provider applique `canopSeasonAt(new Date())` : la saison revient seule chaque automne, sans redéploiement. `canopSeasonAt(date)` reste exportée, fonction pure qui renvoie `"halloween"` du 15 octobre au 1er novembre inclus, en heure locale, quelle que soit l'année, et `null` sinon.
+À partir de 1.3.1, sans prop `season`, le provider applique `canopSeasonAt(new Date())` : chaque saison revient seule chaque année, sans redéploiement. `canopSeasonAt(date)` reste exportée, fonction pure qui renvoie, en heure locale et quelle que soit l'année, `"halloween"` du 15 octobre au 1er novembre inclus, `"christmas"` du 15 décembre au 15 janvier inclus (à cheval sur deux années), et `null` sinon.
 
-La date est lue **une seule fois, au montage du provider** : un onglet ouvert le 14 octobre ne passe en Halloween qu'au prochain chargement, et un onglet resté ouvert le 2 novembre garde la saison jusqu'au rechargement.
+La date est lue **une seule fois, au montage du provider** : un onglet ouvert le 14 octobre ne passe en Halloween qu'au prochain chargement, et un onglet resté ouvert le 2 novembre garde la saison jusqu'au rechargement ; de même pour Noël le 14 décembre et le 16 janvier.
 
 ### Forcer, désactiver, garder la palette sans le décor
 
 | Besoin | Usage |
 |---|---|
 | Suivre le calendrier | pas de prop `season` |
-| Forcer, pour une recette ou une démo | `season="halloween"` |
+| Forcer, pour une recette ou une démo | `season="halloween"` ou `season="christmas"` |
 | Tout couper : palette CanopUI et aucun décor | `season={null}` |
 | Palette de la saison sans le décor animé | `seasonalDecor={false}` |
 
-`useCanopTheme().season` lit la saison effectivement appliquée (`"halloween"` ou `null`), résolue depuis le calendrier ou depuis la prop, en lecture seule : il n'existe ni setter ni persistance.
+`useCanopTheme().season` lit la saison effectivement appliquée (`"halloween"`, `"christmas"` ou `null`), résolue depuis le calendrier ou depuis la prop, en lecture seule : il n'existe ni setter ni persistance.
 
 ### Décor intégré au provider
 
@@ -157,9 +159,32 @@ Quand la saison appliquée vaut `"halloween"` et que `seasonalDecor` n'est pas �
 
 Le repli, pour un écran sans `PageScaffold` comme une page de connexion, est en `z-index: -1` sous la racine du document : c'est la seule position qui le garde sous un contenu non positionné. Il n'est donc visible qu'à travers les zones sans fond opaque : un conteneur de page à fond plein le masque, le fond de `body` posé par `CssBaseline` suffit. Si `html` reçoit aussi un fond, le repli est masqué.
 
-Pas de double décor : sous un provider qui gère le décor, un `<HalloweenDecor scope="viewport">` posé par le portail, comme dans l'intégration manuelle de la 1.3.0, ne rend que ses enfants. Les décors en `scope="container"`, bornés à un composant, restent toujours rendus. Un `CanopThemeProvider` imbriqué ne rajoute ni scène ni calque supérieur.
+Pas de double décor : sous un provider qui gère le décor d'Halloween, un `<HalloweenDecor scope="viewport">` posé par le portail, comme dans l'intégration manuelle de la 1.3.0, ne rend que ses enfants ; en période de Noël, il reste rendu. Les décors en `scope="container"`, bornés à un composant, restent toujours rendus. Un `CanopThemeProvider` imbriqué ne rajoute ni scène ni calque supérieur.
 
 Décision du 2026-10-13 : à partir de 1.3.1, saison et décor automatiques, scène portée par `PageScaffold` au-dessus de son fond et calque supérieur par le provider, plus aucune intégration côté portail (#159).
+
+### Décor de Noël
+
+Quand la saison appliquée vaut `"christmas"` et que `seasonalDecor` n'est pas à `false`, le provider et `PageScaffold` posent une scène unique, aux mêmes places que la scène d'Halloween (dans `PageScaffold` au-dessus de son fond, ou en repli derrière toute la page), et le provider pose une seule fois un calque supérieur qui contient la guirlande du haut et le traîneau du père Noël, dessiné devant elle : **seuls la guirlande et le traîneau passent au premier plan**, au même niveau que la sorcière d'Halloween (dans `document.body`, en `theme.zIndex.tooltip + 1`, au-dessus du contenu, de la navigation, des dialogues, des menus et des info-bulles) ; tout le reste du décor reste sous le contenu. Il n'existe pas de composant public de Noël.
+
+- **Ciel** : en sombre seulement, un ciel étoilé discret dont les étoiles scintillent par trois groupes.
+- **Traîneau, au premier plan** : toutes les 53 s environ (premier passage environ 7 s après l'apparition du décor), le traîneau du père Noël et ses trois rennes en file traversent le haut de l'écran en arc, devant le contenu, sans jamais s'arrêter : montée, courbe, descente, avec un léger tangage, une taille qui grandit puis diminue (approche puis éloignement) et une traînée dorée discrète. Largeur `clamp(6rem, 13vw, 10.5rem)` (6 rem sur mobile) ; il entre et sort entièrement hors de l'écran, le fondu d'apparition et de disparition se fait hors champ. Les rennes bondissent comme dans les films, en vague de l'avant vers l'arrière de l'attelage : à chaque foulée de 0,9 s, tout le renne monte et retombe en arc (museau qui se lève à l'impulsion, plonge à la descente) pendant que ses pattes, articulées au genou et au jarret, se lancent, se replient sous le poitrail puis se regroupent sous le corps ; sur petit écran ou machine modeste, leurs pattes restent figées dans une pose de vol. Le calque supérieur est `aria-hidden`, transparent aux clics et sans effet sur le défilement ni la mise en page ; le traîneau n'est pas rendu sous `prefers-reduced-motion`, le calque restant posé pour la guirlande, fixe et allumée.
+- **Neige** : 36 flocons sur trois plans de profondeur (petits points lointains, points moyens, gros points et cristaux sur les bords), qui tombent en se balançant doucement ; 18 sur petit écran ou machine modeste. En clair, les flocons portent une teinte et un halo bleutés pour rester visibles sur le fond blanc.
+- **Guirlande, au premier plan** : une guirlande lumineuse court d'un bord à l'autre du haut de l'écran, dans le calque supérieur, derrière le traîneau ; elle passe donc devant le haut de la page, dialogues et menus compris, sur ses 3 rem environ, en festons irréguliers accrochés au bord supérieur (la coque n'a pas de barre en haut : navigation latérale en bureau et tablette, barre flottante en bas sur mobile). Motif de 30 rem répété (24 ampoules, 12 sur petit écran ou machine modeste, toujours un multiple de 4), qui ne se déforme à aucune largeur ; creux d'environ 2 rem, ampoules comprises moins de 3 rem. Sous le point de rupture `sm`, la guirlande est 1,125 fois plus grande qu'en bureau (motif de 33,75 rem, ampoules d'environ 7 px de large, deux festons sur un écran de 360 px, moins de 3,4 rem de haut halo compris). Ampoules rouges, or, vertes et claires, plus lumineuses en sombre, chacune entourée d'un halo de sa couleur (un halo intérieur et un halo large). Les couleurs défilent de gauche à droite en chenillard : toutes les 0,30 s, chaque couleur glisse d'une ampoule vers la droite par un fondu enchaîné de 0,15 s (cycle de 1,2 s, environ 3,3 changements par seconde). Ce rythme est un choix de Martin du 2026-12-08 : ce sont des fondus enchaînés de couleur sur de petites ampoules, pas des éclairs plein écran, et le mouvement réduit fige les lumières. Quatre calques de lumières superposés, chacun décalé d'une ampoule, se relaient en fondu croisé ; dessous, un verre éteint garde la forme de chaque ampoule. Jamais de clignotement : à tout instant une couleur est pleinement allumée ou en train de céder la place à la suivante. Le chenillard de la guirlande tourne aussi sur petit écran ou machine modeste ; sous `prefers-reduced-motion`, un seul calque, toutes les ampoules allumées et fixes.
+- **Sol** : une fine ligne de congères, de l'ordre de 4 % de la hauteur de l'écran (moins sur mobile), et de petits bosquets de sapins enneigés sur les bords, de tailles et de profondeurs variées, immobiles. Les deux grands sapins de premier plan portent deux rangs de petites lumières qui épousent leurs étages, le petit sapin de devant à gauche un rang (un rang par grand sapin sur petit écran ou machine modeste) ; leurs couleurs défilent de gauche à droite le long de chaque rang, au même rythme que la guirlande (y compris sur les sapins dessinés en miroir), petit écran et machine modeste compris. Un bonhomme de neige immobile, bonnet rouge et écharpe verte, se tient dans le bosquet de droite, entre le grand et le petit sapin ; plus petit sur machine modeste. Sous le point de rupture `sm`, il mesure 1,875 rem de large et se tient juste à gauche du grand sapin de droite, le petit sapin du fond se décalant à sa gauche pour ne pas le chevaucher. Le sol se pose au-dessus de la barre de navigation mobile de `PageScaffold` (variable `--canop-page-bottom-inset`) ; sous cette barre, une bande de neige unie.
+- Le centre reste calme : seuls de petits flocons le traversent ; les gros flocons, les sapins et le bonhomme de neige restent sur les bords, la guirlande sur le haut.
+- Mêmes règles que la scène d'Halloween : SVG et CSS, couleurs par `var(--canop-palette-*)` et `color-mix`, animations limitées aux transformations et à `opacity`, sans `filter` ni `box-shadow` (halos dessinés en dégradé ou en tracé statique), aucun clignotement, chargement à la demande, apparition différée, pause quand l'onglet est masqué ou le calque hors écran, `aria-hidden` et transparent aux clics. Sous `prefers-reduced-motion` : pose fixe, neige figée, pas de traîneau, lumières allumées et fixes.
+- Une carte `frosted` (flou d'arrière-plan) posée sur le décor recalcule son flou à chaque image tant que la neige tombe derrière elle : sur une page qui en aligne beaucoup, préférer les variantes opaques.
+- Réglage interne, non public : la durée d'un pas du chenillard (guirlande et sapins) se lit dans la propriété CSS `--canop-christmas-chase-step`, en repli `0.3s` ; la page « Thème de Noël » de la vitrine la pose sur `document.documentElement` depuis un curseur de réglage (0,15 à 1,5 s par pas, 0,30 s par défaut, avec un avertissement en dessous de 0,30 s), le temps de la visite. La valeur par défaut du curseur (`DEFAULT_STEP` de `useChaseSpeedTuning`) est à garder alignée sur `CHASE_STEP` de `lightsSx.ts`. Les portails ne la définissent pas.
+
+Décisions du 2026-12-08 :
+
+- Saison de Noël du 15 décembre au 15 janvier inclus, palettes `paletteChristmas` (clair) et `paletteChristmasDark` (sombre).
+- Sous le contenu : neige, étoiles en sombre, fine ligne de congères au-dessus de la barre mobile, sapins immobiles dont certains éclairés, bonhomme de neige immobile dans le bosquet de droite.
+- Au premier plan, à la demande de Martin : le traîneau et la guirlande, seuls, dans un calque supérieur posé une fois par le provider au niveau de la sorcière d'Halloween.
+- Lumières en chenillard à 0,30 s par pas, choix de Martin : fondus de couleur sur de petites ampoules, sans éclair ; lumières fixes en mouvement réduit.
+- Renne promeneur au sol essayé puis abandonné au profit du galop de l'attelage.
+- Éléments animés, en budget complet : 75 en clair, 78 en sombre (36 flocons, 5 cristaux qui tournent, 16 calques de chenillard dont 4 pour la guirlande et 4 par sapin éclairé, 3 pour le traîneau, 15 pour les rennes, 3 groupes d'étoiles en sombre) ; sur petit écran ou machine modeste : 36 en clair, 39 en sombre (18 flocons, 3 cristaux, 12 calques de chenillard, 3 pour le traîneau, rennes figés, 3 groupes d'étoiles en sombre) ; aucun en mouvement réduit.
 
 ### Composant `HalloweenDecor`
 

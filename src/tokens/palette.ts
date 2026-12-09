@@ -209,3 +209,89 @@ export const paletteHalloweenDark = {
   },
   divider: "#3a2e46",
 } as const;
+
+export const paletteChristmas = {
+  primary: {
+    main: "#b3262e",
+    light: "#c9363d",
+    dark: "#8a1a21",
+    contrastText: "#ffffff",
+  },
+  secondary: {
+    main: "#1f5d43",
+    light: "#3a7d5e",
+    dark: "#144431",
+    contrastText: "#f6fbf8",
+  },
+  accent: {
+    main: "#c99a2e",
+    light: "#e0b955",
+    dark: "#a37a1a",
+    contrastText: "#1f1603",
+  },
+  success: palette.success,
+  warning: palette.warning,
+  error: palette.error,
+  info: palette.info,
+  background: {
+    default: "#f6f9fb",
+    paper: "#ffffff",
+  },
+  surface: {
+    sunken: "#edf2f6",
+    base: "#fafcfd",
+    raised: "#ffffff",
+    overlay: "#ffffff",
+  },
+  text: {
+    primary: "#0f1b26",
+    secondary: "#4a5866",
+    disabled: "#97a3ae",
+    onPrimary: "#ffffff",
+    onAccent: "#1f1603",
+  },
+  divider: "#dde5ec",
+} as const;
+
+export const paletteChristmasDark = {
+  primary: {
+    main: "#ff6b6b",
+    light: "#ff9494",
+    dark: "#e04848",
+    contrastText: "#1c0607",
+  },
+  secondary: {
+    main: "#6fcf97",
+    light: "#9fe0b9",
+    dark: "#46a872",
+    contrastText: "#06180e",
+  },
+  accent: {
+    main: "#f3c969",
+    light: "#f7da94",
+    dark: "#d4a73e",
+    contrastText: "#241a03",
+  },
+  success: paletteDark.success,
+  warning: paletteDark.warning,
+  error: paletteDark.error,
+  info: paletteDark.info,
+  background: {
+    default: "#0c1420",
+    paper: "#1f2b3b",
+  },
+  surface: {
+    sunken: "#0f1825",
+    base: "#162130",
+    raised: "#1f2b3b",
+    overlay: "#283647",
+  },
+  text: {
+    primary: "#eef3f8",
+    secondary: "#b4c0cc",
+    disabled: "#6f7c89",
+    onPrimary: "#1c0607",
+    onAccent: "#241a03",
+  },
+  divider: "#2a3848",
+} as const;

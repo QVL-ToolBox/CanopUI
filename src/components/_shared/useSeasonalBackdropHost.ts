@@ -1,14 +1,16 @@
 import { useId, useLayoutEffect } from "react";
+import type { CanopSeason } from "../../theme/createCanopTheme";
 import { useSeasonalDecorContext } from "./SeasonalDecorContext";
 
-export function useSeasonalBackdropHost(): boolean {
+export function useSeasonalBackdropHost(): CanopSeason | null {
   const hostId = useId();
-  const { managedByTheme, backdropHost, registerBackdropHost } = useSeasonalDecorContext();
+  const { season, backdropHost, registerBackdropHost } = useSeasonalDecorContext();
+  const managedByTheme = season !== null;
 
   useLayoutEffect(() => {
     if (!managedByTheme) return undefined;
     return registerBackdropHost(hostId);
   }, [managedByTheme, registerBackdropHost, hostId]);
 
-  return managedByTheme && backdropHost === hostId;
+  return backdropHost === hostId ? season : null;
 }

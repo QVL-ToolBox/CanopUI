@@ -31,6 +31,10 @@ const forcedSeasonCode = `<CanopThemeProvider season="halloween">
   <App />
 </CanopThemeProvider>;
 
+<CanopThemeProvider season="christmas">
+  <App />
+</CanopThemeProvider>;
+
 <CanopThemeProvider season={null}>
   <App />
 </CanopThemeProvider>;
@@ -163,15 +167,21 @@ const fr = {
   tokensDescription: "Les mêmes tokens sont importables pour les rares styles calculés côté JS.",
   seasonTitle: "Thème saisonnier",
   seasonDescription:
-    "Le CanopThemeProvider applique seul la saison en cours, en clair comme en sombre, avec son décor : halloween du 15 octobre au 1er novembre inclus, chaque année, sans aucun code dans le portail. La date est lue au montage, un onglet ouvert ne change de saison qu'au rechargement.",
+    "Le CanopThemeProvider applique seul la saison en cours, en clair comme en sombre, avec son décor : halloween du 15 octobre au 1er novembre inclus, christmas du 15 décembre au 15 janvier inclus, chaque année, sans aucun code dans le portail. La date est lue au montage, un onglet ouvert ne change de saison qu'au rechargement.",
   seasonForcedDescription:
-    'Pour forcer la saison, passer season="halloween" ; pour la couper, palette et décor, passer season={null} ; seasonalDecor={false} garde la palette sans le décor. useCanopTheme().season lit la saison effective, sans setter ni persistance.',
+    'Pour forcer une saison, passer season="halloween" ou season="christmas" ; pour la couper, palette et décor, passer season={null} ; seasonalDecor={false} garde la palette sans le décor. useCanopTheme().season lit la saison effective, sans setter ni persistance.',
   halloweenLightTitle: "Halloween light, parchemin de grimoire",
   halloweenLightDescription:
     "Fond parchemin, citrouille brûlée en primary, violet de sorcière en secondary et maïs bonbon en accent. Le texte tient au moins 6,78:1 sur toutes les surfaces, le primary 5,04:1.",
   halloweenDarkTitle: "Halloween dark, Nuit de la Canopée",
   halloweenDarkDescription:
     "Nuit violine, citrouille lumineuse, violet de sorcière et accent ectoplasme. Le texte secondaire tient au moins 7,71:1, le primary au moins 6,2:1 sur toutes les surfaces, et les titres prennent une lueur douce.",
+  christmasLightTitle: "Noël light, neige fraîche",
+  christmasLightDescription:
+    "Fond blanc froid légèrement bleuté, rouge canneberge en primary, vert sapin en secondary et or doux en accent. Le texte secondaire tient au moins 6,47:1 sur toutes les surfaces, le primary 5,76:1.",
+  christmasDarkTitle: "Noël dark, nuit d'hiver",
+  christmasDarkDescription:
+    "Bleu nuit, surfaces ardoise, rouge clair, vert sapin clair et accent or. Le texte secondaire tient au moins 6,64:1, le primary au moins 4,43:1 sur toutes les surfaces ; les titres ne prennent pas de lueur.",
 };
 
 const en: typeof fr = {
@@ -214,15 +224,21 @@ const en: typeof fr = {
   tokensDescription: "The same tokens can be imported for the rare styles computed on the JS side.",
   seasonTitle: "Seasonal theme",
   seasonDescription:
-    "CanopThemeProvider applies the current season on its own, in light as in dark, with its decor: halloween from 15 October to 1 November inclusive, every year, with no code in the portal. The date is read on mount, an open tab only changes season on reload.",
+    "CanopThemeProvider applies the current season on its own, in light as in dark, with its decor: halloween from 15 October to 1 November inclusive, christmas from 15 December to 15 January inclusive, every year, with no code in the portal. The date is read on mount, an open tab only changes season on reload.",
   seasonForcedDescription:
-    'To force the season, pass season="halloween"; to turn off palette and decor, pass season={null}; seasonalDecor={false} keeps the palette without the decor. useCanopTheme().season reads the effective season, with no setter and no persistence.',
+    'To force a season, pass season="halloween" or season="christmas"; to turn off palette and decor, pass season={null}; seasonalDecor={false} keeps the palette without the decor. useCanopTheme().season reads the effective season, with no setter and no persistence.',
   halloweenLightTitle: "Halloween light, grimoire parchment",
   halloweenLightDescription:
     "Parchment background, burnt pumpkin primary, witch violet secondary and candy corn accent. Text reaches at least 6.78:1 on every surface, the primary 5.04:1.",
   halloweenDarkTitle: "Halloween dark, Canopy Night",
   halloweenDarkDescription:
     "Violet night, glowing pumpkin, witch violet and an ectoplasm accent. Secondary text reaches at least 7.71:1, the primary at least 6.2:1 on every surface, and headings take a soft glow.",
+  christmasLightTitle: "Christmas light, fresh snow",
+  christmasLightDescription:
+    "Cool, slightly bluish white background, cranberry red primary, fir green secondary and soft gold accent. Secondary text reaches at least 6.47:1 on every surface, the primary 5.76:1.",
+  christmasDarkTitle: "Christmas dark, winter night",
+  christmasDarkDescription:
+    "Midnight blue, slate surfaces, light red, light fir green and a gold accent. Secondary text reaches at least 6.64:1, the primary at least 4.43:1 on every surface; headings take no glow.",
 };
 
 const texts = { fr, en };
@@ -254,6 +270,12 @@ export function ThemingPage() {
       </DocSection>
       <DocSection title={t.halloweenDarkTitle} description={t.halloweenDarkDescription}>
         <PaletteSwatches source="halloweenDark" />
+      </DocSection>
+      <DocSection title={t.christmasLightTitle} description={t.christmasLightDescription}>
+        <PaletteSwatches source="christmas" />
+      </DocSection>
+      <DocSection title={t.christmasDarkTitle} description={t.christmasDarkDescription}>
+        <PaletteSwatches source="christmasDark" />
       </DocSection>
       <DocSection title={t.typographyTitle} description={t.typographyDescription}>
         <TypographyScale />

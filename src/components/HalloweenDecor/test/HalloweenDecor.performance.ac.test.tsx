@@ -6,10 +6,10 @@ import {
   mockMatchMedia,
   preparerDecorDeterministe,
   quitterDecor,
-  renderDecor,
   simulerMachine,
   type MachineSimulee,
-} from "../../../test/halloweenDecorTestKit";
+} from "../../../test/seasonDecorTestKit";
+import { renderDecor } from "./renderHalloweenDecor";
 import { installerIntersectionObserver } from "../../ShapeBackground/test/lavaTestKit";
 
 const PROPRIETES_ANIMABLES = new Set(["transform", "opacity", "animation-timing-function"]);

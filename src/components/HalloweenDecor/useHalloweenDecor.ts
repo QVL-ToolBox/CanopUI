@@ -1,12 +1,13 @@
 import { useTheme } from "@mui/material/styles";
 import { useMemo } from "react";
 import { useReducedMotion } from "../../motion/useReducedMotion";
+import { decorOverlayZIndex } from "../_shared/decorLayerSx";
+import { useDecorBudget } from "../_shared/useDecorBudget";
 import { useDocumentVisible } from "../_shared/useDocumentVisible";
+import { useIdleReady } from "../_shared/useIdleReady";
 import { halloweenScene } from "./halloweenScene";
 import type { CanopHalloweenDecorDensity, HalloweenScene } from "./halloweenSceneTypes";
 import { halloweenToneVariables } from "./halloweenTones";
-import { useHalloweenDecorBudget } from "./useHalloweenDecorBudget";
-import { useIdleReady } from "./useIdleReady";
 
 interface UseHalloweenDecorResult extends HalloweenScene {
   animated: boolean;
@@ -21,7 +22,7 @@ export function useHalloweenDecor(density: CanopHalloweenDecorDensity): UseHallo
   const mode = theme.palette.mode;
   const reducedMotion = useReducedMotion();
   const visible = useDocumentVisible();
-  const budget = useHalloweenDecorBudget();
+  const budget = useDecorBudget();
   const revealed = useIdleReady();
 
   const scene = useMemo(() => halloweenScene(density, budget), [density, budget]);
@@ -33,6 +34,6 @@ export function useHalloweenDecor(density: CanopHalloweenDecorDensity): UseHallo
     tabHidden: !visible,
     revealed,
     toneVariables,
-    overlayZIndex: theme.zIndex.tooltip + 1,
+    overlayZIndex: decorOverlayZIndex(theme),
   };
 }

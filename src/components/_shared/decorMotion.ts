@@ -1,6 +1,6 @@
 import type { CSSObject } from "@mui/material/styles";
 
-const SINE = "cubic-bezier(0.37, 0, 0.63, 1)";
+export const SINE = "cubic-bezier(0.37, 0, 0.63, 1)";
 
 type LoopDirection = "normal" | "reverse" | "alternate";
 

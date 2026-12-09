@@ -2,9 +2,9 @@ import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useState } from "react";
 import { isModestDevice } from "../../motion/modestDevice";
-import type { HalloweenDecorBudget } from "./halloweenSceneTypes";
+import type { DecorBudget } from "./decorLayerSx";
 
-export function useHalloweenDecorBudget(): HalloweenDecorBudget {
+export function useDecorBudget(): DecorBudget {
   const theme = useTheme();
   const smallScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const [modestDevice] = useState(isModestDevice);

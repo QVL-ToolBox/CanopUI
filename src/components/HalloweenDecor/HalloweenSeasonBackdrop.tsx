@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import { decorRootSx } from "./halloweenLayerSx";
+import { decorRootSx } from "../_shared/decorLayerSx";
 import { HalloweenSceneLayer } from "./HalloweenSceneLayer";
 import { SEASONAL_DECOR_DENSITY } from "./seasonalDecorDensity";
 import { useHalloweenDecor } from "./useHalloweenDecor";

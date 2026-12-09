@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import type { ReactNode } from "react";
-import { decorContentSx, decorRootSx } from "./halloweenLayerSx";
+import { decorContentSx, decorRootSx } from "../_shared/decorLayerSx";
 import type { CanopHalloweenDecorDensity, CanopHalloweenDecorScope } from "./halloweenSceneTypes";
 import { HalloweenOverlayLayer } from "./HalloweenOverlayLayer";
 import { HalloweenSceneLayer } from "./HalloweenSceneLayer";

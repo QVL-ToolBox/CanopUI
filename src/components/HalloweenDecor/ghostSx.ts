@@ -1,5 +1,5 @@
 import type { CSSObject } from "@mui/material/styles";
-import { keyframes, loop, when } from "./halloweenMotion";
+import { keyframes, loop, when } from "../_shared/decorMotion";
 import type {
   HalloweenDepth,
   HalloweenFadeGhostSpec,

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { useTheme } from "@mui/material/styles";
 import { CanopThemeProvider } from "../../../theme";
 import { CanopI18nProvider } from "../../../i18n";
@@ -10,7 +10,7 @@ import {
   mockMatchMedia,
   preparerDecorDeterministe,
   quitterDecor,
-} from "../../../test/halloweenDecorTestKit";
+} from "../../../test/seasonDecorTestKit";
 
 const echecs = vi.hoisted(() => ({ canopee: 0, decor: 0 }));
 
@@ -34,6 +34,7 @@ vi.mock("../../CanopyBackground", async (importOriginal) => {
 vi.mock("../../HalloweenDecor/HalloweenSeasonBackdrop", () => decorIntrouvable());
 vi.mock("../../HalloweenDecor/HalloweenSeasonOverlay", () => decorIntrouvable());
 
+const ECHEC_ATTENDU = { timeout: 4000 };
 const IN_SEASON_DAY = new Date(2026, 9, 20, 12);
 const items: CanopNavbarItem[] = [{ label: "Dashboard", href: "/dashboard", icon: "apps" }];
 
@@ -62,10 +63,8 @@ function calqueDuFond(): HTMLElement {
   return calque;
 }
 
-async function laisserEchouerLesChargements() {
-  await act(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 50));
-  });
+async function attendreLEchecDe(chargement: keyof typeof echecs) {
+  await waitFor(() => expect(echecs[chargement]).toBeGreaterThan(0), ECHEC_ATTENDU);
 }
 
 function decorLayers(): HTMLElement[] {
@@ -94,9 +93,8 @@ describe("AC2 — echec du chargement a la demande", () => {
         <p>Contenu</p>
       </PageScaffold>,
     );
-    await laisserEchouerLesChargements();
+    await attendreLEchecDe("canopee");
 
-    expect(echecs.canopee).toBeGreaterThan(0);
     expect(screen.getByText("Contenu")).toBeInTheDocument();
     const aplat = calqueDuFond().firstElementChild;
     expect(aplat).not.toBeNull();
@@ -108,9 +106,8 @@ describe("AC2 — echec du chargement a la demande", () => {
     vi.setSystemTime(IN_SEASON_DAY);
 
     renderScaffold(<p>Connexion</p>);
-    await laisserEchouerLesChargements();
+    await attendreLEchecDe("decor");
 
-    expect(echecs.decor).toBeGreaterThan(0);
     expect(screen.getByText("Connexion")).toBeInTheDocument();
     expect(decorLayers()).toHaveLength(0);
   });

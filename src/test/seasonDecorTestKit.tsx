@@ -1,7 +1,5 @@
-import type { ReactNode } from "react";
 import { vi } from "vitest";
-import { cleanup, render } from "@testing-library/react";
-import { CanopThemeProvider } from "../index";
+import { cleanup } from "@testing-library/react";
 import { reglesEmises } from "./cssRules";
 
 export function mockMatchMedia(reducedMotion: boolean) {
@@ -57,14 +55,6 @@ export function quitterDecor() {
   cleanup();
   vi.unstubAllGlobals();
   oublierMachine();
-}
-
-export function renderDecor(decor: ReactNode) {
-  return render(
-    <CanopThemeProvider season="halloween" seasonalDecor={false}>
-      {decor}
-    </CanopThemeProvider>,
-  );
 }
 
 export function runningAnimations(layer: HTMLElement): string[] {

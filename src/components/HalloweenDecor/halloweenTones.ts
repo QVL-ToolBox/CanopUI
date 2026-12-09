@@ -1,4 +1,12 @@
 import type { CanopThemeMode } from "../../theme/createCanopTheme";
+import {
+  blend,
+  overNight,
+  paletteVar,
+  toneVar,
+  toneVariables,
+  translucent,
+} from "../_shared/decorTones";
 
 const toneNames = [
   "bat",
@@ -39,32 +47,10 @@ const toneNames = [
 
 export type HalloweenToneName = (typeof toneNames)[number];
 
-function customPropertyOf(name: HalloweenToneName): string {
-  return `--canop-halloween-${name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
-}
+const TONE_PREFIX = "halloween";
 
 export function halloweenTone(name: HalloweenToneName): string {
-  return `var(${customPropertyOf(name)})`;
-}
-
-function paletteVar(name: string): string {
-  return `var(--canop-palette-${name})`;
-}
-
-function mix(first: string, share: number, second: string): string {
-  return `color-mix(in srgb, ${first} ${share}%, ${second})`;
-}
-
-function blend(name: string, share: number, other: string): string {
-  return mix(paletteVar(name), share, other);
-}
-
-function translucent(name: string, share: number): string {
-  return blend(name, share, "transparent");
-}
-
-function overNight(name: string, share: number): string {
-  return blend(name, share, paletteVar("background-default"));
+  return toneVar(TONE_PREFIX, name);
 }
 
 const tonesByMode: Record<CanopThemeMode, Record<HalloweenToneName, string>> = {
@@ -142,7 +128,4 @@ const tonesByMode: Record<CanopThemeMode, Record<HalloweenToneName, string>> = {
   },
 };
 
-export function halloweenToneVariables(mode: CanopThemeMode): Record<string, string> {
-  const tones = tonesByMode[mode];
-  return Object.fromEntries(toneNames.map((name) => [customPropertyOf(name), tones[name]]));
-}
+export const halloweenToneVariables = toneVariables(TONE_PREFIX, toneNames, tonesByMode);

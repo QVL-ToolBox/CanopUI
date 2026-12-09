@@ -24,6 +24,8 @@ const tokenExports = [
   "paletteDark",
   "paletteHalloween",
   "paletteHalloweenDark",
+  "paletteChristmas",
+  "paletteChristmasDark",
   "typography",
   "spacing",
   "radius",
@@ -499,7 +501,7 @@ describe("surface publique des etats d'interaction", () => {
 
 describe("types publics du theme saisonnier", () => {
   it("expose CanopSeason comme l'union des saisons connues", () => {
-    expectTypeOf<CanopSeason>().toEqualTypeOf<"halloween">();
+    expectTypeOf<CanopSeason>().toEqualTypeOf<"halloween" | "christmas">();
   });
 
   it("expose CanopHalloweenDecorProps comme les props de HalloweenDecor", () => {
