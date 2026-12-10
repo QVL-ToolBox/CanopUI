@@ -152,7 +152,26 @@ describe("AC5 — carte de deplacement calculee en differe et mise en cache", ()
     expect(secondRepit.demandes()).toBe(0);
   });
 
-  it("recalcule en differe une geometrie differente de celle en cache", () => {
+  it("sert tout de suite une carte d'une autre taille, qui partage les memes tranches", () => {
+    const { frames } = simulerChromium();
+    simulerTaille(347, 193);
+    const premierRepit = installerRepitManuel();
+    const premiere = poserCarte();
+    avancer(frames);
+    premierRepit.executer();
+    avancer(frames);
+    premiere.vue.unmount();
+
+    simulerTaille(521, 293);
+    const secondRepit = installerRepitManuel();
+    const { racine } = poserCarte();
+    avancer(frames);
+
+    expect(refracte(racine)).toBe(true);
+    expect(secondRepit.demandes()).toBe(0);
+  });
+
+  it("recalcule en differe une surface plus etroite que ses deux biseaux", () => {
     const { frames } = simulerChromium();
     simulerTaille(353, 199);
     const premierRepit = installerRepitManuel();
@@ -162,7 +181,7 @@ describe("AC5 — carte de deplacement calculee en differe et mise en cache", ()
     avancer(frames);
     premiere.vue.unmount();
 
-    simulerTaille(509, 287);
+    simulerTaille(61, 43);
     const secondRepit = installerRepitManuel();
     const { racine } = poserCarte();
     avancer(frames);

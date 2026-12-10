@@ -4,6 +4,13 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/) et le versioni
 
 ## [Non publié]
 
+## [2.5.0] - 2026-12-09
+
+### Modifié
+
+- **Verre liquide : réfraction bien moins coûteuse à chaque image affichée, même rendu.** Sous Chromium, la carte de déplacement de `Card variant="frosted"` (et de toute surface posée avec `useRefractionFilter`) n'est plus une image de la taille de la surface : c'est une lentille en tranches, quatre coins et quatre bords d'un pixel étirés par le filtre, sur un fond neutre sans image. Chromium renvoyait l'image entière au processus graphique à chaque image affichée, trois fois par carte (une par canal de la dispersion), soit environ 4 Mo par carte de 900 × 400 px ; les tranches en pèsent 60 Ko. Mesuré dans Chrome sur un GPU intégré, en défilement sur un fond vidéo : 8 cartes passent de 9 à 59 images par seconde (préparation d'une image : 80 ms, puis 1,3 ms), 3 cartes de 13 à 60, 32 petites cartes de 12 à 47. Rendu identique au pixel près quand la carte tombe sur des pixels entiers à 100 % ; à une échelle d'écran fractionnaire (125 %, 150 %) ou sur une position sous-pixel, l'écart reste dans la bande du biseau et ne dépasse pas 5 niveaux sur 255 sur une photo. Les tranches ne dépendent que du rayon et du biseau : peintes une seule fois, elles servent toutes les cartes quelle que soit leur taille, et un redimensionnement ne repeint plus rien. Une surface plus petite que deux biseaux garde une seule image, à sa taille.
+- **`CanopRefractionFilter` : `map` remplacé par `tiles`.** Le filtre rendu par `useRefractionFilter` porte la liste des tranches (`CanopRefractionTile` : `href`, `x`, `y`, `width`, `height`, type exporté) au lieu de l'URL d'une image entière. Rien à changer pour qui passe le filtre tel quel à `LiquidGlassLayers` ; seul un code qui lisait `filter.map` doit lire `filter.tiles`.
+
 ## [2.4.0] - 2026-12-09
 
 ### Ajouté

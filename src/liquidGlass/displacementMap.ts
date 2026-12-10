@@ -25,14 +25,11 @@ interface SizedGeometry {
   exponent: number;
 }
 
-const NEUTRAL_CHANNEL = 128;
+export const NEUTRAL_CHANNEL = 128;
 const CHANNEL_REACH = 127;
 const OPAQUE = 255;
 const CHANNELS = 4;
 const PIXEL_CENTER = 0.5;
-const CACHE_CAPACITY = 16;
-
-const mapCache = new Map<string, string>();
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -192,53 +189,4 @@ export function sameDisplacementGeometry(
     previous.bevel === next.bevel &&
     previous.exponent === next.exponent
   );
-}
-
-function cacheKey({ width, height, radii, bevel, exponent }: SizedGeometry): string {
-  return [width, height, radii.x, radii.y, bevel, exponent].join(":");
-}
-
-function recall(key: string): string | undefined {
-  const map = mapCache.get(key);
-  if (map === undefined) return undefined;
-  mapCache.delete(key);
-  mapCache.set(key, map);
-  return map;
-}
-
-function remember(key: string, map: string): void {
-  mapCache.set(key, map);
-  if (mapCache.size <= CACHE_CAPACITY) return;
-  const oldest = mapCache.keys().next();
-  if (!oldest.done) mapCache.delete(oldest.value);
-}
-
-function paint(geometry: SizedGeometry): string | null {
-  const canvas = document.createElement("canvas");
-  canvas.width = geometry.width;
-  canvas.height = geometry.height;
-  const context = canvas.getContext("2d");
-  if (!context) return null;
-  const image = context.createImageData(geometry.width, geometry.height);
-  image.data.set(pixelsOf(geometry));
-  context.putImageData(image, 0, 0);
-  return canvas.toDataURL("image/png");
-}
-
-export function displacementMapKey(geometry: DisplacementMapGeometry): string {
-  return cacheKey(sized(geometry));
-}
-
-export function cachedDisplacementMap(key: string): string | null {
-  return mapCache.get(key) ?? null;
-}
-
-export function createDisplacementMap(geometry: DisplacementMapGeometry): string | null {
-  const sizedGeometry = sized(geometry);
-  const key = cacheKey(sizedGeometry);
-  const known = recall(key);
-  if (known !== undefined) return known;
-  const map = paint(sizedGeometry);
-  if (map !== null) remember(key, map);
-  return map;
 }

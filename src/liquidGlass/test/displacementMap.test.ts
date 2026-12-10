@@ -1,10 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  createDisplacementMap,
-  displacementPixels,
-  type DisplacementMapGeometry,
-} from "../displacementMap";
-import { installerCanvas, revenirAJsdom } from "../../test/liquidGlassTestKit";
+import { displacementPixels, type DisplacementMapGeometry } from "../displacementMap";
+import { revenirAJsdom } from "../../test/liquidGlassTestKit";
 
 const NEUTRE = 128;
 const GEOMETRIE: DisplacementMapGeometry = {
@@ -79,30 +75,5 @@ describe("AC-R3 - displacementPixels", () => {
     const pixels = displacementPixels({ ...GEOMETRIE, ...taille, bevel: 0 });
     expect(pixels).toHaveLength(taille.width * taille.height * 4);
     pixels.forEach((valeur, index) => expect(valeur).toBe(index % 4 === 3 ? 255 : NEUTRE));
-  });
-});
-
-describe("AC-R4 - cache des cartes de deplacement", () => {
-  const GEOMETRIE_DU_CACHE: DisplacementMapGeometry = {
-    width: 137,
-    height: 91,
-    radius: 13,
-    bevel: 7,
-    exponent: 4,
-  };
-
-  it("ne peint qu'une fois deux cartes de meme geometrie", () => {
-    const toDataURL = installerCanvas();
-    const premiere = createDisplacementMap(GEOMETRIE_DU_CACHE);
-    const seconde = createDisplacementMap({ ...GEOMETRIE_DU_CACHE });
-    expect(toDataURL).toHaveBeenCalledTimes(1);
-    expect(seconde).toBe(premiere);
-  });
-
-  it("peint de nouveau pour une geometrie differente", () => {
-    const toDataURL = installerCanvas();
-    createDisplacementMap({ ...GEOMETRIE_DU_CACHE, width: 149 });
-    createDisplacementMap({ ...GEOMETRIE_DU_CACHE, width: 151 });
-    expect(toDataURL).toHaveBeenCalledTimes(2);
   });
 });

@@ -144,10 +144,12 @@ n'en change pas le fond. La recette est réutilisable hors `Card` via les export
 `FROSTED_CARD_LIQUID_GLASS` (en lecture seule), les valeurs `liquidGlassBackground`,
 `liquidGlassBackdropFilter`, `liquidGlassFallbackBackground`, `LiquidGlassLayers`,
 `useRefractionFilter`, `useRefractionSupport` et les types `CanopLiquidGlassParams`,
-`CanopLiquidGlassLayersProps`, `CanopRefractionFilter`, `UseRefractionFilterOptions`,
-`UseRefractionFilterResult`, `CanopRefractionSupport`. La carte de déplacement n'est calculée que
-sur la bande du biseau, une fois par frame au redimensionnement, et partagée entre surfaces de même
-géométrie ; le `url(#id)` propre à chaque surface passe en `style` inline pour que le `sx` reste
+`CanopLiquidGlassLayersProps`, `CanopRefractionFilter`, `CanopRefractionTile`,
+`UseRefractionFilterOptions`, `UseRefractionFilterResult`, `CanopRefractionSupport`. La carte de
+déplacement est une lentille en tranches (quatre coins, quatre bords d'un pixel étirés, centre
+neutre sans image) : Chromium renvoie les images d'un filtre au processus graphique à chaque image
+affichée, elles doivent donc rester minuscules. Les tranches ne dépendent que du rayon et du biseau,
+sont peintes une fois et partagées entre surfaces de toutes tailles ; le `url(#id)` propre à chaque surface passe en `style` inline pour que le `sx` reste
 commun à toutes les cartes.
 
 `StatCard variant="frosted"` est posée sur une `Card variant="frosted"` aux réglages par défaut :

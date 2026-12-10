@@ -3,13 +3,14 @@ import { isModestDevice } from "../motion/modestDevice";
 import { resolveExponent } from "../squircle/superellipse";
 import { lengthToPixels, remToPixels } from "./cssLength";
 import { sameDisplacementGeometry, type DisplacementMapGeometry } from "./displacementMap";
-import { useDisplacementMap } from "./useDisplacementMap";
+import type { CanopRefractionTile } from "./refractionLens";
 import { useElementMeasure } from "./useElementMeasure";
+import { useRefractionLens } from "./useRefractionLens";
 import { useRefractionSupport } from "./useRefractionSupport";
 
 export interface CanopRefractionFilter {
   id: string;
-  map: string;
+  tiles: readonly CanopRefractionTile[];
   width: number;
   height: number;
   displacement: number;
@@ -63,11 +64,11 @@ export function useRefractionFilter<T extends HTMLElement = HTMLDivElement>({
     isSame: sameDisplacementGeometry,
   });
 
-  const map = useDisplacementMap(supported && hasArea(geometry) ? geometry : null);
+  const tiles = useRefractionLens(supported && hasArea(geometry) ? geometry : null);
 
   const filter =
-    map && geometry
-      ? { id, map, width: geometry.width, height: geometry.height, displacement, dispersion }
+    tiles && geometry
+      ? { id, tiles, width: geometry.width, height: geometry.height, displacement, dispersion }
       : null;
 
   return { ref, filter };

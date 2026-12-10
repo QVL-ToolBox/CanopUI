@@ -12,4 +12,5 @@ export {
   type UseRefractionFilterOptions,
   type UseRefractionFilterResult,
 } from "./useRefractionFilter";
+export type { CanopRefractionTile } from "./refractionLens";
 export { useRefractionSupport, type CanopRefractionSupport } from "./useRefractionSupport";

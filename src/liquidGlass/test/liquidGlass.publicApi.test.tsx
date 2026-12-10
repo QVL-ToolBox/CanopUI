@@ -35,7 +35,7 @@ const OPTIONS_DE_REFRACTION = {
 
 const FILTRE = {
   id: "canop-liquid-essai",
-  map: "data:image/png;base64,AAAA",
+  tiles: [{ href: "data:image/png;base64,AAAA", x: 0, y: 0, width: 36, height: 36 }],
   width: 320,
   height: 200,
   displacement: 25,
@@ -153,5 +153,16 @@ describe("AC8 - LiquidGlassLayers", () => {
     const filtre = calque.querySelector("filter");
     expect(filtre?.id).toBe(FILTRE.id);
     expect(filtre?.querySelector("feDisplacementMap")).not.toBeNull();
+  });
+
+  it("pose chaque tranche de la lentille a sa place, sur un fond sans deplacement", () => {
+    const filtre = poserCalques(FILTRE).querySelector("filter");
+    const tranche = filtre?.querySelector("feImage");
+    expect(filtre?.querySelector("feFlood")).not.toBeNull();
+    expect(filtre?.querySelectorAll("feImage")).toHaveLength(FILTRE.tiles.length);
+    expect(tranche?.getAttribute("href")).toBe(FILTRE.tiles[0].href);
+    expect(tranche?.getAttribute("width")).toBe("36");
+    expect(tranche?.getAttribute("height")).toBe("36");
+    expect(filtre?.querySelectorAll("feMergeNode")).toHaveLength(FILTRE.tiles.length + 1);
   });
 });

@@ -1,4 +1,6 @@
 import Box from "@mui/material/Box";
+import { NEUTRAL_CHANNEL } from "./displacementMap";
+import type { CanopRefractionTile } from "./refractionLens";
 import type { CanopRefractionFilter } from "./useRefractionFilter";
 
 export interface RefractionFilterDefsProps {
@@ -6,6 +8,42 @@ export interface RefractionFilterDefsProps {
 }
 
 const LENS = "lens";
+const FLAT_LENS = "lens-flat";
+const NO_DISPLACEMENT = `rgb(${NEUTRAL_CHANNEL} ${NEUTRAL_CHANNEL} ${NEUTRAL_CHANNEL})`;
+
+function tileResult(index: number): string {
+  return `lens-tile-${index}`;
+}
+
+interface LensProps {
+  tiles: readonly CanopRefractionTile[];
+}
+
+function Lens({ tiles }: LensProps) {
+  return (
+    <>
+      <feFlood floodColor={NO_DISPLACEMENT} result={FLAT_LENS} />
+      {tiles.map((tile, index) => (
+        <feImage
+          key={tileResult(index)}
+          href={tile.href}
+          x={tile.x}
+          y={tile.y}
+          width={tile.width}
+          height={tile.height}
+          preserveAspectRatio="none"
+          result={tileResult(index)}
+        />
+      ))}
+      <feMerge result={LENS}>
+        <feMergeNode in={FLAT_LENS} />
+        {tiles.map((_, index) => (
+          <feMergeNode key={tileResult(index)} in={tileResult(index)} />
+        ))}
+      </feMerge>
+    </>
+  );
+}
 
 const CHANNEL_ONLY = {
   red: "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0",
@@ -74,15 +112,7 @@ export function RefractionFilterDefs({ filter }: RefractionFilterDefsProps) {
         height="100%"
         colorInterpolationFilters="sRGB"
       >
-        <feImage
-          href={filter.map}
-          x="0"
-          y="0"
-          width={filter.width}
-          height={filter.height}
-          preserveAspectRatio="none"
-          result={LENS}
-        />
+        <Lens tiles={filter.tiles} />
         {filter.dispersion > 0 ? (
           <DispersedDisplacement {...filter} />
         ) : (
