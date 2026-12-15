@@ -10,6 +10,8 @@ const PAUSED_EVERYWHERE: CSSObject = {
 
 const SKIPPED_OFFSCREEN: CSSObject = { contentVisibility: "auto" };
 
+const OWN_BOX_SIZING: CSSObject = { "& *": { boxSizing: "border-box" } };
+
 const DECOR_ROOT: CSSObject = { position: "relative", isolation: "isolate" };
 
 const BEHIND_PAGE_CONTENT: CSSObject = { ...DECOR_ROOT, zIndex: -1 };
@@ -34,6 +36,7 @@ export function decorLayerSx({ scope, paused, revealed }: DecorLayerState): CSSO
     overflow: "hidden",
     pointerEvents: "none",
     contain: "layout paint",
+    ...OWN_BOX_SIZING,
     ...(scope === "container" ? SKIPPED_OFFSCREEN : {}),
     opacity: revealed ? 1 : 0,
     transition: "opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1)",

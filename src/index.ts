@@ -1,6 +1,6 @@
 import "./styles.css";
 
-export const CANOP_VERSION = "2.5.0";
+export const CANOP_VERSION = "2.5.1";
 
 export * from "./tokens";
 export * from "./theme";

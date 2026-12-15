@@ -760,6 +760,21 @@ describe("Garde de performance — keyframes du decor de Noel", () => {
       }
     },
   );
+
+  it("donne a chaque descendant des calques son propre box-sizing, sans heritage explicite", async () => {
+    renderProvider(<Scaffold />);
+    await christmasDecorMounted();
+
+    for (const layer of [christmasScene(), christmasUpperLayer()]) {
+      const descendantRules = reglesEmises(layer).filter(
+        (regle) => regle.conditions.length === 0 && regle.selecteur.endsWith(" *"),
+      );
+
+      expect(descendantRules.map((regle) => regle.style.getPropertyValue("box-sizing"))).toContain(
+        "border-box",
+      );
+    }
+  });
 });
 
 describe("AC7 — mouvement reduit", () => {

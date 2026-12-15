@@ -4,6 +4,12 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/) et le versioni
 
 ## [Non publié]
 
+## [2.5.1] - 2026-12-15
+
+### Corrigé
+
+- **Décors saisonniers (Noël, Halloween) : le fil principal n'est plus saturé par le recalcul des styles, même rendu.** `CssBaseline` de MUI pose `box-sizing: inherit` sur tous les éléments ; Chromium doit alors recalculer les styles de tous les enfants d'un élément animé à chaque image du fil principal, y compris quand l'animation est déléguée au compositeur. Avec la neige, la guirlande et le traîneau, cela faisait 150 à 220 éléments recalculés par image. Les descendants des calques de décor portent maintenant leur propre `box-sizing: border-box` : seuls les éléments réellement animés sont recalculés. Mesuré dans Chrome sur le Hub en production (1920 × 990) : 8 à 11 ms de recalcul par image, puis 1,6 ms. Aucun élément des décors n'a de bordure ni de marge intérieure : pixels, géométrie et styles calculés sont identiques avant et après, en clair et en sombre, sur bureau et sur mobile.
+
 ## [2.5.0] - 2026-12-09
 
 ### Modifié
