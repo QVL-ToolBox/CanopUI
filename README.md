@@ -170,8 +170,8 @@ Pour détacher une action secondaire mais désirable, `IconActionButton variant=
 
 Sur mobile (sous `sm`), `PageScaffold` n'a plus de bandeau : une ligne posée sur le fond porte le nom
 de l'app (`navbarTitle`, ou `title` à défaut, en Titan One couleur primaire) et, à droite, les
-pastilles `headerInfo` ; la navigation est une pilule vert foncé flottante en bas, onglets à libellé,
-onglet actif en pastille claire. `hideMobileNavigation` la fait glisser hors de l'écran pendant une
+pastilles `headerInfo` ; la navigation est une barre vert foncé flottante en bas, aux coins squircle, onglets à libellé,
+onglet actif en pastille claire (coins squircle rétablis en 2.6.3). `hideMobileNavigation` la fait glisser hors de l'écran pendant une
 session plein écran et rend sa hauteur au contenu. Tablette et bureau inchangés (#393).
 
 ```tsx

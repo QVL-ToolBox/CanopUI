@@ -96,7 +96,7 @@ const fr = {
   mobileHeader: {
     title: "Nom de l'app, pastilles et navigation masquable",
     description:
-      "Sur mobile, l'en-tête se réduit au nom de l'app (navbarTitle, ou title à défaut) et aux pastilles headerInfo, posés sur le fond sans bandeau ; la navigation est une pilule flottante en bas. hideMobileNavigation la fait glisser hors de l'écran pendant une session plein écran. Ouvrez la vitrine sur un téléphone, ou en vue responsive à moins de 600 px, pour voir le rendu mobile.",
+      "Sur mobile, l'en-tête se réduit au nom de l'app (navbarTitle, ou title à défaut) et aux pastilles headerInfo, posés sur le fond sans bandeau ; la navigation est une barre flottante aux coins squircle en bas. hideMobileNavigation la fait glisser hors de l'écran pendant une session plein écran. Ouvrez la vitrine sur un téléphone, ou en vue responsive à moins de 600 px, pour voir le rendu mobile.",
     start: "Démarrer une session",
     stop: "Terminer la session",
     hint: "Démarrez une session : la navigation glisse hors de l'écran et le contenu reprend toute la hauteur.",
@@ -120,7 +120,7 @@ const fr = {
     headerInfo:
       "Pastilles d'information de l'app (série, points…) : libellé, icône et texte lu optionnels. À droite du nom de l'app sur mobile, avant les actions de l'en-tête sur tablette et bureau. Une ou deux sur mobile.",
     hideMobileNavigation:
-      "Masque la pilule de navigation mobile, qui glisse hors de l'écran, et rend sa hauteur au contenu : pour une session plein écran. Sans effet sur tablette et bureau.",
+      "Masque la barre de navigation mobile, qui glisse hors de l'écran, et rend sa hauteur au contenu : pour une session plein écran. Sans effet sur tablette et bureau.",
     height:
       "Hauteur de l'ossature, transmise à la Navbar. À réduire quand la page est posée dans un cadre plutôt que dans la fenêtre.",
     items: "Éléments de navigation affichés dans la barre latérale ou la barre mobile.",
@@ -174,7 +174,7 @@ const en: typeof fr = {
   mobileHeader: {
     title: "App name, info pills and hideable navigation",
     description:
-      "On mobile, the header boils down to the app name (navbarTitle, or title as a fallback) and the headerInfo pills, laid on the background without a banner; navigation is a floating pill at the bottom. hideMobileNavigation slides it off screen during a full-screen session. Open the showcase on a phone, or in a responsive view under 600 px, to see the mobile rendering.",
+      "On mobile, the header boils down to the app name (navbarTitle, or title as a fallback) and the headerInfo pills, laid on the background without a banner; navigation is a floating squircle-cornered bar at the bottom. hideMobileNavigation slides it off screen during a full-screen session. Open the showcase on a phone, or in a responsive view under 600 px, to see the mobile rendering.",
     start: "Start a session",
     stop: "End the session",
     hint: "Start a session: the navigation slides off screen and the content takes the full height back.",
@@ -198,7 +198,7 @@ const en: typeof fr = {
     headerInfo:
       "App info pills (streak, points…): label, optional icon and spoken text. To the right of the app name on mobile, before the header actions on tablet and desktop. One or two on mobile.",
     hideMobileNavigation:
-      "Hides the mobile navigation pill, which slides off screen, and gives its height back to the content: for a full-screen session. No effect on tablet and desktop.",
+      "Hides the mobile navigation bar, which slides off screen, and gives its height back to the content: for a full-screen session. No effect on tablet and desktop.",
     height:
       "Height of the frame, passed on to the Navbar. Lower it when the page sits inside a container rather than the viewport.",
     items: "Navigation items shown in the sidebar or the mobile bar.",

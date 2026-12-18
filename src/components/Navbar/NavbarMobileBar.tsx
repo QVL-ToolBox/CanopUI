@@ -15,7 +15,7 @@ import {
   NAVBAR_MOBILE_BAR_RIGHT,
 } from "./navbarStyles";
 import { navbarFloatingSurfaceSx } from "./navbarSurface";
-import { NAVBAR_BG_BOTTOM, NAVBAR_PILL_RADIUS } from "./navbarTone";
+import { NAVBAR_BG_BOTTOM } from "./navbarTone";
 import { useNavbarMobileOverflow } from "./useNavbarMobileOverflow";
 
 export interface NavbarMobileBarProps {
@@ -59,11 +59,7 @@ export function NavbarMobileBar({
         paddingX: NAVBAR_MOBILE_BAR_PADDING_X,
         paddingY: NAVBAR_MOBILE_BAR_PADDING_Y,
         overflowX: "clip",
-        ...navbarFloatingSurfaceSx({
-          background: NAVBAR_BG_BOTTOM,
-          position: "fixed",
-          radius: NAVBAR_PILL_RADIUS,
-        }),
+        ...navbarFloatingSurfaceSx({ background: NAVBAR_BG_BOTTOM, position: "fixed" }),
         ...navbarMobileVisibilitySx(hidden),
       }}
     >

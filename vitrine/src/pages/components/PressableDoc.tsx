@@ -154,6 +154,7 @@ const fr = {
     role: "Rôle ARIA, quand la surface n'est pas un simple bouton.",
     ariaChecked: "État coché, pour les rôles radio et checkbox.",
     disabled: "Rend la surface inerte et la désature.",
+    ref: "Référence vers l'élément racine, pour lui donner le focus depuis un conteneur, comme le fait ChoiceGroup avec les flèches.",
   },
 };
 
@@ -199,6 +200,7 @@ const en: typeof fr = {
     role: "ARIA role, when the surface is not a plain button.",
     ariaChecked: "Checked state, for the radio and checkbox roles.",
     disabled: "Makes the surface inert and desaturated.",
+    ref: "Reference to the root element, so a container can move the focus to it, as ChoiceGroup does with the arrows.",
   },
 };
 
@@ -237,6 +239,7 @@ export default function PressableDoc() {
     },
     { name: "ariaPressed", type: "boolean", description: t.props.ariaPressed },
     { name: "as", type: "ElementType", defaultValue: '"button"', description: t.props.as },
+    { name: "ref", type: "Ref<HTMLButtonElement>", description: t.props.ref },
   ];
 
   return (

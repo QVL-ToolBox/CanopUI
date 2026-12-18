@@ -2,7 +2,7 @@ import Box from "@mui/material/Box";
 import { Icon, type CanopIconName } from "../Icon";
 import { NavbarActiveIndicator } from "./NavbarActiveIndicator";
 import { NavbarTabLabel } from "./NavbarTabLabel";
-import { navbarTileRadius, type NavbarTileShape } from "./navbarTile";
+import { NAVBAR_TILE_RADIUS, type NavbarTileShape } from "./navbarTile";
 
 export interface NavbarTileContentProps {
   label: string;
@@ -16,7 +16,7 @@ export function NavbarTileContent({ label, icon, active, shape = "tile" }: Navba
 
   return (
     <>
-      {active && <NavbarActiveIndicator radius={navbarTileRadius(shape)} />}
+      {active && <NavbarActiveIndicator radius={NAVBAR_TILE_RADIUS} />}
       <Box
         component="span"
         sx={{

@@ -52,6 +52,15 @@ function useRequest() {
   };
 }`;
 
+const retryAfterCode = `try {
+  await api.request("/answers", { method: "POST", body: JSON.stringify(answer) });
+} catch (error) {
+  if (error instanceof CanopApiError && error.status === 429) {
+    const seconds = error.retryAfterSeconds;
+    showToast(seconds ? \`Réessaie dans \${seconds} secondes.\` : "Réessaie dans un instant.");
+  }
+}`;
+
 const fr = {
   intro:
     "Client HTTP minimal au-dessus de fetch. Il préfixe les chemins, sérialise le JSON, préserve les envois FormData, rafraîchit automatiquement la session sur 401 et transforme les réponses en erreur en CanopApiError typée.",
@@ -71,6 +80,11 @@ const fr = {
       description:
         "Toute réponse non-ok lève une CanopApiError porteuse du statut et d'un éventuel code applicatif. apiErrorMessage résout un message traduit à partir de ce code, avec repli.",
     },
+    retryAfter: {
+      title: "Délai avant de réessayer",
+      description:
+        "Quand la réponse en erreur porte un en-tête Retry-After, en secondes ou en date HTTP, la CanopApiError l'expose en secondes entières dans retryAfterSeconds (jamais négatif, undefined sans en-tête valide). Typiquement après un 429.",
+    },
   },
   props: {
     client: {
@@ -82,6 +96,7 @@ const fr = {
       status: "Code de statut HTTP de la réponse en erreur.",
       message: "Message d'erreur, issu du corps de réponse ou construit par défaut.",
       code: "Code d'erreur applicatif renvoyé par le serveur, si présent.",
+      retryAfterSeconds: "Délai en secondes lu dans l'en-tête Retry-After, si présent et valide.",
     },
   },
 };
@@ -105,6 +120,11 @@ const en: typeof fr = {
       description:
         "Any non-ok response throws a CanopApiError carrying the status and an optional application code. apiErrorMessage resolves a translated message from that code, with a fallback.",
     },
+    retryAfter: {
+      title: "Delay before retrying",
+      description:
+        "When the error response carries a Retry-After header, in seconds or as an HTTP date, the CanopApiError exposes it in whole seconds as retryAfterSeconds (never negative, undefined without a valid header). Typically after a 429.",
+    },
   },
   props: {
     client: {
@@ -116,6 +136,8 @@ const en: typeof fr = {
       status: "HTTP status code of the error response.",
       message: "Error message, taken from the response body or built by default.",
       code: "Application error code returned by the server, when present.",
+      retryAfterSeconds:
+        "Delay in seconds read from the Retry-After header, when present and valid.",
     },
   },
 };
@@ -164,6 +186,11 @@ export default function HttpDoc() {
       type: "string",
       description: t.props.error.code,
     },
+    {
+      name: "retryAfterSeconds",
+      type: "number",
+      description: t.props.error.retryAfterSeconds,
+    },
   ];
 
   return (
@@ -176,6 +203,12 @@ export default function HttpDoc() {
       </DocSection>
       <DocSection title={t.sections.errors.title} description={t.sections.errors.description}>
         <CodeBlock code={errorCode} />
+      </DocSection>
+      <DocSection
+        title={t.sections.retryAfter.title}
+        description={t.sections.retryAfter.description}
+      >
+        <CodeBlock code={retryAfterCode} />
       </DocSection>
       <DocSection title="API — CanopApiClientOptions">
         <PropsTable rows={clientOptions} />

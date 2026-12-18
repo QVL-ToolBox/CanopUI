@@ -176,6 +176,7 @@ const componentExports = [
   "Autocomplete",
   "foldForSearch",
   "Choice",
+  "ChoiceGroup",
   "XpBar",
   "SessionSummary",
   "LessonPath",

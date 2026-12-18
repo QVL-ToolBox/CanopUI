@@ -260,7 +260,7 @@ La coque (`Navbar`, donc `PageScaffold`) pose deux variables sur la zone de cont
 | Variable | Posée par | Réserve |
 | --- | --- | --- |
 | `--canop-page-top-right-inset` | utilitaires flottants du coin haut droit (réglages en mobile, langue en tablette et bureau, `actionsPlacement="floating"`) | la largeur à laisser libre à droite d'un élément en haut de page |
-| `--canop-page-bottom-inset` | pilule de navigation mobile flottante (`0rem` avec `hideMobileNavigation`) | la hauteur que traverse le fond et au-dessus de laquelle `PageContent` garde son dernier élément |
+| `--canop-page-bottom-inset` | barre de navigation mobile flottante (`0rem` avec `hideMobileNavigation`) | la hauteur que traverse le fond et au-dessus de laquelle `PageContent` garde son dernier élément |
 
 Ne pas lire ces variables à la main : passer par les helpers publics.
 
@@ -276,7 +276,7 @@ const fakeScreenSx = resetPageInsets();
 - `reservePageTopRight(espace)` déclare un utilitaire flottant maison, que `PageHeader` et tout élément passé par `avoidPageTopRight` évitent ensuite.
 - `resetPageInsets()` remet les deux réserves à zéro dans un sous-arbre, par exemple un faux écran de démonstration imbriqué dans une page qui a les siennes.
 
-Sur mobile (sous `sm`), la coque n'a plus de bandeau : l'en-tête léger de `PageScaffold` (nom de l'app, pastilles `headerInfo`) et le bouton des réglages, pastille claire, partagent la même ligne en haut, à 1,25rem des bords ; la pilule de navigation flotte à 1,25rem du bas et des côtés.
+Sur mobile (sous `sm`), la coque n'a plus de bandeau : l'en-tête léger de `PageScaffold` (nom de l'app, pastilles `headerInfo`) et le bouton des réglages, tuile squircle aux couleurs de la barre, partagent la même ligne en haut, à 1,25rem des bords ; la barre de navigation flotte à 1,25rem du bas et des côtés, en squircle `--canop-radius-xl`, ses onglets en squircle `--canop-radius-lg` (rétabli en 2.6.3).
 
 Décision du 2026-12-17 : en-tête mobile allégé sur le modèle de la maquette Roadeo, appliqué par défaut à toutes les apps (#393).
 

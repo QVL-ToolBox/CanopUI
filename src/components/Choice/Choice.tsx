@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { ChoiceCheckMark } from "./ChoiceCheckMark";
 import { ChoiceVerdict } from "./ChoiceVerdict";
 import { useChoice, type CanopChoiceState, type CanopChoiceVerdict } from "./useChoice";
+import { useChoiceGroupItem } from "./useChoiceGroupItem";
 
 export type { CanopChoiceState, CanopChoiceVerdict };
 
@@ -22,16 +23,18 @@ export function Choice({
   children,
   onClick,
   state = "neutral",
-  multiple = false,
+  multiple,
   disabled = false,
   fullWidth = true,
   padding = "md",
   ariaLabel,
 }: CanopChoiceProps) {
-  const choice = useChoice({ state, multiple });
+  const groupItem = useChoiceGroupItem(disabled);
+  const choice = useChoice({ state, multiple: multiple ?? groupItem.multiple ?? false });
 
   return (
     <Pressable
+      ref={groupItem.ref}
       onClick={onClick}
       disabled={disabled}
       dimWhenDisabled={choice.dimWhenDisabled}

@@ -1,5 +1,5 @@
 import ButtonBase from "@mui/material/ButtonBase";
-import type { ElementType, ReactNode } from "react";
+import type { ElementType, ReactNode, Ref } from "react";
 import {
   usePressable,
   type CanopPressableRadius,
@@ -11,6 +11,7 @@ export type { CanopPressableRadius, CanopPressableSpacing };
 export type CanopPressableRole = "button" | "radio" | "checkbox" | "tab" | "option" | "switch";
 
 export interface CanopPressableProps {
+  ref?: Ref<HTMLButtonElement>;
   children?: ReactNode;
   onClick?: () => void;
   disabled?: boolean;
@@ -29,6 +30,7 @@ export interface CanopPressableProps {
 }
 
 export function Pressable({
+  ref,
   children,
   onClick,
   disabled = false,
@@ -58,6 +60,7 @@ export function Pressable({
 
   return (
     <ButtonBase
+      ref={ref}
       component={as ?? "button"}
       onClick={onClick}
       disabled={disabled}

@@ -13,16 +13,14 @@ const HAIRLINE = "0.0625rem";
 export interface NavbarFloatingSurfaceOptions {
   background?: string;
   position?: "relative" | "fixed";
-  radius?: string;
 }
 
 export function navbarFloatingSurfaceSx({
   background = NAVBAR_SURFACE,
   position = "relative",
-  radius = NAVBAR_RADIUS,
 }: NavbarFloatingSurfaceOptions = {}): CSSObject {
   return squircleSurface({
-    radius,
+    radius: NAVBAR_RADIUS,
     background,
     shadow: NAVBAR_SURFACE_SHADOW,
     position,

@@ -140,7 +140,7 @@ const titleLevelCode = `<Navbar items={items} title="Mon portail" titleLevel="te
 
 const fr = {
   intro:
-    "La navigation principale CanopUI. En desktop, une barre latérale titrée liste les entrées avec icônes, pied utilisateur et déconnexion ; en tablette, elle se resserre en rail d'icônes ; en mobile, elle bascule en pilule flottante en bas de l'écran, complétée par le menu Paramètres. Les entrées peuvent porter des sous-items dépliables, rangés si besoin sous des intertitres.",
+    "La navigation principale CanopUI. En desktop, une barre latérale titrée liste les entrées avec icônes, pied utilisateur et déconnexion ; en tablette, elle se resserre en rail d'icônes ; en mobile, elle bascule en barre flottante aux coins squircle en bas de l'écran, complétée par le menu Paramètres. Les entrées peuvent porter des sous-items dépliables, rangés si besoin sous des intertitres.",
   sections: {
     sidebar: "Navigation latérale",
     collapsible: "Sections dépliables",
@@ -163,7 +163,7 @@ const fr = {
       "groups range les sous-items d'une entrée sous des intertitres, après ses children éventuels. Chaque groupe est annoncé par son intertitre (role « group » et aria-labelledby) ; l'intertitre n'est pas focalisable. Le rendu est le même dans la barre latérale, dans le sous-menu du rail et dans celui de la barre mobile. Un groupe vide n'est pas affiché.",
     moreTitle: "Bouton Plus",
     moreDescription:
-      "Réduisez la fenêtre sous 37,5rem (600 px par défaut) pour voir la barre basse : une pilule vert foncé posée à 1,25rem des bords, dont les onglets se partagent la largeur, icône au-dessus du libellé ; l'onglet actif repose sur une pastille claire. Elle affiche au plus cinq onglets et, selon la place mesurée (3,5rem par onglet au moins), moins quand l'écran est étroit ou la police agrandie : les entrées en trop passent sous un onglet Plus, dont le sous-menu reprend la teinte de la barre. Quand l'entrée active est rangée sous Plus, c'est lui qui porte la pastille. La barre ne déborde jamais ; un libellé trop long est tronqué. Dans le rail, chaque tuile n'affiche que son icône et son libellé apparaît en légende au survol et au focus clavier.",
+      "Réduisez la fenêtre sous 37,5rem (600 px par défaut) pour voir la barre basse : une barre vert foncé aux coins squircle posée à 1,25rem des bords, dont les onglets se partagent la largeur, icône au-dessus du libellé ; l'onglet actif repose sur une pastille claire. Elle affiche au plus cinq onglets et, selon la place mesurée (3,5rem par onglet au moins), moins quand l'écran est étroit ou la police agrandie : les entrées en trop passent sous un onglet Plus, dont le sous-menu reprend la teinte de la barre. Quand l'entrée active est rangée sous Plus, c'est lui qui porte la pastille. La barre ne déborde jamais ; un libellé trop long est tronqué. Dans le rail, chaque tuile n'affiche que son icône et son libellé apparaît en légende au survol et au focus clavier.",
     titleLevelTitle: "titleLevel",
     titleLevelDescription:
       "Le titre de la barre est un h1 par défaut. Quand la page porte déjà son propre h1, passez-le en h2 ou en texte simple avec titleLevel « text » : l'apparence ne change pas, seule la balise change.",
@@ -196,7 +196,7 @@ const fr = {
     mainElement:
       "Balise de la zone de contenu. « div » quand la Navbar est posée dans une page qui a déjà son repère main.",
     hideMobileNavigation:
-      "Fait glisser la pilule de navigation mobile hors de l'écran et rend sa hauteur au contenu, par exemple pendant une session plein écran. Sans effet en tablette et bureau.",
+      "Fait glisser la barre de navigation mobile hors de l'écran et rend sa hauteur au contenu, par exemple pendant une session plein écran. Sans effet en tablette et bureau.",
   },
   itemProps: {
     label: "Libellé affiché de l'entrée.",
@@ -213,7 +213,7 @@ const fr = {
 
 const en: typeof fr = {
   intro:
-    "The main CanopUI navigation. On desktop, a titled sidebar lists the entries with icons, a user footer and logout; on tablet, it narrows into an icon rail; on mobile, it switches to a floating pill at the bottom of the screen, completed by the Settings menu. Entries can carry collapsible sub-items, sorted under group headings when needed.",
+    "The main CanopUI navigation. On desktop, a titled sidebar lists the entries with icons, a user footer and logout; on tablet, it narrows into an icon rail; on mobile, it switches to a floating squircle-cornered bar at the bottom of the screen, completed by the Settings menu. Entries can carry collapsible sub-items, sorted under group headings when needed.",
   sections: {
     sidebar: "Sidebar navigation",
     collapsible: "Collapsible sections",
@@ -236,7 +236,7 @@ const en: typeof fr = {
       "groups sorts the sub-items of an entry under headings, after its children if any. Each group is announced by its heading (role “group” and aria-labelledby); the heading is not focusable. The rendering is the same in the sidebar, in the rail submenu and in the mobile bar submenu. An empty group is not displayed.",
     moreTitle: "More button",
     moreDescription:
-      "Narrow the window below 37.5rem (600 px by default) to see the bottom bar: a dark green pill set 1.25rem from the edges, whose tabs share the width, icon above the label; the active tab rests on a light pill. It shows five tabs at most and, depending on the measured room (3.5rem per tab at least), fewer on a narrow screen or with an enlarged font: the extra entries move under a More tab, whose submenu takes the tint of the bar. When the active entry sits under More, More carries the pill. The bar never overflows; a label that is too long is truncated. In the rail, each tile only shows its icon and its label appears as a tooltip on hover and keyboard focus.",
+      "Narrow the window below 37.5rem (600 px by default) to see the bottom bar: a dark green squircle-cornered bar set 1.25rem from the edges, whose tabs share the width, icon above the label; the active tab rests on a light pill. It shows five tabs at most and, depending on the measured room (3.5rem per tab at least), fewer on a narrow screen or with an enlarged font: the extra entries move under a More tab, whose submenu takes the tint of the bar. When the active entry sits under More, More carries the pill. The bar never overflows; a label that is too long is truncated. In the rail, each tile only shows its icon and its label appears as a tooltip on hover and keyboard focus.",
     titleLevelTitle: "titleLevel",
     titleLevelDescription:
       "The bar title is an h1 by default. When the page already carries its own h1, switch it to h2 or to plain text with titleLevel “text”: the look stays the same, only the tag changes.",
@@ -269,7 +269,7 @@ const en: typeof fr = {
     mainElement:
       "Tag of the content area. Use “div” when the Navbar sits in a page that already has its main landmark.",
     hideMobileNavigation:
-      "Slides the mobile navigation pill off screen and gives its height back to the content, for instance during a full-screen session. No effect on tablet and desktop.",
+      "Slides the mobile navigation bar off screen and gives its height back to the content, for instance during a full-screen session. No effect on tablet and desktop.",
   },
   itemProps: {
     label: "Displayed label of the entry.",

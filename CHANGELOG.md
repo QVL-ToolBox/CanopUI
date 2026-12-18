@@ -4,6 +4,32 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/) et le versioni
 
 ## [Non publié]
 
+## [2.6.3] - 2026-12-18
+
+### Corrigé
+
+- **Navigation mobile : les coins redeviennent des squircles, comme en 2.5.1.** Depuis la 2.6.0, la barre et ses onglets étaient découpés au rayon `--canop-radius-pill`, ce qui donnait une ellipse (barre en stade, onglets et pastille active en ovale). La barre reprend `--canop-radius-xl` et les onglets, le bouton Plus et la pastille active glissante reprennent `--canop-radius-lg`, pour toutes les apps. Libellés d'onglet, grille égale, couleur de fond, `hideMobileNavigation` et en-tête allégé inchangés.
+- **`SettingsMenu` : le bouton des réglages mobile redevient la tuile squircle de la 2.5.1.** Fini le rond clair de la 2.6.0 : rayon `SETTINGS_BUTTON_RADIUS`, fond dégradé de la barre (`--canop-navbar-*`), icône `--canop-navbar-text`, ombre `drop-shadow-e2`, voile `--canop-navbar-hover-fill` et icône renforcée au survol comme au focus clavier. Sa position alignée sur l'en-tête (zone sûre du haut, 1,25rem du bord droit) est conservée. Les pastilles `headerInfo` de l'en-tête ne changent pas.
+
+## [2.6.2] - 2026-12-18
+
+### Ajouté
+
+- **`ChoiceGroup` : groupe de réponses `Choice` (#396).** Porte le rôle `group` et le nom accessible (`ariaLabel` ou `ariaLabelledBy`). C'est un `group` et non un `radiogroup`, parce qu'une réponse seule reste un bouton qui répond dès qu'on l'active. Chaque réponse reste dans l'ordre de tabulation, exactement comme hors groupe : les pratiques ARIA ne prévoient un arrêt de tabulation unique que pour les widgets composites (`radiogroup`, `toolbar`, `listbox`), pas pour un `group` de boutons bascule ou de cases à cocher. En plus, quand le focus est sur une réponse, les quatre flèches passent à la réponse suivante ou précédente (en boucle), Début et Fin vont aux extrémités, les réponses désactivées sont sautées ; si le focus est ailleurs dans le groupe (champ, lien), la touche lui est laissée. Une flèche accompagnée de Alt, Ctrl ou Meta est laissée au navigateur (Alt + flèche gauche reste « page précédente ») ; Maj ne change rien. Le focus bouge sans répondre ; Espace et Entrée répondent. Chaque `Choice` s'enregistre auprès du groupe par contexte et `ref`, dans l'ordre du document : le groupe ne lit pas la balise de ses réponses. `multiple` passe toutes les réponses en cases à cocher (une réponse peut toujours fixer `multiple` elle-même). `orientation` (`"vertical"` ou `"horizontal"`, valeur fixe ou par point de rupture) et `gap` (échelle de `Stack`, `"sm"` par défaut) règlent la disposition. Types `CanopChoiceGroupProps` et `CanopChoiceGroupOrientation` exportés.
+- **`Pressable` : prop `ref`**, facultative, vers le bouton racine. Elle sert à `ChoiceGroup` pour déplacer le focus. Documentée dans la table des props de la page `Pressable` de la vitrine.
+- **Vitrine : page `ChoiceGroup`** (`#/components/choice-group`) : réponse unique, plusieurs réponses avec bouton de validation, vrai ou faux côte à côte dès `sm`, et la table des props.
+
+### Modifié
+
+- **`Choice` :** sans `multiple`, une réponse prend la valeur de son `ChoiceGroup`. Hors groupe, rendu et sémantique inchangés.
+
+## [2.6.1] - 2026-12-18
+
+### Ajouté
+
+- **`CanopApiError` : `retryAfterSeconds` (#395).** `parseApiError`, donc `createApiClient` et le transport de téléversement, lit l'en-tête `Retry-After` de la réponse en erreur et le pose sur l'erreur en secondes entières : une valeur en secondes est reprise telle quelle, une date HTTP (`Wed, 21 Oct 2026 07:28:00 GMT`) devient le délai restant, arrondi au supérieur et jamais négatif (0 pour une date passée). En-tête absent, vide ou invalide : `undefined`. Pour afficher « réessaie dans N secondes » après un `429`. Ajout purement additif : quatrième paramètre facultatif du constructeur, `status`, `message` et `code` inchangés.
+- **Vitrine : page `http`**, champ `retryAfterSeconds` dans la table de `CanopApiError` et exemple de lecture après un `429`.
+
 ## [2.6.0] - 2026-12-17
 
 ### Ajouté

@@ -1,7 +1,6 @@
 import type { CSSObject } from "@mui/material/styles";
 import { squircleSurface } from "../../squircle";
 import { navbarInteractionSx } from "./navbarInteraction";
-import { NAVBAR_PILL_RADIUS } from "./navbarTone";
 
 export type NavbarTileShape = "tile" | "tab";
 
@@ -14,10 +13,6 @@ const NAVBAR_TILE_SIZE = `${NAVBAR_TILE_SIZE_REM}rem`;
 const NAVBAR_TAB_HEIGHT = "3.25rem";
 
 export const NAVBAR_TILE_RADIUS = "var(--canop-radius-lg)";
-
-export function navbarTileRadius(shape: NavbarTileShape): string {
-  return shape === "tab" ? NAVBAR_PILL_RADIUS : NAVBAR_TILE_RADIUS;
-}
 
 function tileGeometry(shape: NavbarTileShape): CSSObject {
   if (shape === "tab") {
@@ -41,7 +36,7 @@ export function navbarTileSx(active: boolean, shape: NavbarTileShape = "tile"): 
     justifyContent: "center",
     boxSizing: "border-box",
     ...tileGeometry(shape),
-    ...squircleSurface({ radius: navbarTileRadius(shape), background: "transparent" }),
+    ...squircleSurface({ radius: NAVBAR_TILE_RADIUS, background: "transparent" }),
     border: "none",
     font: "inherit",
     cursor: "pointer",

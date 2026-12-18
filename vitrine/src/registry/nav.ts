@@ -868,6 +868,14 @@ const modulesCategory: NavCategory = {
       },
     },
     {
+      path: "/components/choice-group",
+      title: same("ChoiceGroup"),
+      description: {
+        fr: "Groupe de réponses Choice : nom du groupe, flèches, Début et Fin en plus de Tab.",
+        en: "Group of Choice answers: group name, arrows, Home and End on top of Tab.",
+      },
+    },
+    {
       path: "/components/progression",
       title: same("Progression"),
       description: {

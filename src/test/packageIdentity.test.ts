@@ -14,8 +14,8 @@ describe("identite publique du paquet", () => {
     expect(paquet.name).toBe("@canop/ui");
   });
 
-  it("porte la version 2.6.0", () => {
-    expect(paquet.version).toBe("2.6.0");
+  it("porte la version 2.6.3", () => {
+    expect(paquet.version).toBe("2.6.3");
   });
 
   it.each([".", "./map", "./vite", "./styles.css"])(

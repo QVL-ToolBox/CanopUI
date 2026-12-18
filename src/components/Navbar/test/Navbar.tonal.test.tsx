@@ -262,22 +262,13 @@ describe("Navbar tonale - format rail", () => {
 });
 
 describe("Navbar tonale - format mobile", () => {
-  it("AC3 - la pilule mobile est peinte en aplat de la couleur de barre sans degrade", () => {
-    simulerViewport(VIEWPORTS.mobile);
-    rendreTonal(barre());
-    const regles = reglesJointes(navigationPrincipale());
-    expect(regles).not.toContain(DEGRADE_DE_BARRE);
-    expect(regles).toContain("background-color:var(--canop-navbar-bg-bottom);");
-  });
-
-  it("AC3 - le bouton reglages est une pastille claire sans degrade de barre", () => {
+  it("AC3 - le bouton reglages suit les variables de la barre", () => {
     simulerViewport(VIEWPORTS.mobile);
     rendreTonal(barre());
     const reglages = screen.getByRole("button", { name: "Ouvrir le menu" });
     const regles = reglesJointes(reglages);
-    expect(regles).not.toContain(DEGRADE_DE_BARRE);
-    expect(regles).toContain("var(--canop-palette-surface-base)");
-    expect(regles).toContain("color:var(--canop-palette-text-primary);");
+    expect(regles).toContain(DEGRADE_DE_BARRE);
+    expect(regles).toContain("color:var(--canop-navbar-text);");
   });
 
   it("AC6 - la barre basse et le bouton reglages restent en position fixe", () => {

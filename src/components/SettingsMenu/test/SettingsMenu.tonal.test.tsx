@@ -50,17 +50,15 @@ function reglesDuChampDeLangue(menu: Element) {
 }
 
 describe.each(MODES)("SettingsMenu tonal - mode %s", (mode) => {
-  it("AC3 - le bouton engrenage est une pastille claire sans degrade de barre", () => {
+  it("AC3 - le bouton engrenage prend la teinte de la barre", () => {
     const regles = reglesBrutesVisant(rendreLeMenu(mode)).join("\n");
-    expect(regles).not.toContain(DEGRADE_DE_BARRE);
-    expect(regles).toContain("var(--canop-palette-surface-base)");
-    expect(regles).toContain("color:var(--canop-palette-text-primary);");
+    expect(regles).toContain(DEGRADE_DE_BARRE);
+    expect(regles).toContain("color:var(--canop-navbar-text);");
   });
 
   it("AC3 - le bouton engrenage se couvre d'un voile clair au survol comme au focus clavier", () => {
     const survols = reglesBrutesVisant(rendreLeMenu(mode)).filter(
-      (regle) =>
-        selecteur(regle).includes(":hover") && regle.includes("--canop-palette-action-hover"),
+      (regle) => selecteur(regle).includes(":hover") && regle.includes("--canop-navbar-hover-fill"),
     );
     expect(survols).not.toHaveLength(0);
     for (const regle of survols) {

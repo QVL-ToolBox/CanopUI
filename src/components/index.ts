@@ -47,6 +47,9 @@ export {
   type CanopChoiceProps,
   type CanopChoiceState,
   type CanopChoiceVerdict,
+  ChoiceGroup,
+  type CanopChoiceGroupOrientation,
+  type CanopChoiceGroupProps,
 } from "./Choice";
 export {
   AnswerSheet,
