@@ -3,7 +3,7 @@ import type { TooltipProps } from "@mui/material/Tooltip";
 import type { MouseEvent } from "react";
 import { NavbarTileContent } from "./NavbarTileContent";
 import { NavbarTileTooltip } from "./NavbarTileTooltip";
-import { navbarTileSx } from "./navbarTile";
+import { navbarTileSx, type NavbarTileShape } from "./navbarTile";
 import { navigateFromEvent, type CanopNavbarItem } from "./navigation";
 
 export interface NavbarTileLinkProps {
@@ -11,6 +11,7 @@ export interface NavbarTileLinkProps {
   active: boolean;
   onNavigate?: (href: string) => void;
   tooltipPlacement?: TooltipProps["placement"];
+  shape?: NavbarTileShape;
 }
 
 export function NavbarTileLink({
@@ -18,6 +19,7 @@ export function NavbarTileLink({
   active,
   onNavigate,
   tooltipPlacement,
+  shape = "tile",
 }: NavbarTileLinkProps) {
   return (
     <NavbarTileTooltip label={item.label} placement={tooltipPlacement}>
@@ -27,9 +29,9 @@ export function NavbarTileLink({
         aria-label={item.label}
         aria-current={active ? "page" : undefined}
         onClick={(event: MouseEvent) => navigateFromEvent(event, item.href, onNavigate)}
-        sx={navbarTileSx(active)}
+        sx={navbarTileSx(active, shape)}
       >
-        <NavbarTileContent label={item.label} icon={item.icon} active={active} />
+        <NavbarTileContent label={item.label} icon={item.icon} active={active} shape={shape} />
       </Box>
     </NavbarTileTooltip>
   );

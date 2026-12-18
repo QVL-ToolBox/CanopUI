@@ -104,13 +104,18 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe.each(FORMATS)("Navbar tonale - format %s", (_format, viewport) => {
-  it("AC3 - peint la barre avec le degrade des variables --canop-navbar", () => {
-    simulerViewport(viewport);
-    rendreTonal(barre());
-    expect(reglesJointes(navigationPrincipale())).toContain(DEGRADE_DE_BARRE);
-  });
+describe.each(FORMATS.filter(([format]) => format !== "mobile"))(
+  "Navbar tonale - degrade de barre, format %s",
+  (_format, viewport) => {
+    it("AC3 - peint la barre avec le degrade des variables --canop-navbar", () => {
+      simulerViewport(viewport);
+      rendreTonal(barre());
+      expect(reglesJointes(navigationPrincipale())).toContain(DEGRADE_DE_BARRE);
+    });
+  },
+);
 
+describe.each(FORMATS)("Navbar tonale - format %s", (_format, viewport) => {
   it("AC3 - colore les liens inactifs avec --canop-navbar-text", () => {
     simulerViewport(viewport);
     rendreTonal(barre());
@@ -257,13 +262,22 @@ describe("Navbar tonale - format rail", () => {
 });
 
 describe("Navbar tonale - format mobile", () => {
-  it("AC3 - le bouton reglages suit les variables de la barre", () => {
+  it("AC3 - la pilule mobile est peinte en aplat de la couleur de barre sans degrade", () => {
+    simulerViewport(VIEWPORTS.mobile);
+    rendreTonal(barre());
+    const regles = reglesJointes(navigationPrincipale());
+    expect(regles).not.toContain(DEGRADE_DE_BARRE);
+    expect(regles).toContain("background-color:var(--canop-navbar-bg-bottom);");
+  });
+
+  it("AC3 - le bouton reglages est une pastille claire sans degrade de barre", () => {
     simulerViewport(VIEWPORTS.mobile);
     rendreTonal(barre());
     const reglages = screen.getByRole("button", { name: "Ouvrir le menu" });
     const regles = reglesJointes(reglages);
-    expect(regles).toContain(DEGRADE_DE_BARRE);
-    expect(regles).toContain("color:var(--canop-navbar-text);");
+    expect(regles).not.toContain(DEGRADE_DE_BARRE);
+    expect(regles).toContain("var(--canop-palette-surface-base)");
+    expect(regles).toContain("color:var(--canop-palette-text-primary);");
   });
 
   it("AC6 - la barre basse et le bouton reglages restent en position fixe", () => {

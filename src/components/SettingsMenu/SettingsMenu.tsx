@@ -15,13 +15,9 @@ import {
   NAVBAR_MOBILE_SETTINGS_TOP,
 } from "../Navbar/navbarStyles";
 import { navbarPopoverSurfaceSx } from "../Navbar/navbarSurface";
-import {
-  NAVBAR_HOVER_FILL,
-  NAVBAR_SURFACE,
-  NAVBAR_TEXT,
-  NAVBAR_TEXT_STRONG,
-} from "../Navbar/navbarTone";
-import { squircleFill, squircleSurface } from "../../squircle";
+import { NAVBAR_HOVER_FILL, NAVBAR_TEXT } from "../Navbar/navbarTone";
+import { SHELL_CHIP_ENGAGED_BACKGROUND, shellChipSurfaceSx } from "../_shared/shellChip";
+import { squircleFill } from "../../squircle";
 import { hoverOrKeyboardFocus } from "../../interaction";
 import { tokens } from "../../tokens";
 import { SettingsMenuFooter } from "./SettingsMenuFooter";
@@ -38,8 +34,6 @@ export interface CanopSettingsMenuProps {
   infoHref?: string;
   supportHref?: string;
 }
-
-const TRIGGER_ENGAGED_SURFACE = `linear-gradient(${NAVBAR_HOVER_FILL}, ${NAVBAR_HOVER_FILL}), ${NAVBAR_SURFACE}`;
 
 export function SettingsMenu({ onLogout, footer, infoHref, supportHref }: CanopSettingsMenuProps) {
   const { t } = useTranslation();
@@ -64,17 +58,8 @@ export function SettingsMenu({ onLogout, footer, infoHref, supportHref }: CanopS
           zIndex: (theme) => theme.zIndex.appBar + 1,
           width: NAVBAR_MOBILE_SETTINGS_SIZE,
           height: NAVBAR_MOBILE_SETTINGS_SIZE,
-          ...squircleSurface({
-            radius: SETTINGS_BUTTON_RADIUS,
-            background: NAVBAR_SURFACE,
-            shadow: "var(--canop-drop-shadow-e2)",
-            position: "fixed",
-          }),
-          color: NAVBAR_TEXT,
-          [hoverOrKeyboardFocus()]: {
-            ...squircleFill(TRIGGER_ENGAGED_SURFACE),
-            color: NAVBAR_TEXT_STRONG,
-          },
+          ...shellChipSurfaceSx("fixed"),
+          [hoverOrKeyboardFocus()]: squircleFill(SHELL_CHIP_ENGAGED_BACKGROUND),
         }}
       >
         <Icon name="settings" size="sm" />

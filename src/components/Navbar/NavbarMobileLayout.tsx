@@ -6,8 +6,10 @@ import { reservePageTopRight } from "../_shared/pageTopRightInset";
 import { SettingsMenu } from "../SettingsMenu";
 import { NavbarMobileActionDock } from "./NavbarMobileActionDock";
 import { NavbarMobileBar } from "./NavbarMobileBar";
+import { navbarMobileBarSpace } from "./navbarMobileVisibility";
 import {
-  NAVBAR_MOBILE_BAR_SPACE,
+  NAVBAR_MOBILE_BAR_LEFT,
+  NAVBAR_MOBILE_BAR_RIGHT,
   NAVBAR_MOBILE_SETTINGS_FOOTPRINT,
   NAVBAR_MOBILE_WIDGET_OFFSET,
 } from "./navbarStyles";
@@ -27,6 +29,7 @@ export interface NavbarMobileLayoutProps {
   actions?: ReactNode;
   height: string;
   mainElement?: CanopMainElement;
+  navigationHidden?: boolean;
   children: ReactNode;
 }
 
@@ -42,6 +45,7 @@ export function NavbarMobileLayout({
   actions,
   height,
   mainElement = "main",
+  navigationHidden = false,
   children,
 }: NavbarMobileLayoutProps) {
   return (
@@ -71,18 +75,18 @@ export function NavbarMobileLayout({
           overflow: "hidden",
           display: "flex",
           flexDirection: "column",
-          ...reservePageBottom(NAVBAR_MOBILE_BAR_SPACE),
+          ...reservePageBottom(navbarMobileBarSpace(navigationHidden)),
         }}
       >
         {children}
       </Box>
 
-      {sidebarWidget && (
+      {sidebarWidget && !navigationHidden ? (
         <Box
           sx={{
             bottom: NAVBAR_MOBILE_WIDGET_OFFSET,
-            left: "1rem",
-            right: "1rem",
+            left: NAVBAR_MOBILE_BAR_LEFT,
+            right: NAVBAR_MOBILE_BAR_RIGHT,
             zIndex: (theme) => theme.zIndex.appBar,
             padding: "0.75rem 1rem",
             ...navbarFloatingSurfaceSx({ background: NAVBAR_BG_BOTTOM, position: "fixed" }),
@@ -91,9 +95,14 @@ export function NavbarMobileLayout({
         >
           {sidebarWidget}
         </Box>
-      )}
+      ) : null}
 
-      <NavbarMobileBar items={items} activeHref={activeHref} onNavigate={onNavigate} />
+      <NavbarMobileBar
+        items={items}
+        activeHref={activeHref}
+        onNavigate={onNavigate}
+        hidden={navigationHidden}
+      />
     </Box>
   );
 }

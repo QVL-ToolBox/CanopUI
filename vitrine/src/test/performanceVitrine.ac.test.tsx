@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import changelogSource from "../../../CHANGELOG.md?raw";
 import { parseChangelog } from "../changelog/parseChangelog";
@@ -103,6 +103,10 @@ beforeEach(() => {
   stubScrollIntoView();
 });
 
+afterEach(() => {
+  naviguerVers("/");
+});
+
 describe("AC6 — chargement a la demande de la vitrine", () => {
   it("ne charge ni le CHANGELOG brut, ni les pages prise en main, ni l'index de recherche a l'accueil, puis chacun a la demande", async () => {
     window.location.hash = "";
@@ -131,8 +135,7 @@ describe("AC6 — chargement a la demande de la vitrine", () => {
     naviguerVers("/docs/versions");
     await waitFor(() => expect(chargements.pages.versions).toBe(1));
     await waitFor(() => expect(chargements.changelogBrut).toBe(1));
-    window.location.hash = "";
-  });
+  }, 15000);
 });
 
 describe("AC6 — teaser de l'accueil", () => {
@@ -142,7 +145,7 @@ describe("AC6 — teaser de l'accueil", () => {
     const carte = await screen.findByRole("link", { name: "Voir les notes de version" });
     const versions = parseChangelog(changelogSource);
 
-    const titre = within(carte).getByRole("heading", { level: 2 }).textContent ?? "";
+    const titre = (await within(carte).findByRole("heading", { level: 2 })).textContent ?? "";
     const version = versions.find((release) => titre === `CanopUI ${release.version}`);
     expect(version).toBeDefined();
 

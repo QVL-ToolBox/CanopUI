@@ -166,6 +166,28 @@ Pour détacher une action secondaire mais désirable, `IconActionButton variant=
 </CanopyBackground>
 ```
 
+### En-tête mobile léger — `headerInfo`, `hideMobileNavigation`
+
+Sur mobile (sous `sm`), `PageScaffold` n'a plus de bandeau : une ligne posée sur le fond porte le nom
+de l'app (`navbarTitle`, ou `title` à défaut, en Titan One couleur primaire) et, à droite, les
+pastilles `headerInfo` ; la navigation est une pilule vert foncé flottante en bas, onglets à libellé,
+onglet actif en pastille claire. `hideMobileNavigation` la fait glisser hors de l'écran pendant une
+session plein écran et rend sa hauteur au contenu. Tablette et bureau inchangés (#393).
+
+```tsx
+<PageScaffold
+  navbarTitle="Roadeo"
+  headerInfo={[
+    { id: "streak", label: "12 jours", icon: "fire", ariaLabel: "Série de 12 jours" },
+    { id: "xp", label: "1 480 XP", icon: "star" },
+  ]}
+  hideMobileNavigation={sessionRunning}
+  items={tabs}
+>
+  {children}
+</PageScaffold>
+```
+
 ### Focus — pas de style propre, le survol au clavier
 
 Les composants n'ont aucun style de focus : un clic ne laisse ni anneau ni halo. Au clavier,
@@ -291,6 +313,8 @@ annonce que le VP9 n'est pas décodé de façon économe (`powerEfficient`, autr
 carte graphique) alors que le H.264 l'est. Le MP4 passe alors devant. Les MP4 sont en faststart,
 lisibles avant la fin du téléchargement. Rien n'est joué avec `animated={false}` ou quand
 l'utilisateur a demandé un mouvement réduit : l'image d'affiche est rendue à la place.
+Dans `PageScaffold`, `backgroundAnimated={false}` fait de même pour le fond de page (économie de
+données, réseau lent) ; le mouvement réduit prime toujours, quelle que soit la valeur (#393).
 
 Un portail qui ne veut pas de ce fond passe en un mot au `ShapeBackground`, une trame de points
 traversée de masses lumineuses façon lampe à lave, teintée de `primary` (ou d'`accent` avec

@@ -42,7 +42,18 @@ export {
   type CanopCardGridGap,
   type CanopCardGridColumns,
 } from "./CardGrid";
-export { Choice, type CanopChoiceProps, type CanopChoiceState } from "./Choice";
+export {
+  Choice,
+  type CanopChoiceProps,
+  type CanopChoiceState,
+  type CanopChoiceVerdict,
+} from "./Choice";
+export {
+  AnswerSheet,
+  type CanopAnswerSheetProps,
+  type CanopAnswerSource,
+  type CanopAnswerVerdict,
+} from "./AnswerSheet";
 export {
   Autocomplete,
   foldForSearch,
@@ -188,6 +199,17 @@ export {
 } from "./Input";
 export { LegalLinks, LEGAL_NOTICE_ANCHOR, type CanopLegalLinksProps } from "./LegalLinks";
 export { LanguageSelector, type CanopLanguageSelectorProps } from "./LanguageSelector";
+export {
+  LeaderboardList,
+  LeaderboardRow,
+  Podium,
+  type CanopLeaderboardEntry,
+  type CanopLeaderboardListProps,
+  type CanopLeaderboardRowEntryProps,
+  type CanopLeaderboardRowLoadingProps,
+  type CanopLeaderboardRowProps,
+  type CanopPodiumProps,
+} from "./Leaderboard";
 export { Layout, type CanopLayoutProps } from "./Layout";
 export { Link, type CanopLinkProps, type CanopLinkSize, type CanopLinkColor } from "./Link";
 export {
@@ -207,6 +229,7 @@ export {
   type CanopPageScaffoldProps,
   type CanopPageBackground,
   type CanopActionsPlacement,
+  type CanopPageHeaderInfo,
 } from "./PageScaffold";
 export {
   Spinner,
@@ -308,6 +331,19 @@ export {
 } from "./SoundToggle";
 export { Lives, type CanopLivesProps } from "./Lives";
 export { Streak, type CanopStreakProps } from "./Streak";
+export { XpBar, type CanopXpBarProps, type CanopXpBarColor, type CanopXpBarVariant } from "./XpBar";
+export {
+  SessionSummary,
+  type CanopSessionSummaryProps,
+  type CanopSessionSummaryVariant,
+} from "./SessionSummary";
+export {
+  LessonPath,
+  type CanopLessonPathProps,
+  type CanopLessonPathLesson,
+  type CanopLessonSign,
+  type CanopLessonStatus,
+} from "./LessonPath";
 export { ShareResult, type CanopShareResultProps, type CanopShareTone } from "./ShareResult";
 export { Countdown, type CanopCountdownProps } from "./Countdown";
 export {
@@ -428,6 +464,14 @@ export {
 export { FileCard, type CanopFileCardProps, type CanopFileCardKind } from "./FileCard";
 export { Dropzone, type CanopDropzoneProps } from "./Dropzone";
 export { Lightbox, type CanopLightboxProps, type CanopLightboxItem } from "./Lightbox";
+export {
+  MediaFigure,
+  type CanopMediaAttribution,
+  type CanopMediaFigureLoading,
+  type CanopMediaFigureProps,
+  type CanopMediaFigureRatio,
+  type CanopMediaFigureVariant,
+} from "./MediaFigure";
 export {
   Calendar,
   useCalendar,

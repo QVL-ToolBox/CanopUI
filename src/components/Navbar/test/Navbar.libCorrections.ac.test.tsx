@@ -355,36 +355,47 @@ describe("AC14 barre mobile adaptative", () => {
     ).toEqual([deux]);
   });
 
-  it("borne la barre en largeur et empêche les tuiles de rétrécir", () => {
+  it("borne la barre en largeur et la répartit en colonnes égales", () => {
     simulerEcranMobile(280);
     poser(<Navbar items={items(7)}>Contenu</Navbar>);
     expect(valeurFixe(barreMobile(), "max-width")).not.toBe("");
-    for (const tuile of Array.from(barreMobile().children)) {
-      expect(getComputedStyle(tuile).flexShrink).toBe("0");
+    expect(valeurFixe(barreMobile(), "display")).toBe("grid");
+    expect(valeurFixe(barreMobile(), "grid-template-columns")).toContain(
+      `repeat(${tuilesDeLaBarre().length}, minmax(0, 1fr))`,
+    );
+  });
+
+  it("garde une cible tactile d'au moins 44 px de haut par onglet", () => {
+    simulerEcranMobile(280);
+    poser(<Navbar items={items(7)}>Contenu</Navbar>);
+    const hauteurs = Array.from(barreMobile().children).map((tuile) =>
+      parseFloat(valeurFixe(tuile, "height")),
+    );
+    expect(hauteurs).toHaveLength(4);
+    for (const hauteur of hauteurs) {
+      expect(hauteur).toBeGreaterThanOrEqual(2.75);
     }
   });
 });
 
 describe("AC15 légendes de la navigation", () => {
-  it("légende la tuile Plus au-dessus au survol", async () => {
+  it("n'affiche aucune légende au survol de la tuile Plus sur mobile", async () => {
     const user = userEvent.setup();
     simulerEcranMobile(280);
     poser(<Navbar items={items(7)}>Contenu</Navbar>);
     await user.hover(within(barreMobile()).getByRole("button", { name: "Plus" }));
-    const legende = await screen.findByRole("tooltip");
-    expect(legende).toHaveTextContent("Plus");
-    expect(placementDe(legende)).toMatch(/^top/);
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
   });
 
-  it("légende une tuile mobile au-dessus au focus clavier", async () => {
+  it("n'affiche aucune légende au focus clavier d'une tuile mobile et garde son libellé visible", async () => {
     const user = userEvent.setup();
     simulerEcranMobile(400);
     poser(<Navbar items={items(3)}>Contenu</Navbar>);
     emulerFocusVisibleAuClavier();
-    await tabulerJusqua(user, within(barreMobile()).getByRole("link", { name: "Deux" }));
-    const legende = await screen.findByRole("tooltip");
-    expect(legende).toHaveTextContent("Deux");
-    expect(placementDe(legende)).toMatch(/^top/);
+    const tuile = within(barreMobile()).getByRole("link", { name: "Deux" });
+    await tabulerJusqua(user, tuile);
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    expect(tuile).toHaveTextContent("Deux");
   });
 
   it("légende le bouton des réglages du rail à droite", async () => {

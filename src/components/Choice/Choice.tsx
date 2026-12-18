@@ -1,61 +1,59 @@
-import { useTranslation } from "../../i18n";
-import { Icon } from "../Icon";
 import { Pressable, type CanopPressableSpacing } from "../Pressable";
 import { Stack } from "../Stack";
 import type { ReactNode } from "react";
+import { ChoiceCheckMark } from "./ChoiceCheckMark";
+import { ChoiceVerdict } from "./ChoiceVerdict";
+import { useChoice, type CanopChoiceState, type CanopChoiceVerdict } from "./useChoice";
 
-export type CanopChoiceState = "neutral" | "correct" | "incorrect";
+export type { CanopChoiceState, CanopChoiceVerdict };
 
 export interface CanopChoiceProps {
   children: ReactNode;
   onClick?: () => void;
   state?: CanopChoiceState;
+  multiple?: boolean;
   disabled?: boolean;
   fullWidth?: boolean;
   padding?: CanopPressableSpacing;
   ariaLabel?: string;
 }
 
-const TINT_KEEPING_THEME_TEXT_CONTRAST: Record<Exclude<CanopChoiceState, "neutral">, string> = {
-  correct:
-    "color-mix(in srgb, var(--canop-palette-success-main) 8%, var(--canop-palette-background-paper))",
-  incorrect:
-    "color-mix(in srgb, var(--canop-palette-error-main) 8%, var(--canop-palette-background-paper))",
-};
-
-const MARK = {
-  correct: { icon: "check", color: "success", key: "canop.choice.correct" },
-  incorrect: { icon: "close", color: "error", key: "canop.choice.incorrect" },
-} as const;
-
 export function Choice({
   children,
   onClick,
   state = "neutral",
+  multiple = false,
   disabled = false,
   fullWidth = true,
   padding = "md",
   ariaLabel,
 }: CanopChoiceProps) {
-  const { t } = useTranslation();
-  const mark = state === "neutral" ? null : MARK[state];
-  const isAnswerSettled = state !== "neutral";
+  const choice = useChoice({ state, multiple });
 
   return (
     <Pressable
       onClick={onClick}
       disabled={disabled}
-      dimWhenDisabled={!isAnswerSettled}
+      dimWhenDisabled={choice.dimWhenDisabled}
       fullWidth={fullWidth}
       padding={padding}
-      background={state === "neutral" ? undefined : TINT_KEEPING_THEME_TEXT_CONTRAST[state]}
+      background={choice.background}
+      selected={choice.ringSelected}
+      role={choice.role}
+      ariaChecked={choice.ariaChecked}
+      ariaPressed={choice.ariaPressed}
       ariaLabel={ariaLabel}
     >
       <Stack direction="row" gap="sm" alignItems="center" justifyContent="space-between">
-        {children}
-        {mark && (
-          <Icon name={mark.icon} variant="solid" size="sm" color={mark.color} title={t(mark.key)} />
+        {choice.showsCheckMark ? (
+          <Stack direction="row" gap="sm" alignItems="center">
+            <ChoiceCheckMark checked={choice.checked} padding={padding} />
+            {children}
+          </Stack>
+        ) : (
+          children
         )}
+        {choice.verdict && <ChoiceVerdict verdict={choice.verdict} />}
       </Stack>
     </Pressable>
   );

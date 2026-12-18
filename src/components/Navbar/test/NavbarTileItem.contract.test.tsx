@@ -41,10 +41,6 @@ function renderTile(ui: React.ReactElement): HTMLElement {
   return container.firstElementChild as HTMLElement;
 }
 
-function normalize(html: string): string {
-  return html.replace(/ data-projection-id="\d+"/g, "");
-}
-
 function emulateKeyboardFocusVisible() {
   const matches = Element.prototype.matches;
   vi.spyOn(Element.prototype, "matches").mockImplementation(function (
@@ -64,16 +60,15 @@ function tooltipPlacement(tooltip: HTMLElement): string {
   );
 }
 
-function expectSameTile(rail: HTMLElement, mobile: HTMLElement) {
+function expectSameContract(rail: HTMLElement, mobile: HTMLElement) {
   expect(rail.tagName).toBe(mobile.tagName);
-  expect(rail.className).toBe(mobile.className);
+  expect(rail.getAttribute("href")).toBe(mobile.getAttribute("href"));
   expect(rail.getAttribute("aria-label")).toBe(mobile.getAttribute("aria-label"));
   expect(rail.getAttribute("aria-current")).toBe(mobile.getAttribute("aria-current"));
   expect(rail.getAttribute("aria-expanded")).toBe(mobile.getAttribute("aria-expanded"));
-  expect(normalize(rail.innerHTML)).toBe(normalize(mobile.innerHTML));
 }
 
-describe("parite de rendu rail / mobile", () => {
+describe("contrat commun rail / mobile", () => {
   beforeEach(() => {
     mockMatchMedia();
   });
@@ -82,22 +77,29 @@ describe("parite de rendu rail / mobile", () => {
     vi.restoreAllMocks();
   });
 
-  it("rend la meme tuile pour un item sans enfant", () => {
+  it("partage destination et nom accessible pour un item sans enfant", () => {
     const rail = renderTile(<NavbarRailItem item={leaf} />);
     const mobile = renderTile(<NavbarMobileItem item={leaf} />);
-    expectSameTile(rail, mobile);
+    expectSameContract(rail, mobile);
+    expect(mobile).toHaveAttribute("href", "/users");
   });
 
-  it("rend la meme tuile active, indicateur compris", () => {
+  it("partage l'etat actif et aria-current pour un item actif", () => {
     const rail = renderTile(<NavbarRailItem item={leaf} activeHref="/users" />);
     const mobile = renderTile(<NavbarMobileItem item={leaf} activeHref="/users" />);
-    expectSameTile(rail, mobile);
+    expectSameContract(rail, mobile);
+    expect(mobile).toHaveAttribute("aria-current", "page");
   });
 
-  it("rend le meme declencheur pour un item a sous-items", () => {
+  it("partage l'etat du declencheur pour un item a sous-items", () => {
     const rail = renderTile(<NavbarRailItem item={parent} activeHref="/studio/canopui" />);
     const mobile = renderTile(<NavbarMobileItem item={parent} activeHref="/studio/canopui" />);
-    expectSameTile(rail, mobile);
+    expectSameContract(rail, mobile);
+  });
+
+  it("affiche un libelle visible sur la variante mobile", () => {
+    const mobile = renderTile(<NavbarMobileItem item={leaf} />);
+    expect(mobile).toHaveTextContent("Utilisateurs");
   });
 
   it("la variante rail ouvre une infobulle a droite au survol", async () => {
@@ -109,23 +111,26 @@ describe("parite de rendu rail / mobile", () => {
     expect(tooltipPlacement(tooltip)).toMatch(/^right/);
   });
 
-  it("la variante mobile ouvre une infobulle au-dessus au survol", async () => {
+  it("la variante mobile n'ouvre aucune infobulle au survol", async () => {
     const user = userEvent.setup();
     const mobile = renderTile(<NavbarMobileItem item={leaf} />);
     await user.hover(mobile);
-    const tooltip = await screen.findByRole("tooltip");
-    expect(tooltip).toHaveTextContent("Utilisateurs");
-    expect(tooltipPlacement(tooltip)).toMatch(/^top/);
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
   });
 
-  it.each([
-    ["rail", <NavbarRailItem key="rail" item={leaf} />],
-    ["mobile", <NavbarMobileItem key="mobile" item={leaf} />],
-  ])("la variante %s ouvre son infobulle au focus clavier", async (_, tile) => {
+  it("la variante rail ouvre son infobulle au focus clavier", async () => {
     const user = userEvent.setup();
-    renderTile(tile);
+    renderTile(<NavbarRailItem item={leaf} />);
     emulateKeyboardFocusVisible();
     await user.tab();
     expect(await screen.findByRole("tooltip")).toHaveTextContent("Utilisateurs");
+  });
+
+  it("la variante mobile n'ouvre aucune infobulle au focus clavier", async () => {
+    const user = userEvent.setup();
+    renderTile(<NavbarMobileItem item={leaf} />);
+    emulateKeyboardFocusVisible();
+    await user.tab();
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
   });
 });

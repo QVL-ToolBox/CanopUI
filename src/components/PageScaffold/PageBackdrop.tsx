@@ -18,9 +18,10 @@ const backdropFallback = <Box sx={{ height: "100%", backgroundColor: "background
 export interface PageBackdropProps {
   background: CanopPageBackground;
   tone: CanopBackgroundTone;
+  animated: boolean;
 }
 
-export function PageBackdrop({ background, tone }: PageBackdropProps) {
+export function PageBackdrop({ background, tone, animated }: PageBackdropProps) {
   return (
     <Box
       aria-hidden
@@ -35,11 +36,11 @@ export function PageBackdrop({ background, tone }: PageBackdropProps) {
       <DecorBoundary fallback={backdropFallback}>
         <Suspense fallback={backdropFallback}>
           {background === "canopy" ? (
-            <CanopyBackground minHeight="100%" sx={{ height: "100%" }} />
+            <CanopyBackground animated={animated} minHeight="100%" sx={{ height: "100%" }} />
           ) : (
             <ShapeBackground
               variant="ambient"
-              animated
+              animated={animated}
               color={tone}
               minHeight="100%"
               sx={{ height: "100%" }}

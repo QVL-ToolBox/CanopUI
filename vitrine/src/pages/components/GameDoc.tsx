@@ -45,6 +45,19 @@ const choiceCode = `<Choice
   {option}
 </Choice>`;
 
+const choiceMultipleCode = `<Choice
+  multiple
+  state={etatDe(option)}
+  disabled={corrigee}
+  onClick={() => basculer(option)}
+>
+  {option}
+</Choice>
+
+// avant correction : "selected" ou "neutral"
+// après : "correct" (cochée, bonne), "incorrect" (cochée, fausse),
+//         "missed" (bonne, oubliée), "neutral" (fausse, laissée)`;
+
 const countdownCode = `// La key remonte le composant : c'est ainsi qu'on repart sur une durée identique.
 <Countdown
   key={question.id}
@@ -143,6 +156,73 @@ function Questionnaire({ labels }: { labels: { prompt: string; again: string } }
   );
 }
 
+const REPONSES_MULTIPLES = ["Finistère", "Manche", "Morbihan", "Mayenne", "Côtes-d'Armor"];
+const BONNES = new Set(["Finistère", "Morbihan", "Côtes-d'Armor"]);
+
+function etatMultipleDe(
+  option: string,
+  cochees: ReadonlySet<string>,
+  corrigee: boolean,
+): CanopChoiceState {
+  const cochee = cochees.has(option);
+  if (!corrigee) return cochee ? "selected" : "neutral";
+  if (BONNES.has(option)) return cochee ? "correct" : "missed";
+  return cochee ? "incorrect" : "neutral";
+}
+
+function QuestionnaireMultiple({
+  labels,
+}: {
+  labels: { prompt: string; validate: string; again: string };
+}) {
+  const [cochees, setCochees] = useState<ReadonlySet<string>>(new Set());
+  const [corrigee, setCorrigee] = useState(false);
+
+  function basculer(option: string) {
+    setCochees((actuelles) => {
+      const suivantes = new Set(actuelles);
+      if (suivantes.has(option)) suivantes.delete(option);
+      else suivantes.add(option);
+      return suivantes;
+    });
+  }
+
+  function recommencer() {
+    setCochees(new Set());
+    setCorrigee(false);
+  }
+
+  return (
+    <Stack gap="md" alignItems="stretch">
+      <Text variant="body-md">{labels.prompt}</Text>
+      <Stack gap="sm" alignItems="stretch">
+        {REPONSES_MULTIPLES.map((option) => (
+          <Choice
+            key={option}
+            multiple
+            state={etatMultipleDe(option, cochees, corrigee)}
+            disabled={corrigee}
+            onClick={() => basculer(option)}
+          >
+            <Text variant="body-md">{option}</Text>
+          </Choice>
+        ))}
+      </Stack>
+      <Stack direction="row" gap="sm">
+        {corrigee ? (
+          <Button size="small" variant="secondary" onClick={recommencer}>
+            {labels.again}
+          </Button>
+        ) : (
+          <Button size="small" disabled={cochees.size === 0} onClick={() => setCorrigee(true)}>
+            {labels.validate}
+          </Button>
+        )}
+      </Stack>
+    </Stack>
+  );
+}
+
 function Chrono({ labels }: { labels: { restart: string; over: string } }) {
   const [manche, setManche] = useState(0);
   const [ecoule, setEcoule] = useState(false);
@@ -217,6 +297,11 @@ const fr = {
       "L'interaction la plus fréquente d'un questionnaire, et celle que chaque application redessinait à coups de classes CSS. Pressable apporte déjà la forme, l'anneau de focus et le clavier, mais n'a pas d'état juste ou faux. Deux points à noter : l'état correct désigne **la** bonne réponse et non celle qu'on a cliquée — sans cette distinction, une erreur ne pourrait pas révéler ce qu'il fallait répondre. Et l'état n'est pas porté par la seule couleur : une marque cochée ou barrée apparaît, et elle est nommée, donc un daltonien ou quelqu'un qui écoute la page sait aussi ce qui vient d'être répondu. Le fond reste à 8 % de la teinte, la limite mesurée au-delà de laquelle le texte du thème perd son contraste — c'est la marque qui porte le signal, pas l'aplat.",
     choicePrompt: "Quel département porte le numéro 29 ?",
     choiceAgain: "Recommencer",
+    choiceMultipleTitle: "Plusieurs bonnes réponses",
+    choiceMultipleDescription:
+      "Avec multiple, chaque réponse devient une case à cocher : le rôle checkbox et l'état coché sont annoncés, la barre d'espace et Entrée basculent la case. Avant correction, selected marque ce que le joueur a coché, par une case pleine qui rebondit et une teinte primaire légère — la case porte le signal, pas l'aplat. Après correction, l'état coché reste annoncé, et une bonne réponse que le joueur a laissée passe en missed : coche en contour au lieu de pleine, libellé « Oubliée » et nom accessible « Bonne réponse oubliée », pour ne jamais confondre un oubli avec une réussite par la seule couleur. Au clavier, la case prend sa couleur de survol, rien de plus. Sans multiple, rien ne change.",
+    choiceMultiplePrompt: "Lesquels de ces départements sont bretons ?",
+    choiceMultipleValidate: "Valider",
     countdownTitle: "Laissez filer les dix dernières secondes",
     countdownDescription:
       "L'horloge est celle de useCountdown : recalculée depuis une échéance absolue, elle ne dérive pas et survit à un onglet mis en arrière-plan. Sous le seuil, le temps bat — deux poussées puis un repos, sur une seconde — et emmène la couleur et la barre avec lui. Le battement disparaît en mouvement réduit, mais le rouge, l'icône pleine et la barre restent : l'urgence n'est jamais portée par la seule animation. Le format se décide sur la durée totale et non sur le temps restant, sans quoi un chrono de deux minutes passerait de 1:00 à 59 en cours de route, ce qui se lit comme un défaut d'affichage. Et ce qu'un lecteur d'écran entend est le vrai sujet : le dessin est masqué de l'arbre d'accessibilité et une seule annonce est faite, au passage du seuil — un aria-live sur un décompte rafraîchi dix fois par seconde couvrirait toute la page.",
@@ -256,7 +341,9 @@ const fr = {
     streakValue: "Longueur de la série en cours.",
     multiplier: "Multiplicateur atteint. Au-delà de 1, la série est dite chaude et se colore.",
     choiceState:
-      "correct désigne la bonne réponse, choisie ou non, ce qui permet de la révéler ; incorrect désigne celle qui a été choisie à tort.",
+      "correct désigne la bonne réponse, choisie ou non, ce qui permet de la révéler ; incorrect désigne celle qui a été choisie à tort. selected : cochée par le joueur, pas encore corrigée (anneau sans multiple). missed : bonne réponse non cochée, révélée après correction en mode multiple.",
+    choiceMultiple:
+      "Passe la réponse en case à cocher : rôle checkbox, aria-checked vrai pour selected, correct et incorrect, case dessinée en tête. Sans elle, le rendu et la sémantique de bouton restent ceux d'avant.",
     choiceDisabled: "Ferme la réponse une fois la question tranchée.",
     countdownDuration: "Durée totale, en millisecondes.",
     countdownRunning:
@@ -301,6 +388,11 @@ const en = {
       "The most frequent interaction of any quiz, and the one every application redrew with CSS classes. Pressable already brings the shape, the focus ring and the keyboard, but has no right-or-wrong state. Two things to note: the correct state marks **the** right answer rather than the one clicked — without that distinction, a mistake could not reveal what should have been answered. And the state is not carried by colour alone: a ticked or crossed mark appears, and it is named, so someone colour-blind or listening to the page also knows what was just answered. The background stays at 8% tint, the measured ceiling beyond which the theme's text loses its contrast — the mark carries the signal, not the wash.",
     choicePrompt: "Which department is number 29?",
     choiceAgain: "Start over",
+    choiceMultipleTitle: "Several right answers",
+    choiceMultipleDescription:
+      "With multiple, each answer becomes a checkbox: the checkbox role and the checked state are announced, and Space or Enter toggle it. Before grading, selected marks what the player ticked, with a filled box that bounces in and a light primary tint — the box carries the signal, not the wash. After grading, the checked state is still announced, and a right answer the player left out turns missed: an outlined tick instead of a solid one, a “Missed” caption and the accessible name “Missed correct answer”, so an omission is never told apart from a success by colour alone. On the keyboard, the box takes its hover colour, nothing more. Without multiple, nothing changes.",
+    choiceMultiplePrompt: "Which of these departments are in Brittany?",
+    choiceMultipleValidate: "Check",
     countdownTitle: "Let the last ten seconds run",
     countdownDescription:
       "The clock is useCountdown's: recomputed from an absolute deadline, it never drifts and survives a backgrounded tab. Below the threshold the time beats — two pushes then a rest, over one second — and takes the colour and the bar with it. The beat disappears under reduced motion, but the red, the solid icon and the bar remain: urgency is never carried by animation alone. The format is decided on the total duration rather than on the time left, otherwise a two-minute timer would go from 1:00 to 59 mid-run, which reads as a display glitch. And what a screen reader hears is the real subject: the drawing is hidden from the accessibility tree and a single announcement is made, when the threshold is crossed — an aria-live on a countdown refreshed ten times a second would drown out the whole page.",
@@ -340,7 +432,9 @@ const en = {
     streakValue: "Length of the current streak.",
     multiplier: "Multiplier reached. Above 1 the streak is hot and takes colour.",
     choiceState:
-      "correct marks the right answer, chosen or not, which is what reveals it; incorrect marks the one chosen by mistake.",
+      "correct marks the right answer, chosen or not, which is what reveals it; incorrect marks the one chosen by mistake. selected: ticked by the player, not graded yet (a ring without multiple). missed: a right answer left unticked, revealed after grading in multiple mode.",
+    choiceMultiple:
+      "Turns the answer into a checkbox: checkbox role, aria-checked true for selected, correct and incorrect, a box drawn in front. Without it, rendering and button semantics stay as before.",
     choiceDisabled: "Closes the answer once the question is settled.",
     countdownDuration: "Total duration, in milliseconds.",
     countdownRunning: "Runs the clock. At false, the time left freezes at the exact instant.",
@@ -395,9 +489,15 @@ export default function GameDoc() {
   const choiceRows: PropRow[] = [
     {
       name: "state",
-      type: '"neutral" | "correct" | "incorrect"',
+      type: '"neutral" | "selected" | "correct" | "incorrect" | "missed"',
       defaultValue: '"neutral"',
       description: t.props.choiceState,
+    },
+    {
+      name: "multiple",
+      type: "boolean",
+      defaultValue: "false",
+      description: t.props.choiceMultiple,
     },
     {
       name: "disabled",
@@ -491,6 +591,20 @@ export default function GameDoc() {
           align="stretch"
         >
           <Questionnaire labels={{ prompt: t.demos.choicePrompt, again: t.demos.choiceAgain }} />
+        </DemoCard>
+        <DemoCard
+          title={t.demos.choiceMultipleTitle}
+          description={t.demos.choiceMultipleDescription}
+          code={choiceMultipleCode}
+          align="stretch"
+        >
+          <QuestionnaireMultiple
+            labels={{
+              prompt: t.demos.choiceMultiplePrompt,
+              validate: t.demos.choiceMultipleValidate,
+              again: t.demos.choiceAgain,
+            }}
+          />
         </DemoCard>
       </DocSection>
 

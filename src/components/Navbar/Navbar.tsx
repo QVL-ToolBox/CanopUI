@@ -29,6 +29,7 @@ export interface CanopNavbarProps {
   height?: string;
   mobileFooterPlacement?: CanopMobileFooterPlacement;
   mainElement?: CanopMainElement;
+  hideMobileNavigation?: boolean;
   children: ReactNode;
 }
 
@@ -49,6 +50,7 @@ export function Navbar({
   height = "100dvh",
   mobileFooterPlacement = "floating",
   mainElement = "main",
+  hideMobileNavigation = false,
   children,
 }: CanopNavbarProps) {
   const mode = useNavbarMode();
@@ -69,6 +71,7 @@ export function Navbar({
         sidebarWidget={sidebarWidget}
         actions={actions}
         mainElement={mainElement}
+        navigationHidden={hideMobileNavigation}
       >
         {children}
       </NavbarMobileLayout>

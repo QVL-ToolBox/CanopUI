@@ -340,6 +340,14 @@ const dataDisplayCategory: NavCategory = {
       },
     },
     {
+      path: "/components/media-figure",
+      title: same("MediaFigure"),
+      description: {
+        fr: "Cadre d'image à ratio fixe, chargé à la demande, avec crédit en légende.",
+        en: "Fixed-ratio image frame, loaded on demand, with its credit as a caption.",
+      },
+    },
+    {
       path: "/components/data-table",
       title: same("DataTable"),
       description: {
@@ -385,6 +393,14 @@ const dataDisplayCategory: NavCategory = {
       description: {
         fr: "Initiales d'un nom sur une teinte du thème, stable d'un écran à l'autre.",
         en: "Initials of a name on a theme tint, stable from one screen to the next.",
+      },
+    },
+    {
+      path: "/components/leaderboard",
+      title: same("Leaderboard"),
+      description: {
+        fr: "Podium des trois premiers et lignes de classement, joueur connecté mis en avant.",
+        en: "Top-three podium and leaderboard rows, with the signed-in player highlighted.",
       },
     },
     {
@@ -543,6 +559,14 @@ const feedbackCategory: NavCategory = {
       description: {
         fr: "État vide illustré avec titre, description et action.",
         en: "Illustrated empty state with title, description and action.",
+      },
+    },
+    {
+      path: "/components/answer-sheet",
+      title: same("AnswerSheet"),
+      description: {
+        fr: "Panneau de correction : verdict, explication, article source et bouton Continuer.",
+        en: "Correction panel: verdict, explanation, source article and Continue button.",
       },
     },
   ],
@@ -841,6 +865,14 @@ const modulesCategory: NavCategory = {
       description: {
         fr: "Pièces de partie : vies, série avec multiplicateur, éclair et grille partageable.",
         en: "Round pieces: lives, streak with multiplier, flash and shareable grid.",
+      },
+    },
+    {
+      path: "/components/progression",
+      title: same("Progression"),
+      description: {
+        fr: "Barre de session et jauge d'XP, récapitulatif de fin de session, parcours des leçons.",
+        en: "Session bar and XP gauge, end-of-session summary, lesson path.",
       },
     },
     {

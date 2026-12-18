@@ -1,6 +1,19 @@
 import { CanopApiError } from "./ApiError";
 
 const NO_CONTENT_STATUS = 204;
+const MS_PER_SECOND = 1000;
+const RETRY_AFTER_SECONDS = /^\d+$/;
+const RETRY_AFTER_HTTP_DATE = /^[A-Za-z]{3}, \d{2} [A-Za-z]{3} \d{4} \d{2}:\d{2}:\d{2} GMT$/;
+
+function parseRetryAfter(value: string | null): number | undefined {
+  const trimmed = value?.trim();
+  if (!trimmed) return undefined;
+  if (RETRY_AFTER_SECONDS.test(trimmed)) return Number(trimmed);
+  if (!RETRY_AFTER_HTTP_DATE.test(trimmed)) return undefined;
+  const date = Date.parse(trimmed);
+  if (Number.isNaN(date)) return undefined;
+  return Math.max(0, Math.ceil((date - Date.now()) / MS_PER_SECOND));
+}
 
 export async function parseApiError(response: Response): Promise<CanopApiError> {
   let message = `Erreur ${response.status}`;
@@ -13,7 +26,8 @@ export async function parseApiError(response: Response): Promise<CanopApiError> 
   } catch {
     message = `Erreur ${response.status}`;
   }
-  return new CanopApiError(response.status, message, code);
+  const retryAfterSeconds = parseRetryAfter(response.headers.get("Retry-After"));
+  return new CanopApiError(response.status, message, code, retryAfterSeconds);
 }
 
 export async function parseJsonBody<T>(response: Response): Promise<T> {

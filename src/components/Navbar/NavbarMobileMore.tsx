@@ -25,7 +25,7 @@ export function NavbarMobileMore({ items, active, activeHref, onNavigate }: Navb
         icon="more"
         active={active}
         popover={popover}
-        tooltipPlacement={MOBILE_TILE_PLACEMENT.tooltip}
+        shape={MOBILE_TILE_PLACEMENT.shape}
       />
       <NavbarTilePopover popover={popover} placement={MOBILE_TILE_PLACEMENT}>
         <NavbarOverflowList

@@ -4,6 +4,7 @@ import { SlidingIndicatorGroup } from "../../motion/SlidingIndicatorGroup";
 import { type CanopNavbarItem } from "./navigation";
 import { NavbarMobileItem } from "./NavbarMobileItem";
 import { NavbarMobileMore } from "./NavbarMobileMore";
+import { navbarMobileVisibilitySx } from "./navbarMobileVisibility";
 import { NAVBAR_MOBILE_BAR_GAP } from "./navbarOverflow";
 import {
   NAVBAR_MOBILE_BAR_LEFT,
@@ -14,24 +15,35 @@ import {
   NAVBAR_MOBILE_BAR_RIGHT,
 } from "./navbarStyles";
 import { navbarFloatingSurfaceSx } from "./navbarSurface";
-import { NavbarTileTooltipProvider } from "./NavbarTileTooltipProvider";
+import { NAVBAR_BG_BOTTOM, NAVBAR_PILL_RADIUS } from "./navbarTone";
 import { useNavbarMobileOverflow } from "./useNavbarMobileOverflow";
 
 export interface NavbarMobileBarProps {
   items: CanopNavbarItem[];
   activeHref?: string;
   onNavigate?: (href: string) => void;
+  hidden?: boolean;
 }
 
-export function NavbarMobileBar({ items, activeHref, onNavigate }: NavbarMobileBarProps) {
+export function NavbarMobileBar({
+  items,
+  activeHref,
+  onNavigate,
+  hidden = false,
+}: NavbarMobileBarProps) {
   const { t } = useTranslation();
-  const { barRef, visible, overflow, overflowActive } = useNavbarMobileOverflow(items, activeHref);
+  const { barRef, visible, overflow, overflowActive, columns } = useNavbarMobileOverflow(
+    items,
+    activeHref,
+  );
 
   return (
     <Box
       ref={barRef}
       component="nav"
       aria-label={t("canop.navbar.navigation")}
+      aria-hidden={hidden || undefined}
+      inert={hidden}
       sx={{
         bottom: NAVBAR_MOBILE_BAR_OFFSET,
         left: NAVBAR_MOBILE_BAR_LEFT,
@@ -40,37 +52,39 @@ export function NavbarMobileBar({ items, activeHref, onNavigate }: NavbarMobileB
         boxSizing: "border-box",
         minWidth: 0,
         maxWidth: NAVBAR_MOBILE_BAR_MAX_WIDTH,
-        display: "flex",
-        justifyContent: "space-around",
+        display: "grid",
+        gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
         alignItems: "center",
         gap: NAVBAR_MOBILE_BAR_GAP,
         paddingX: NAVBAR_MOBILE_BAR_PADDING_X,
         paddingY: NAVBAR_MOBILE_BAR_PADDING_Y,
         overflowX: "clip",
-        "& > *": { flexShrink: 0 },
-        ...navbarFloatingSurfaceSx({ position: "fixed" }),
+        ...navbarFloatingSurfaceSx({
+          background: NAVBAR_BG_BOTTOM,
+          position: "fixed",
+          radius: NAVBAR_PILL_RADIUS,
+        }),
+        ...navbarMobileVisibilitySx(hidden),
       }}
     >
-      <NavbarTileTooltipProvider>
-        <SlidingIndicatorGroup>
-          {visible.map((item) => (
-            <NavbarMobileItem
-              key={item.href}
-              item={item}
-              activeHref={activeHref}
-              onNavigate={onNavigate}
-            />
-          ))}
-          {overflow.length > 0 && (
-            <NavbarMobileMore
-              items={overflow}
-              active={overflowActive}
-              activeHref={activeHref}
-              onNavigate={onNavigate}
-            />
-          )}
-        </SlidingIndicatorGroup>
-      </NavbarTileTooltipProvider>
+      <SlidingIndicatorGroup>
+        {visible.map((item) => (
+          <NavbarMobileItem
+            key={item.href}
+            item={item}
+            activeHref={activeHref}
+            onNavigate={onNavigate}
+          />
+        ))}
+        {overflow.length > 0 && (
+          <NavbarMobileMore
+            items={overflow}
+            active={overflowActive}
+            activeHref={activeHref}
+            onNavigate={onNavigate}
+          />
+        )}
+      </SlidingIndicatorGroup>
     </Box>
   );
 }

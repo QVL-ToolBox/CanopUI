@@ -6,6 +6,7 @@ import { DocSection } from "../../kit/DocSection";
 import { PropsTable, type PropRow } from "../../kit/PropsTable";
 import { useDocLocale } from "../../i18n/useDocLocale";
 import { useHiddenSeasonalDecor } from "../../season/useHiddenSeasonalDecor";
+import { PageScaffoldMobileHeaderDemo } from "./pageScaffold/PageScaffoldMobileHeaderDemo";
 
 const importCode = `import { PageScaffold } from "@canop/ui";`;
 
@@ -58,13 +59,47 @@ const titleFooterCode = `<PageScaffold
   </PageContent>
 </PageScaffold>`;
 
+const mobileHeaderCode = `const [sessionRunning, setSessionRunning] = useState(false);
+
+<PageScaffold
+  navbarTitle="Roadeo"
+  title="Accueil"
+  headerInfo={[
+    { id: "streak", label: "12 jours", icon: "fire", ariaLabel: "Série de 12 jours" },
+    { id: "xp", label: "1 480 XP", icon: "star", ariaLabel: "1 480 points d'expérience" },
+  ]}
+  hideMobileNavigation={sessionRunning}
+  activeHref="/accueil"
+  items={[
+    { label: "Accueil", icon: "home", href: "/accueil" },
+    { label: "Trajets", icon: "car", href: "/trajets" },
+    { label: "Défis", icon: "award", href: "/defis" },
+    { label: "Profil", icon: "user", href: "/profil" },
+  ]}
+>
+  <PageContent>
+    <Button onClick={() => setSessionRunning((running) => !running)}>
+      {sessionRunning ? "Terminer la session" : "Démarrer une session"}
+    </Button>
+  </PageContent>
+</PageScaffold>`;
+
 const fr = {
   intro:
     "Gabarit d'application complet : barre de navigation responsive, en-tête de page, zone de contenu défilante et pied de page. Il orchestre le Navbar et accueille un PageContent pour construire un écran applicatif en quelques props.",
   sections: {
     basic: "Usage de base",
     titleFooter: "Titre et pied de page",
+    mobileHeader: "En-tête mobile léger",
     api: "API",
+  },
+  mobileHeader: {
+    title: "Nom de l'app, pastilles et navigation masquable",
+    description:
+      "Sur mobile, l'en-tête se réduit au nom de l'app (navbarTitle, ou title à défaut) et aux pastilles headerInfo, posés sur le fond sans bandeau ; la navigation est une pilule flottante en bas. hideMobileNavigation la fait glisser hors de l'écran pendant une session plein écran. Ouvrez la vitrine sur un téléphone, ou en vue responsive à moins de 600 px, pour voir le rendu mobile.",
+    start: "Démarrer une session",
+    stop: "Terminer la session",
+    hint: "Démarrez une session : la navigation glisse hors de l'écran et le contenu reprend toute la hauteur.",
   },
   demos: {
     basic: {
@@ -79,19 +114,28 @@ const fr = {
     },
   },
   props: {
-    subtitle: "Ligne de précision sous le titre de page.",
-    headerActions: "Actions de l'en-tête de page, dont actionsPlacement décide de la place.",
+    subtitle: "Ligne de précision sous le titre de page. Non affichée sur mobile.",
+    headerActions:
+      "Actions de l'en-tête de page, dont actionsPlacement décide de la place. Sur mobile, à droite des pastilles headerInfo.",
+    headerInfo:
+      "Pastilles d'information de l'app (série, points…) : libellé, icône et texte lu optionnels. À droite du nom de l'app sur mobile, avant les actions de l'en-tête sur tablette et bureau. Une ou deux sur mobile.",
+    hideMobileNavigation:
+      "Masque la pilule de navigation mobile, qui glisse hors de l'écran, et rend sa hauteur au contenu : pour une session plein écran. Sans effet sur tablette et bureau.",
     height:
       "Hauteur de l'ossature, transmise à la Navbar. À réduire quand la page est posée dans un cadre plutôt que dans la fenêtre.",
     items: "Éléments de navigation affichés dans la barre latérale ou la barre mobile.",
-    title: "Titre principal de la page, affiché dans l'en-tête de la zone de contenu.",
+    title:
+      "Titre principal de la page, affiché dans l'en-tête de la zone de contenu. Sur mobile, il tient lieu de nom de l'app sans navbarTitle, sinon il reste annoncé aux lecteurs d'écran sans être affiché.",
     titleLevel:
       "Niveau sémantique du titre de page : un titre h1 à h4, ou « text » pour un simple paragraphe, utile quand le gabarit est imbriqué dans une page qui a déjà son h1, comme la démo ci-dessus. La taille affichée ne change pas.",
     mainElement:
       "Balise de la zone de contenu : main par défaut, div quand le gabarit est imbriqué dans une page qui a déjà son main, comme les démos de cette page.",
     backgroundTone:
       "Couleur de la trame lave quand background vaut shapes : primary, ou accent comme le fond de cette vitrine. Sans effet sur la canopée.",
-    navbarTitle: "Titre affiché en haut de la barre de navigation.",
+    backgroundAnimated:
+      "false fige le fond : l'image d'affiche à la place de la vidéo de la canopée, une trame lave immobile. Pour l'économie de données ou un réseau lent. Le mouvement réduit du système fige toujours le fond, quelle que soit la valeur.",
+    navbarTitle:
+      "Nom de l'app : en haut de la barre latérale sur bureau, à gauche de l'en-tête léger sur mobile.",
     navbarTitleLevel:
       "Niveau sémantique du titre de la barre, transmis à Navbar en titleLevel. Le titre de page étant déjà un h1, préférez 2 ou « text ».",
     activeHref:
@@ -124,7 +168,16 @@ const en: typeof fr = {
   sections: {
     basic: "Basic usage",
     titleFooter: "Title and footer",
+    mobileHeader: "Light mobile header",
     api: "API",
+  },
+  mobileHeader: {
+    title: "App name, info pills and hideable navigation",
+    description:
+      "On mobile, the header boils down to the app name (navbarTitle, or title as a fallback) and the headerInfo pills, laid on the background without a banner; navigation is a floating pill at the bottom. hideMobileNavigation slides it off screen during a full-screen session. Open the showcase on a phone, or in a responsive view under 600 px, to see the mobile rendering.",
+    start: "Start a session",
+    stop: "End the session",
+    hint: "Start a session: the navigation slides off screen and the content takes the full height back.",
   },
   demos: {
     basic: {
@@ -139,19 +192,28 @@ const en: typeof fr = {
     },
   },
   props: {
-    subtitle: "Clarifying line below the page title.",
-    headerActions: "Page header actions, whose position actionsPlacement decides.",
+    subtitle: "Clarifying line below the page title. Not shown on mobile.",
+    headerActions:
+      "Page header actions, whose position actionsPlacement decides. On mobile, to the right of the headerInfo pills.",
+    headerInfo:
+      "App info pills (streak, points…): label, optional icon and spoken text. To the right of the app name on mobile, before the header actions on tablet and desktop. One or two on mobile.",
+    hideMobileNavigation:
+      "Hides the mobile navigation pill, which slides off screen, and gives its height back to the content: for a full-screen session. No effect on tablet and desktop.",
     height:
       "Height of the frame, passed on to the Navbar. Lower it when the page sits inside a container rather than the viewport.",
     items: "Navigation items shown in the sidebar or the mobile bar.",
-    title: "Main page title, shown in the content area header.",
+    title:
+      "Main page title, shown in the content area header. On mobile, it stands in for the app name without navbarTitle; otherwise it is still announced to screen readers without being shown.",
     titleLevel:
       "Semantic level of the page title: an h1 to h4 heading, or “text” for a plain paragraph, useful when the template is nested in a page that already has its h1, like the demo above. The displayed size does not change.",
     mainElement:
       "Tag of the content area: main by default, div when the template is nested in a page that already has its main, like this page's demos.",
     backgroundTone:
       "Colour of the lava dot grid when background is shapes: primary, or accent like this showcase's background. No effect on the canopy.",
-    navbarTitle: "Title shown at the top of the navigation bar.",
+    backgroundAnimated:
+      "false freezes the background: the poster image instead of the canopy video, a still lava dot grid. For data saving or a slow network. The system reduced-motion setting always freezes the background, whatever the value.",
+    navbarTitle:
+      "App name: at the top of the sidebar on desktop, on the left of the light header on mobile.",
     navbarTitleLevel:
       "Semantic level of the bar title, passed to Navbar as titleLevel. The page title already being an h1, prefer 2 or “text”.",
     activeHref:
@@ -288,6 +350,12 @@ export default function PageScaffoldDoc() {
       description: t.props.backgroundTone,
     },
     {
+      name: "backgroundAnimated",
+      type: "boolean",
+      defaultValue: "true",
+      description: t.props.backgroundAnimated,
+    },
+    {
       name: "children",
       type: "ReactNode",
       required: true,
@@ -295,6 +363,13 @@ export default function PageScaffoldDoc() {
     },
     { name: "subtitle", type: "string", description: t.props.subtitle },
     { name: "headerActions", type: "ReactNode", description: t.props.headerActions },
+    { name: "headerInfo", type: "CanopPageHeaderInfo[]", description: t.props.headerInfo },
+    {
+      name: "hideMobileNavigation",
+      type: "boolean",
+      defaultValue: "false",
+      description: t.props.hideMobileNavigation,
+    },
     { name: "height", type: "string", defaultValue: '"100dvh"', description: t.props.height },
     { name: "skeleton", type: "boolean", defaultValue: "true", description: t.props.skeleton },
   ];
@@ -359,6 +434,20 @@ export default function PageScaffoldDoc() {
               </PageContent>
             </PageScaffold>
           </DemoScreen>
+        </DemoCard>
+      </DocSection>
+      <DocSection title={t.sections.mobileHeader}>
+        <DemoCard
+          title={t.mobileHeader.title}
+          description={t.mobileHeader.description}
+          code={mobileHeaderCode}
+          align="stretch"
+        >
+          <PageScaffoldMobileHeaderDemo
+            startLabel={t.mobileHeader.start}
+            stopLabel={t.mobileHeader.stop}
+            hint={t.mobileHeader.hint}
+          />
         </DemoCard>
       </DocSection>
       <DocSection title={t.sections.api}>

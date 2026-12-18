@@ -15,17 +15,21 @@ import { bleedThroughPageBottom } from "../_shared/pageBottomInset";
 import type { CanopTitleLevel } from "../_shared/titleLevel";
 import { PageBackdrop, type CanopPageBackground } from "./PageBackdrop";
 import { PageHeader } from "./PageHeader";
+import { PageHeaderLight } from "./PageHeaderLight";
+import type { CanopPageHeaderInfo } from "./pageHeaderInfo";
 import { PageSeasonalBackdrop } from "./PageSeasonalBackdrop";
 import { RouteBoundary } from "./RouteBoundary";
 import { usePageScaffold, type CanopActionsPlacement } from "./usePageScaffold";
 
-export type { CanopPageBackground, CanopActionsPlacement };
+export type { CanopPageBackground, CanopActionsPlacement, CanopPageHeaderInfo };
 
 export interface CanopPageScaffoldProps {
   title?: string;
   titleLevel?: CanopTitleLevel;
   subtitle?: string;
   headerActions?: ReactNode;
+  headerInfo?: CanopPageHeaderInfo[];
+  hideMobileNavigation?: boolean;
   navbarTitle?: string;
   navbarTitleLevel?: CanopNavbarTitleLevel;
   items: CanopNavbarItem[];
@@ -41,6 +45,7 @@ export interface CanopPageScaffoldProps {
   height?: string;
   background?: CanopPageBackground;
   backgroundTone?: CanopBackgroundTone;
+  backgroundAnimated?: boolean;
   mobileFooterPlacement?: CanopMobileFooterPlacement;
   actionsPlacement?: CanopActionsPlacement;
   mainElement?: CanopMainElement;
@@ -75,6 +80,8 @@ export function PageScaffold({
   titleLevel,
   subtitle,
   headerActions,
+  headerInfo,
+  hideMobileNavigation = false,
   navbarTitle,
   navbarTitleLevel,
   items,
@@ -90,17 +97,32 @@ export function PageScaffold({
   height,
   background = "canopy",
   backgroundTone = "primary",
+  backgroundAnimated = true,
   mobileFooterPlacement = "floating",
   actionsPlacement = "header",
   mainElement,
   skeleton = true,
   children,
 }: CanopPageScaffoldProps) {
-  const { isMobile, pageContext, inlineActions, floatingActions, enter } = usePageScaffold({
+  const {
+    isMobile,
+    headerLayout,
+    lightHeader,
+    pageContext,
+    inlineActions,
+    floatingActions,
+    enter,
+    backdropAnimated,
+  } = usePageScaffold({
     items,
     activeHref,
     headerActions,
     actionsPlacement,
+    title,
+    titleLevel,
+    navbarTitle,
+    navbarTitleLevel,
+    backgroundAnimated,
   });
   const { t } = useTranslation();
 
@@ -122,6 +144,7 @@ export function PageScaffold({
       height={height}
       mobileFooterPlacement={mobileFooterPlacement}
       mainElement={mainElement}
+      hideMobileNavigation={hideMobileNavigation}
     >
       <Box
         sx={{
@@ -134,7 +157,7 @@ export function PageScaffold({
           ...bleedThroughPageBottom(),
         }}
       >
-        <PageBackdrop background={background} tone={backgroundTone} />
+        <PageBackdrop background={background} tone={backgroundTone} animated={backdropAnimated} />
         <PageSeasonalBackdrop />
         <motion.div
           initial={enter.container.initial}
@@ -143,14 +166,24 @@ export function PageScaffold({
           style={foregroundStyle}
         >
           <motion.div variants={enter.item.variants} style={headerItemStyle}>
-            <PageHeader
-              title={title}
-              titleLevel={titleLevel}
-              context={pageContext}
-              subtitle={subtitle}
-              actions={inlineActions}
-              compact={isMobile}
-            />
+            {headerLayout === "light" ? (
+              <PageHeaderLight
+                brand={lightHeader.brand}
+                hiddenTitle={lightHeader.hiddenTitle}
+                info={headerInfo}
+                actions={inlineActions}
+              />
+            ) : (
+              <PageHeader
+                title={title}
+                titleLevel={titleLevel}
+                context={pageContext}
+                subtitle={subtitle}
+                actions={inlineActions}
+                info={headerInfo}
+                compact={isMobile}
+              />
+            )}
           </motion.div>
           <motion.div variants={enter.item.variants} style={contentItemStyle}>
             <RouteBoundary enabled={skeleton}>{children}</RouteBoundary>

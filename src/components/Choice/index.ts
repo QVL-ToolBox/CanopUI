@@ -1,1 +1,6 @@
-export { Choice, type CanopChoiceProps, type CanopChoiceState } from "./Choice";
+export {
+  Choice,
+  type CanopChoiceProps,
+  type CanopChoiceState,
+  type CanopChoiceVerdict,
+} from "./Choice";

@@ -107,6 +107,8 @@ export const NAVBAR_POPOVER_SHADOW = "var(--canop-drop-shadow-e4)";
 
 export const NAVBAR_RADIUS = "var(--canop-radius-xl)";
 
+export const NAVBAR_PILL_RADIUS = "var(--canop-radius-pill)";
+
 export const NAVBAR_EDGE = read(EDGE_VAR);
 
 export const NAVBAR_TEXT = read(TEXT_VAR);

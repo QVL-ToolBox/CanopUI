@@ -24,6 +24,7 @@ export function NavbarTileItem({ item, activeHref, onNavigate, placement }: Navb
         active={active}
         onNavigate={onNavigate}
         tooltipPlacement={placement.tooltip}
+        shape={placement.shape}
       />
     );
   }
@@ -36,6 +37,7 @@ export function NavbarTileItem({ item, activeHref, onNavigate, placement }: Navb
         active={active}
         popover={popover}
         tooltipPlacement={placement.tooltip}
+        shape={placement.shape}
         badge
       />
       <NavbarTilePopover popover={popover} placement={placement}>

@@ -3,6 +3,7 @@ export class CanopApiError extends Error {
     public status: number,
     message: string,
     public code?: string,
+    public retryAfterSeconds?: number,
   ) {
     super(message);
     this.name = "ApiError";

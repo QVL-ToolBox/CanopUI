@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { tokens } from "../../tokens";
 import { avoidPageTopRight } from "../_shared/pageTopRightInset";
 import { titleTag, type CanopTitleLevel } from "../_shared/titleLevel";
+import { PageHeaderInfoList } from "./PageHeaderInfoList";
+import { hasPageHeaderInfo, type CanopPageHeaderInfo } from "./pageHeaderInfo";
 
 const { app } = tokens.typography;
 
@@ -15,6 +17,7 @@ export interface CanopPageHeaderProps {
   context?: string;
   subtitle?: string;
   actions?: ReactNode;
+  info?: CanopPageHeaderInfo[];
   compact?: boolean;
 }
 
@@ -24,9 +27,11 @@ export function PageHeader({
   context,
   subtitle,
   actions,
+  info,
   compact = false,
 }: CanopPageHeaderProps) {
-  if (!title && !context && !subtitle && !actions) return null;
+  const infoList = hasPageHeaderInfo(info) ? info : undefined;
+  if (!title && !context && !subtitle && !actions && !infoList) return null;
 
   return (
     <Stack
@@ -89,7 +94,7 @@ export function PageHeader({
           </Typography>
         ) : null}
       </Stack>
-      {actions ? (
+      {actions || infoList ? (
         <Stack
           direction="row"
           spacing={1}
@@ -100,6 +105,7 @@ export function PageHeader({
             flexWrap: "wrap",
           }}
         >
+          {infoList ? <PageHeaderInfoList info={infoList} /> : null}
           {actions}
         </Stack>
       ) : null}

@@ -1,8 +1,7 @@
 import { useLayoutEffect, useState } from "react";
 import { mobileBarSlots } from "./navbarOverflow";
-import { NAVBAR_TILE_SIZE_REM } from "./navbarTile";
 
-function measureBarSlots(bar: HTMLElement): number | null {
+function measureBarSlots(bar: HTMLElement, tileWidthRem: number): number | null {
   const barStyle = getComputedStyle(bar);
   const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
   const contentWidth =
@@ -10,23 +9,23 @@ function measureBarSlots(bar: HTMLElement): number | null {
   if (!(contentWidth > 0) || !(rootFontSize > 0)) return null;
   return mobileBarSlots({
     contentWidth,
-    tileWidth: NAVBAR_TILE_SIZE_REM * rootFontSize,
+    tileWidth: tileWidthRem * rootFontSize,
     gap: parseFloat(barStyle.columnGap) || 0,
   });
 }
 
-export function useNavbarBarSlots(bar: HTMLElement | null): number | null {
+export function useNavbarBarSlots(bar: HTMLElement | null, tileWidthRem: number): number | null {
   const [slots, setSlots] = useState<number | null>(null);
 
   useLayoutEffect(() => {
     if (!bar) return;
-    const update = () => setSlots(measureBarSlots(bar));
+    const update = () => setSlots(measureBarSlots(bar, tileWidthRem));
     update();
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(update);
     observer.observe(bar);
     return () => observer.disconnect();
-  }, [bar]);
+  }, [bar, tileWidthRem]);
 
   return slots;
 }

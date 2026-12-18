@@ -3,10 +3,15 @@ import type { Variants } from "framer-motion";
 import type { ReactNode } from "react";
 import { motionDurationSeconds, motionEasing, useReducedMotion } from "../../motion";
 import type { CanopNavbarItem } from "../Navbar";
+import { useNavbarMode } from "../Navbar/useNavbarMode";
+import type { CanopTitleLevel } from "../_shared/titleLevel";
+import { resolvePageHeaderBrand, type PageHeaderBrandContent } from "./pageHeaderBrandContent";
 
 const ENTER_DISTANCE = "0.75rem";
 
 export type CanopActionsPlacement = "header" | "floating";
+
+export type PageHeaderLayout = "bar" | "light";
 
 export interface CanopPageEnterMotion {
   container: { initial: string; animate: string; variants: Variants };
@@ -18,14 +23,22 @@ export interface UsePageScaffoldParams {
   activeHref?: string;
   headerActions?: ReactNode;
   actionsPlacement?: CanopActionsPlacement;
+  title?: string;
+  titleLevel?: CanopTitleLevel;
+  navbarTitle?: string;
+  navbarTitleLevel?: CanopTitleLevel;
+  backgroundAnimated?: boolean;
 }
 
 export interface UsePageScaffoldResult {
   isMobile: boolean;
+  headerLayout: PageHeaderLayout;
+  lightHeader: PageHeaderBrandContent;
   pageContext?: string;
   inlineActions?: ReactNode;
   floatingActions?: ReactNode;
   enter: CanopPageEnterMotion;
+  backdropAnimated: boolean;
 }
 
 function resolveActiveLabel(items: CanopNavbarItem[], activeHref?: string): string | undefined {
@@ -42,8 +55,14 @@ export function usePageScaffold({
   activeHref,
   headerActions,
   actionsPlacement = "header",
+  title,
+  titleLevel,
+  navbarTitle,
+  navbarTitleLevel,
+  backgroundAnimated = true,
 }: UsePageScaffoldParams): UsePageScaffoldResult {
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
+  const navbarMode = useNavbarMode();
   const reduced = useReducedMotion();
   const isFloating = actionsPlacement === "floating";
 
@@ -77,9 +96,12 @@ export function usePageScaffold({
 
   return {
     isMobile,
+    headerLayout: navbarMode === "mobile" ? "light" : "bar",
+    lightHeader: resolvePageHeaderBrand({ navbarTitle, navbarTitleLevel, title, titleLevel }),
     pageContext: resolveActiveLabel(items, activeHref),
     inlineActions: isFloating ? undefined : headerActions,
     floatingActions: isFloating ? headerActions : undefined,
     enter,
+    backdropAnimated: backgroundAnimated && !reduced,
   };
 }
