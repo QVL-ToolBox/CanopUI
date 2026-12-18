@@ -4,13 +4,6 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/) et le versioni
 
 ## [Non publié]
 
-## [2.6.1] - 2026-12-18
-
-### Ajouté
-
-- **`CanopApiError` : `retryAfterSeconds` (#395).** `parseApiError`, donc `createApiClient` et le transport de téléversement, lit l'en-tête `Retry-After` de la réponse en erreur et le pose sur l'erreur en secondes entières : une valeur en secondes est reprise telle quelle, une date HTTP (`Wed, 21 Oct 2026 07:28:00 GMT`) devient le délai restant, arrondi au supérieur et jamais négatif (0 pour une date passée). En-tête absent, vide ou invalide : `undefined`. Pour afficher « réessaie dans N secondes » après un `429`. Ajout purement additif : quatrième paramètre facultatif du constructeur, `status`, `message` et `code` inchangés.
-- **Vitrine : page `http`**, champ `retryAfterSeconds` dans la table de `CanopApiError` et exemple de lecture après un `429`.
-
 ## [2.6.0] - 2026-12-17
 
 ### Ajouté
