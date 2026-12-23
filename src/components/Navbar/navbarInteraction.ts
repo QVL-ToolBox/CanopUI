@@ -1,6 +1,7 @@
 import type { CSSObject } from "@mui/material/styles";
 import { squircleFill } from "../../squircle";
 import { hoverOrKeyboardFocus, withoutFocusRing } from "../../interaction";
+import { withoutTextSelection } from "../../interaction/nativeGestures";
 import {
   NAVBAR_ACTIVE_INK,
   NAVBAR_HOVER_FILL,
@@ -40,6 +41,7 @@ export function navbarInteractionSx(active: boolean, onIndicator = active): CSSO
     color: restingInk(active, onIndicator),
     transition: COLOR_TRANSITION,
     ...withoutFocusRing,
+    ...withoutTextSelection,
     [hoverOrKeyboardFocus()]: onIndicator ? {} : navbarHoverSx,
     ...pressSx,
   };

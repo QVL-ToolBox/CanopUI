@@ -62,6 +62,7 @@ export function SegmentedControlOption<T extends string>({
       aria-label={ariaLabel}
       tabIndex={selected ? 0 : -1}
       disabled={option.disabled}
+      disableRipple
       onClick={onSelect}
       sx={{
         position: "relative",

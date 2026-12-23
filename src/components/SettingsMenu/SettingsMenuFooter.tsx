@@ -73,6 +73,7 @@ export function SettingsMenuFooter({
             <IconButton
               component="a"
               href={infoHref}
+              draggable={false}
               onClick={onNavigate}
               aria-label={t("canop.navbar.legalInfo")}
               sx={linkButtonSx}
@@ -84,6 +85,7 @@ export function SettingsMenuFooter({
             <IconButton
               component="a"
               href={supportHref}
+              draggable={false}
               onClick={onNavigate}
               aria-label={t("canop.navbar.reportBug")}
               sx={linkButtonSx}

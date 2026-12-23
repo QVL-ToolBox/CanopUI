@@ -1,9 +1,11 @@
 import Box from "@mui/material/Box";
+import type { RefCallback } from "react";
 import { squircleClip } from "../../squircle";
 import type { CanopLightboxItem } from "./Lightbox";
 
 export interface LightboxMediaProps {
   item: CanopLightboxItem;
+  frameRef: RefCallback<HTMLElement>;
 }
 
 const shadowCarrierSx = {
@@ -11,10 +13,10 @@ const shadowCarrierSx = {
   filter: "var(--canop-drop-shadow-e5)",
 } as const;
 
-export function LightboxMedia({ item }: LightboxMediaProps) {
+export function LightboxMedia({ item, frameRef }: LightboxMediaProps) {
   if (item.kind === "video") {
     return (
-      <Box sx={shadowCarrierSx}>
+      <Box ref={frameRef} sx={shadowCarrierSx}>
         <Box
           component="video"
           src={item.src}
@@ -37,6 +39,7 @@ export function LightboxMedia({ item }: LightboxMediaProps) {
   if (item.kind === "document") {
     return (
       <Box
+        ref={frameRef}
         component="iframe"
         src={item.src}
         title={item.title ?? item.alt ?? item.src}
@@ -54,11 +57,12 @@ export function LightboxMedia({ item }: LightboxMediaProps) {
   }
 
   return (
-    <Box sx={shadowCarrierSx}>
+    <Box ref={frameRef} sx={shadowCarrierSx}>
       <Box
         component="img"
         src={item.src}
         alt={item.alt ?? item.title ?? ""}
+        draggable={false}
         sx={{
           ...squircleClip("var(--canop-radius-md)"),
           display: "block",

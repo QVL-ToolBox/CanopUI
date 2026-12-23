@@ -2,7 +2,40 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/) et le versioning [semver](https://semver.org/lang/fr/). Seules les versions de `canopui` à partir de la 0.0.0 sont listées ici (taguées `v3.0.0` à `v3.1.1` à l'époque) ; les versions plus anciennes n'y figurent plus.
 
-## [Non publié]
+## [3.0.0] - 2026-12-23
+
+Version majeure : la palette du thème ne suit plus le mode, voir la rupture dans « Modifié » et le guide [`docs/MIGRATION-3.0.md`](docs/MIGRATION-3.0.md).
+
+### Ajouté
+
+- **Animations de composants, à activer (#427, #483, #489, #492).** `ConfirmDialog` et `DeleteButton` : `holdToConfirm` demande un appui maintenu d'une seconde. `Lightbox` : `getThumbnail` fait partir l'image de sa miniature et l'y ramène. `QuickAddList` fait glisser l'élément ajouté à sa place. `CheckListItem` : `swipeable` et `onDelete` ajoutent le balayage pour terminer ou supprimer.
+- **`Checkbox` : `indeterminate` ; `StatusChip` : `icon` ; `Toast` : `closable` ; `Rating` : `animateOnMount` (#479, #493, #485, #487).**
+- **Mouvement de page (#481, #488).** `usePageScroll` défile vers le haut ou vers une ancre, `Reveal` fait apparaître un bloc à son entrée à l'écran, `useScrollRestoration` et `PageContent.scrollKey` retrouvent la position d'une page. `useSharedElementTransition` et `sharedElement` agrandissent une carte vers son détail.
+- **`Thermometer` : seuils, échelle et hauteur réglables (#433).** `low` ajoute un seuil froid (couleur `info`, niveau « basse »), absent par défaut. `low`, `high` et `critical` acceptent un nombre ou `{ value, label, color }` : `label` remplace le nombre de l'échelle et le niveau annoncé, `color` la couleur du seuil. `formatScale` écrit les graduations en nombre seul (`"number"`, par défaut), comme la valeur affichée (`"value"`, avec `formatValue` ou `unit`) ou par une fonction. `showScale={false}` masque l'échelle, `height` fixe la hauteur de la jauge en rem. Types `CanopThermometerThreshold` et `CanopThermometerScaleFormat` exportés, message `canop.thermometer.low` (fr et en). `CanopThermometerLevel` gagne `"low"` : un `switch` exhaustif côté consommateur doit le traiter.
+- **`LegalLinks` : quatre liens et mode `links` (#436).** Avec `authPortalUrl`, le composant affiche CGU, mentions légales, confidentialité et cookies. Avec `links` (`CanopLegalLink[]`), il n'affiche que les liens donnés : pour le portail qui héberge ces pages, ou une app sans compte. Type `CanopLegalLink` exporté.
+- **`LEGAL_PATHS` (#436)** : chemins des quatre pages légales sur le portail d'authentification (`/cgu`, `/mentions-legales`, `/confidentialite`, `/cookies`).
+- **`LegalDocument` : gabarit de page légale (#436).** Encart `notice` facultatif, puis une section titrée par entrée de `sections` ; `headingLevel` (3 par défaut) choisit la balise des titres. Aucun texte n'est fourni. Types `CanopLegalDocumentProps` et `CanopLegalSection` exportés.
+- **Messages i18n** `canop.legal.privacy` et `canop.legal.cookies` (fr et en) (#436).
+- **Vitrine : page `LegalDocument`**, page `LegalLinks` mise à jour (#436).
+- **Vitrine : page « Informations légales » (#445).** `#/informations-legales`, en français et en anglais, liée depuis l'inscription à la bêta : mentions légales, données (Buttondown, OpenFreeMap, Cloudflare), cookies et stockage local.
+
+### Modifié
+
+- **RUPTURE : sous `CanopThemeProvider`, `useTheme().palette` reste clair dans les deux modes (#482).** Changer de thème ne fait plus que basculer des variables CSS, sans rendre l'arbre. Lire le mode par `useCanopTheme().resolvedMode`, et les couleurs par `theme.vars` ou `var(--canop-…)`. `useColorScheme()` de MUI n'est pas synchronisé. Dans les tests, un faux `matchMedia` doit fournir `addListener`. `createCanopTheme(mode)` avec un `ThemeProvider` MUI garde son mode.
+- **Animations actives partout, sans rien changer dans les applis.** `Toggle` et `SegmentedControl` s'étirent et s'écrasent (#425, #426), `Menu` s'ouvre depuis son déclencheur (#428), le pouce de `Slider` penche avec la vitesse (#429), `SaveButton` dessine une coche (#478), `Checkbox` trace la sienne (#479), `Form` guide vers le premier champ en erreur (#480), `ThemeToggle` étend le nouveau thème en cercle (#482), `Badge` fait rouler son chiffre (#484), les `Toast` s'empilent et se balaient (#485), les lignes animées de `DataTable` glissent à leur place (#486), `Rating`, `MultiSelect`, `Streak` et `StatusChip` animent leurs changements (#487, #490, #491, #493). Avec le mouvement réduit, tout est immédiat.
+- **Défilement doux sur toutes les pages (#481).** `html` et `PageContent` défilent en douceur vers une ancre ou une position ; molette, doigt et clavier gardent le défilement natif. Le retour arrière de React Router retrouve la position. Un saut immédiat se demande avec `behavior: "instant"`.
+- **`SegmentedControl` : plus d'onde grise au clic (#426).**
+- **Mobile : la page principale défile sans barre visible (#494).** Sur un écran tactile dont un côté fait moins de 37,5 rem (téléphone, portrait ou paysage), `html`, `body` et le conteneur de `PageContent` masquent leur barre de défilement. Les zones internes gardent la leur ; tablette et ordinateur sont inchangés, même avec une fenêtre étroite ou un fort zoom.
+- **Changement de défaut sur mobile : `mobileFooterPlacement` vaut `"settings"` dans `Navbar` et `PageScaffold`, au lieu de `"floating"` (#436).** Le `footer` d'une app, jusqu'ici absent sur mobile, apparaît dans le menu des réglages, avec le bouton d'information si `infoHref` est fourni. Rien ne change pour une app sans `footer`, ou qui passe `settingsFooter`, toujours prioritaire. Pour garder l'ancien comportement : `mobileFooterPlacement="floating"`.
+- **`LegalLinks` : liens centrés qui passent à la ligne, sans séparateur (#436).** Les mentions légales pointent `/mentions-legales` au lieu de `/cgu#mentions-legales`, même avec un `cguPath` personnalisé : le portail d'authentification doit servir les pages de `LEGAL_PATHS` avant la mise à jour des apps. `CanopLegalLinksProps` devient une union de types : une interface ne peut plus l'étendre. `buildCguUrl` et `LEGAL_NOTICE_ANCHOR` restent exportés.
+
+### Corrigé
+
+- **Champs préremplis par le navigateur : plus de rectangle bleu (#430).** En thème sombre, MUI peignait un fond bleu à spécificité égale avec celui du thème. La règle du thème passe devant dans tous les états, et le fond du navigateur est limité au tracé du texte (`background-clip: text`) au lieu d'être recouvert : le fond propre à chaque champ reste visible, sans couvrir bordure ni coins. La variable interne `--canop-input-autofill` disparaît.
+- **Gestes tactiles : plus de rectangle ni de fantôme du navigateur (#431).** Le thème retire la surbrillance au toucher sur toute la page. Les liens de `Card`, `Navbar`, `SettingsMenu`, `LessonPath` et `Link`, ainsi que les images de `Card`, `DataTable`, `FileCard`, `MediaFigure` et `Lightbox`, ne se glissent plus ; le déplacement des lignes de `DataTable` et le dépôt de fichiers sont inchangés. Le texte de `Toggle`, `ThemeToggle`, des `Card` cliquables, de la `Navbar`, des points du `Carousel` et des libellés de `Checkbox` ne se sélectionne plus. La zone défilante de `DataTable` n'affiche plus de contour au focus.
+- **`Menu` : largeur selon le contenu, et non plus toute la largeur de l'écran (#432).** Entre 10 et 22rem, sans dépasser l'écran ; un libellé trop long passe à la ligne, et la liste défile dans le menu au-delà de 28rem ou de la hauteur disponible.
+- **`Thermometer` : les libellés de seuils proches ne se superposent plus (#433).** Ils s'écartent dans la colonne en gardant leur ordre, et un trait relie chaque libellé déplacé à sa valeur réelle. Rendu inchangé quand les seuils sont espacés.
+- **`PageScaffold` : le `footer` et le lien `supportHref` s'affichent aussi sur tablette (#436).** Entre 37,5 et 64 rem, ils n'apparaissaient ni en bas de page ni dans un menu.
 
 ## [2.7.0] - 2026-12-23
 

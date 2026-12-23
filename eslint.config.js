@@ -39,6 +39,12 @@ export default tseslint.config(
     },
   },
   {
+    files: ["vitrine/src/pages/components/animations/*.demo.tsx"],
+    rules: {
+      "react-refresh/only-export-components": "off",
+    },
+  },
+  {
     files: ["src/components/LegalLinks/**/*.{ts,tsx}"],
     rules: {
       "no-restricted-imports": [

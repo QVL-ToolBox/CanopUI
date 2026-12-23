@@ -50,6 +50,8 @@ const fr = {
     },
   },
   props: {
+    scrollKey:
+      "Identifie la page pour retrouver sa position de défilement en y revenant. Sans elle, le retour arrière de React Router est reconnu et la rétablit seul.",
     maxWidth:
       "Largeur maximale de la zone de contenu. full la laisse occuper toute la place disponible.",
     title: "Titre de section affiché en tête de la zone de contenu.",
@@ -89,6 +91,8 @@ const en: typeof fr = {
     },
   },
   props: {
+    scrollKey:
+      "Identifies the page to restore its scroll position when coming back. Without it, React Router's back navigation is detected and restores it.",
     maxWidth: "Maximum width of the content area. full lets it take all the room available.",
     title: "Section title shown at the top of the content area.",
     footer: "Content shown after the children, at the bottom of the content area.",
@@ -153,6 +157,7 @@ export default function PageContentDoc() {
       defaultValue: "true",
       description: t.props.skeleton,
     },
+    { name: "scrollKey", type: "string", description: t.props.scrollKey },
   ];
 
   return (

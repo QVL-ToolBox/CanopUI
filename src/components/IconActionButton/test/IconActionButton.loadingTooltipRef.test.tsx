@@ -6,6 +6,7 @@ import { CanopThemeProvider } from "../../../theme";
 import { Icon } from "../../Icon";
 import { declarationsDe } from "../../../test/cssRules";
 import { IconActionButton, type CanopIconActionButtonProps } from "../IconActionButton";
+import { couleurSurLaPage } from "../../../test/navbarToneKit";
 
 type Props = CanopIconActionButtonProps & Record<`data-${string}`, string>;
 
@@ -145,10 +146,9 @@ describe("IconActionButton — loading", () => {
       const { button } = renderButton({ loading: true, variant }, mode);
       const progressbar = button().querySelector('[role="progressbar"]') as HTMLElement;
 
-      expect(button()).toHaveStyle({ color: couleur });
-      expect(getComputedStyle(progressbar).color.toLowerCase()).toBe(
-        getComputedStyle(button()).color.toLowerCase(),
-      );
+      const icone = getComputedStyle(button()).color;
+      expect(couleurSurLaPage(icone).toLowerCase()).toBe(couleur);
+      expect(getComputedStyle(progressbar).color.toLowerCase()).toBe(icone.toLowerCase());
     },
   );
 

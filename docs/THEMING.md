@@ -93,6 +93,19 @@ function ThemeToggle() {
 
 Appelé hors d'un `CanopThemeProvider`, `useCanopTheme()` lève une erreur explicite.
 
+### Ce que change la bascule dans une appli
+
+Depuis la 3.0, changer de mode ne rend plus l'arbre React : `CanopThemeProvider` pose `data-canop-mode="light" | "dark"` sur `<html>`, et les variables `--canop-*` prennent leurs valeurs du mode. L'objet thème MUI reste le même dans les deux modes.
+
+| Besoin | À utiliser | À ne plus utiliser |
+|---|---|---|
+| Connaître le mode | `useCanopTheme().resolvedMode` | `useTheme().palette.mode`, toujours `"light"` |
+| Lire une couleur | `var(--canop-palette-primary-main)`, ou `theme.vars.palette.primary.main` (voir [MIGRATION-3.0](MIGRATION-3.0.md) pour le typage) | `theme.palette.primary.main`, valeur claire figée |
+| Style propre au sombre | `theme.applyStyles("dark", { … })` | `theme.palette.mode === "dark" ? … : …` |
+| Changer de mode | `setMode`, `toggleMode` | `useColorScheme()` de MUI, non synchronisé |
+
+`createCanopTheme(mode)` passé à un `ThemeProvider` de MUI, et un `CanopThemeProvider` imbriqué dans un autre, gardent un objet thème propre à leur mode. Les variables `--canop-*`, elles, suivent toujours le mode de la page : un provider imbriqué ne change pas les couleurs des composants qui les lisent. En rendu serveur, poser `data-canop-mode` sur `<html>` dans le HTML envoyé, sinon la page s'affiche en clair avant l'hydratation. Dans les tests, un faux `matchMedia` doit fournir `addListener` et `removeListener`.
+
 ### Props de `CanopThemeProvider`
 
 | Prop | Type | Défaut | Rôle |

@@ -66,6 +66,7 @@ export function MediaFigure({
             component="img"
             src={src}
             alt={alt}
+            draggable={false}
             loading={loading}
             referrerPolicy={referrerPolicy}
             decoding="async"

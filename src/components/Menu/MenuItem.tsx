@@ -11,13 +11,15 @@ export interface CanopMenuItemProps {
   danger?: boolean;
 }
 
+const WRAP_LONG_LABEL = { whiteSpace: "normal", overflowWrap: "anywhere" } as const;
+
 export function MenuItem({ label, icon, onClick, disabled, danger }: CanopMenuItemProps) {
   return (
     <MuiMenuItem
       onClick={onClick}
       disabled={disabled}
       role="menuitem"
-      sx={danger ? { color: "error.main" } : undefined}
+      sx={{ ...WRAP_LONG_LABEL, ...(danger ? { color: "error.main" } : null) }}
     >
       {icon && <ListItemIcon sx={{ color: "inherit" }}>{icon}</ListItemIcon>}
       <ListItemText>{label}</ListItemText>

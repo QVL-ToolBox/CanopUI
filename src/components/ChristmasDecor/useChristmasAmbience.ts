@@ -1,6 +1,6 @@
-import { useTheme } from "@mui/material/styles";
 import { useMemo } from "react";
 import { useReducedMotion } from "../../motion/useReducedMotion";
+import { useThemeMode } from "../../theme/useThemeMode";
 import type { DecorBudget } from "../_shared/decorLayerSx";
 import { useDecorBudget } from "../_shared/useDecorBudget";
 import { useDocumentVisible } from "../_shared/useDocumentVisible";
@@ -17,7 +17,7 @@ interface ChristmasAmbience {
 }
 
 export function useChristmasAmbience(): ChristmasAmbience {
-  const mode = useTheme().palette.mode;
+  const mode = useThemeMode();
   const reducedMotion = useReducedMotion();
   const visible = useDocumentVisible();
   const budget = useDecorBudget();

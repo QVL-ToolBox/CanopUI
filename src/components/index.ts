@@ -200,7 +200,17 @@ export {
   PasswordStrength,
   type CanopPasswordStrengthProps,
 } from "./Input";
-export { LegalLinks, LEGAL_NOTICE_ANCHOR, type CanopLegalLinksProps } from "./LegalLinks";
+export {
+  LegalDocument,
+  type CanopLegalDocumentProps,
+  type CanopLegalSection,
+} from "./LegalDocument";
+export {
+  LegalLinks,
+  LEGAL_NOTICE_ANCHOR,
+  type CanopLegalLink,
+  type CanopLegalLinksProps,
+} from "./LegalLinks";
 export { LanguageSelector, type CanopLanguageSelectorProps } from "./LanguageSelector";
 export {
   LeaderboardList,
@@ -403,7 +413,10 @@ export {
 export { CopyField, type CanopCopyFieldProps } from "./CopyField";
 export {
   QuickAdd,
+  QuickAddList,
   type CanopQuickAddHandler,
+  type CanopQuickAddListOrigin,
+  type CanopQuickAddListProps,
   type CanopQuickAddOutcome,
   type CanopQuickAddProps,
 } from "./QuickAdd";
@@ -506,5 +519,7 @@ export {
   Thermometer,
   type CanopThermometerLevel,
   type CanopThermometerProps,
+  type CanopThermometerScaleFormat,
   type CanopThermometerSize,
+  type CanopThermometerThreshold,
 } from "./Thermometer";

@@ -7,6 +7,7 @@ import Popover from "@mui/material/Popover";
 import Paper from "@mui/material/Paper";
 import { CanopThemeProvider } from "..";
 import { createCanopTheme } from "../createCanopTheme";
+import { valeurResolue } from "../../test/navbarToneKit";
 import { Input } from "../../components/Input";
 import { Autocomplete } from "../../components/Autocomplete";
 import { Select } from "../../components/Select";
@@ -87,13 +88,14 @@ function traitsDuHaut(racine: HTMLElement): CSSStyleRule[] {
 }
 
 function variableOutline(racine: HTMLElement): string {
-  return getComputedStyle(racine).getPropertyValue("--canop-input-outline").trim();
+  return valeurResolue(getComputedStyle(racine).getPropertyValue("--canop-input-outline"));
 }
 
 function valeurOutlineDansRegle(racine: HTMLElement, predicat: (selecteur: string) => boolean) {
-  return regleCiblant(racine, predicat)
+  const declaree = regleCiblant(racine, predicat)
     .map((regle) => regle.style.getPropertyValue("--canop-input-outline").trim())
     .find((valeur) => valeur !== "");
+  return declaree === undefined ? undefined : valeurResolue(declaree);
 }
 
 function aUnLabelFlottant(racine: HTMLElement): boolean {

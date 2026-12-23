@@ -244,6 +244,11 @@ const fr = {
     },
   },
   props: {
+    onDelete:
+      "Ajoute un bouton de suppression en fin de ligne, et le balayage correspondant avec swipeable.",
+    deleteLabel:
+      "Nom accessible du bouton de suppression. Par défaut, « Supprimer » suivi du libellé.",
+    swipeable: "Permet de balayer la ligne : à droite pour la cocher, à gauche pour la supprimer.",
     label: "Libellé de la ligne, et nom accessible de la case.",
     checked: "Coche la case et barre le libellé.",
     onCheckedChange:
@@ -287,6 +292,10 @@ const en: typeof fr = {
     },
   },
   props: {
+    onDelete: "Adds a delete button at the end of the row, and the matching swipe with swipeable.",
+    deleteLabel:
+      "Accessible name of the delete button. Defaults to “Delete” followed by the label.",
+    swipeable: "Lets the row be swiped: right to toggle it, left to delete it.",
     label: "Row label, and accessible name of the checkbox.",
     checked: "Checks the box and strikes the label.",
     onCheckedChange: "Called with the new state. Without it, the row shows no checkbox.",
@@ -337,6 +346,9 @@ export default function CheckListItemDoc() {
       defaultValue: '"medium"',
       description: t.props.checkboxSize,
     },
+    { name: "onDelete", type: "() => void", description: t.props.onDelete },
+    { name: "deleteLabel", type: "string", description: t.props.deleteLabel },
+    { name: "swipeable", type: "boolean", defaultValue: "false", description: t.props.swipeable },
   ];
 
   return (

@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-import { useTheme } from "@mui/material/styles";
 import type { SxProps, Theme } from "@mui/material/styles";
 import { hoverOrKeyboardFocus } from "../../interaction";
 import { squircleFill, squircleShadow, squircleSurface } from "../../squircle";
 import { BUTTON_GLOW_SLOT } from "../../theme/neonGlow";
+import { useModeColor, type ModeColor } from "../../theme/useModeColor";
 import type { CanopButtonSize, CanopButtonVariant } from "./Button";
 
 type MuiButtonVariant = "contained" | "outlined" | "text";
@@ -58,7 +58,7 @@ interface ButtonFill {
 
 const UNFILLED_VARIANT_TEXT_FOLLOWS_THEME = "var(--canop-palette-text-primary)";
 
-function fillsFor(isDark: boolean): Record<CanopButtonVariant, ButtonFill> {
+function fillsFor(modeColor: ModeColor): Record<CanopButtonVariant, ButtonFill> {
   return {
     primary: {
       rest: "var(--canop-palette-primary-main)",
@@ -66,10 +66,11 @@ function fillsFor(isDark: boolean): Record<CanopButtonVariant, ButtonFill> {
       hoverShadow: "var(--canop-drop-shadow-e2)",
     },
     secondary: {
-      rest: isDark ? "var(--canop-palette-secondary-main)" : "var(--canop-palette-secondary-dark)",
-      hover: isDark
-        ? "var(--canop-palette-secondary-dark)"
-        : "color-mix(in srgb, var(--canop-palette-secondary-dark) 86%, #000)",
+      rest: modeColor("var(--canop-palette-secondary-dark)", "var(--canop-palette-secondary-main)"),
+      hover: modeColor(
+        "color-mix(in srgb, var(--canop-palette-secondary-dark) 86%, #000)",
+        "var(--canop-palette-secondary-dark)",
+      ),
       hoverShadow: "var(--canop-drop-shadow-e2)",
     },
     accent: {
@@ -102,10 +103,10 @@ function fillsFor(isDark: boolean): Record<CanopButtonVariant, ButtonFill> {
 function buildButtonSx(
   variant: CanopButtonVariant,
   size: CanopButtonSize,
-  isDark: boolean,
+  modeColor: ModeColor,
 ): SxProps<Theme> {
   const dimensions = sizeStyles[size];
-  const fill = fillsFor(isDark)[variant];
+  const fill = fillsFor(modeColor)[variant];
 
   return {
     ...squircleSurface({
@@ -124,7 +125,7 @@ function buildButtonSx(
     transition,
     ...(variant === "tonal" ? { color: "var(--canop-palette-primary-main)" } : {}),
     ...(variant === "secondary"
-      ? { color: isDark ? "var(--canop-palette-secondary-contrastText)" : "#ffffff" }
+      ? { color: modeColor("#ffffff", "var(--canop-palette-secondary-contrastText)") }
       : {}),
     ...(variant === "ghost" || variant === "text"
       ? { color: UNFILLED_VARIANT_TEXT_FOLLOWS_THEME }
@@ -159,13 +160,13 @@ function buildButtonSx(
 }
 
 export function useButton(variant: CanopButtonVariant, size: CanopButtonSize): UseButtonResult {
-  const isDark = useTheme().palette.mode === "dark";
+  const modeColor = useModeColor();
   return useMemo(() => {
     const mapped = muiMapping[variant];
     return {
       muiVariant: mapped.variant,
       muiColor: mapped.color,
-      sx: buildButtonSx(variant, size, isDark),
+      sx: buildButtonSx(variant, size, modeColor),
     };
-  }, [variant, size, isDark]);
+  }, [variant, size, modeColor]);
 }

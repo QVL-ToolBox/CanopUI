@@ -3,6 +3,7 @@ import { squircleSurface } from "../../squircle";
 import { useTranslation } from "../../i18n";
 import { Icon, type CanopIconName } from "../Icon";
 import { Text } from "../Text";
+import { useStreakFlame } from "./useStreakFlame";
 
 export interface CanopStreakProps {
   value: number;
@@ -13,6 +14,7 @@ export interface CanopStreakProps {
 
 export function Streak({ value, multiplier = 1, icon = "fire", ariaLabel }: CanopStreakProps) {
   const { t } = useTranslation();
+  const { rises, flameSx } = useStreakFlame(value);
   const chaude = multiplier > 1;
 
   return (
@@ -33,12 +35,14 @@ export function Streak({ value, multiplier = 1, icon = "fire", ariaLabel }: Cano
       aria-label={ariaLabel ?? t("canop.streak.label", { value })}
       role="status"
     >
-      <Icon
-        name={icon}
-        variant={chaude ? "solid" : "outline"}
-        size="sm"
-        color={chaude ? "warning" : "neutral"}
-      />
+      <Box key={rises} component="span" sx={flameSx}>
+        <Icon
+          name={icon}
+          variant={chaude ? "solid" : "outline"}
+          size="sm"
+          color={chaude ? "warning" : "neutral"}
+        />
+      </Box>
       <Text variant="label" tabularNums tone={chaude ? "default" : "muted"}>
         {value}
       </Text>

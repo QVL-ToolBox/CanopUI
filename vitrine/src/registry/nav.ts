@@ -78,6 +78,20 @@ const gettingStartedCategory: NavCategory = {
   ],
 };
 
+const nextReleaseCategory: NavCategory = {
+  title: same("CanopUI 3.0"),
+  entries: [
+    {
+      path: "/components/animations",
+      title: same("Animations"),
+      description: {
+        fr: "Toutes les animations de la 3.0 à essayer et à rejouer sur une seule page.",
+        en: "Every 3.0 animation to try and replay on a single page.",
+      },
+    },
+  ],
+};
+
 const releasesCategory: NavCategory = {
   title: { fr: "Versions", en: "Releases" },
   entries: [
@@ -447,8 +461,16 @@ const dataDisplayCategory: NavCategory = {
       path: "/components/legal-links",
       title: same("LegalLinks"),
       description: {
-        fr: "Pied de page légal : conditions d'utilisation et mentions légales.",
-        en: "Legal footer: terms of use and legal notice.",
+        fr: "Pied de page légal : CGU, mentions légales, confidentialité et cookies.",
+        en: "Legal footer: terms, legal notice, privacy and cookies.",
+      },
+    },
+    {
+      path: "/components/legal-document",
+      title: same("LegalDocument"),
+      description: {
+        fr: "Gabarit de page légale : encart d'information et sections titrées.",
+        en: "Legal page template: information notice and titled sections.",
       },
     },
     {
@@ -910,7 +932,7 @@ const gettingStartedGroup: NavGroup = {
     fr: "Installer CanopUI, poser les providers, habiller le thème et suivre les versions.",
     en: "Install CanopUI, set up the providers, dress the theme and follow the releases.",
   },
-  categories: [gettingStartedCategory, releasesCategory],
+  categories: [nextReleaseCategory, gettingStartedCategory, releasesCategory],
 };
 
 export const componentGroups: NavGroup[] = [

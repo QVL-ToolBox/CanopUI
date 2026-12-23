@@ -47,7 +47,6 @@ export function InlineInput({
         paddingY: "var(--canop-spacing-3xs)",
         color: "text.primary",
         backgroundColor: "background.paper",
-        "--canop-input-autofill": "var(--canop-palette-background-paper)",
         font: "inherit",
         "& .MuiInputBase-input": { padding: 0 },
         "&::after": {

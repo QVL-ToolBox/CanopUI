@@ -28,7 +28,7 @@ export function LessonMilestoneButton({
   };
 
   return href ? (
-    <ButtonBase href={href} {...shared}>
+    <ButtonBase href={href} draggable={false} {...shared}>
       {children}
     </ButtonBase>
   ) : (

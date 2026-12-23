@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import { squircleSurface } from "../../squircle";
 import { withoutFocusRing } from "../../interaction";
+import { withoutTextSelection } from "../../interaction/nativeGestures";
 import { Icon, type CanopIconColor } from "../Icon";
 import type { CanopThemeMode } from "../../theme";
 import {
@@ -18,10 +19,19 @@ const OPTION_ICON_COLORS: Record<CanopThemeMode, CanopIconColor> = {
 };
 
 export function ThemeToggle() {
-  const { groupLabel, options, activeIndex, isDark, reducedMotion, toggle, handleKeyDown } =
-    useThemeToggle();
+  const {
+    toggleRef,
+    groupLabel,
+    options,
+    activeIndex,
+    isDark,
+    reducedMotion,
+    toggle,
+    handleKeyDown,
+  } = useThemeToggle();
   return (
     <Box
+      ref={toggleRef}
       component="button"
       type="button"
       role="switch"
@@ -52,6 +62,7 @@ export function ThemeToggle() {
           : "background-color var(--canop-motion-duration-base) var(--canop-motion-ease-standard)",
 
         ...withoutFocusRing,
+        ...withoutTextSelection,
       }}
     >
       <ThemeToggleThumb activeIndex={activeIndex} reducedMotion={reducedMotion} />

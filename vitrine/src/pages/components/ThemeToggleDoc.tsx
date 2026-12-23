@@ -13,10 +13,11 @@ const usageCode = `<ThemeToggle />`;
 const hookCode = `import { useThemeToggle } from "@canop/ui";
 
 function CustomToggle() {
-  const { groupLabel, isDark, toggle, handleKeyDown } = useThemeToggle();
+  const { toggleRef, groupLabel, isDark, toggle, handleKeyDown } = useThemeToggle();
 
   return (
     <button
+      ref={toggleRef}
       role="switch"
       aria-checked={isDark}
       aria-label={groupLabel}
@@ -47,6 +48,8 @@ const fr = {
     note: "ThemeToggle n'accepte aucune prop : son état provient du contexte de thème (CanopThemeProvider).",
   },
   hookResult: {
+    toggleRef:
+      "À poser sur le bouton : le nouveau thème s'étend en cercle depuis lui. Sans cette référence, le thème change d'un coup.",
     groupLabel: "Libellé accessible de la bascule.",
     options: "Options de mode, chacune avec son mode, son icône, son libellé et son état actif.",
     activeIndex: "Index du mode actuellement actif.",
@@ -76,6 +79,8 @@ const en: typeof fr = {
     note: "ThemeToggle takes no props: its state comes from the theme context (CanopThemeProvider).",
   },
   hookResult: {
+    toggleRef:
+      "Put it on the button: the new theme spreads in a circle from it. Without it, the theme changes at once.",
     groupLabel: "Accessible label of the toggle.",
     options: "Mode options, each with its mode, icon, label and active state.",
     activeIndex: "Index of the currently active mode.",
@@ -92,6 +97,11 @@ export default function ThemeToggleDoc() {
   const t = texts[useDocLocale()];
 
   const hookRows: PropRow[] = [
+    {
+      name: "toggleRef",
+      type: "RefObject<HTMLButtonElement | null>",
+      description: t.hookResult.toggleRef,
+    },
     { name: "groupLabel", type: "string", description: t.hookResult.groupLabel },
     {
       name: "options",

@@ -182,7 +182,7 @@ const fr = {
     userName: "Nom de l'utilisateur affiché en pied de barre latérale.",
     onLogout: "Handler de déconnexion ; sa présence affiche le bouton de déconnexion.",
     footer:
-      "Contenu de pied de barre latérale. En mobile, boîte flottante ou menu Paramètres selon mobileFooterPlacement.",
+      "Pied de page affiché en mobile dans le menu Paramètres, selon mobileFooterPlacement. En tablette et bureau, c'est PageScaffold qui l'affiche en bas de page.",
     settingsFooter:
       "Contenu de pied dédié au menu Paramètres en mobile, indépendant de footer (par exemple les liens légaux).",
     sidebarWidget:
@@ -192,7 +192,7 @@ const fr = {
     infoHref: "Lien vers les informations légales, transmis au menu Paramètres en mobile.",
     supportHref: "Lien vers la page de signalement de bug, transmis au menu Paramètres en mobile.",
     mobileFooterPlacement:
-      "Emplacement du footer en mobile : boîte flottante au-dessus de la barre basse, ou intégré au menu Paramètres.",
+      "Emplacement du footer en mobile. « settings » l'affiche dans le menu Paramètres ; « floating » ne l'affiche pas.",
     mainElement:
       "Balise de la zone de contenu. « div » quand la Navbar est posée dans une page qui a déjà son repère main.",
     hideMobileNavigation:
@@ -255,7 +255,7 @@ const en: typeof fr = {
     userName: "User name displayed in the sidebar footer.",
     onLogout: "Logout handler; its presence displays the logout button.",
     footer:
-      "Sidebar footer content. On mobile, a floating box or the Settings menu depending on mobileFooterPlacement.",
+      "Footer shown in the Settings menu on mobile, depending on mobileFooterPlacement. On tablet and desktop, PageScaffold shows it at the bottom of the page.",
     settingsFooter:
       "Footer content dedicated to the Settings menu on mobile, independent from footer (for example legal links).",
     sidebarWidget:
@@ -265,7 +265,7 @@ const en: typeof fr = {
     infoHref: "Link to the legal information, passed to the Settings menu on mobile.",
     supportHref: "Link to the bug report page, passed to the Settings menu on mobile.",
     mobileFooterPlacement:
-      "Footer placement on mobile: floating box above the bottom bar, or embedded in the Settings menu.",
+      "Footer placement on mobile. “settings” shows it in the Settings menu; “floating” does not show it.",
     mainElement:
       "Tag of the content area. Use “div” when the Navbar sits in a page that already has its main landmark.",
     hideMobileNavigation:
@@ -366,7 +366,7 @@ export default function NavbarDoc() {
     {
       name: "mobileFooterPlacement",
       type: '"floating" | "settings"',
-      defaultValue: '"floating"',
+      defaultValue: '"settings"',
       description: t.navbarProps.mobileFooterPlacement,
     },
     {

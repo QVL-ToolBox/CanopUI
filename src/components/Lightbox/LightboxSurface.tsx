@@ -1,20 +1,19 @@
 import Box from "@mui/material/Box";
-import { squircleFill, squircleSurface } from "../../squircle";
-import { hoverOrKeyboardFocus, withoutFocusRing } from "../../interaction";
-import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import { motion } from "framer-motion";
-import type { KeyboardEvent } from "react";
-import { Icon } from "../Icon";
+import { withoutFocusRing } from "../../interaction";
 import { Stack } from "../Stack";
 import type { CanopLightboxItem } from "./Lightbox";
+import { LightboxControl } from "./LightboxControl";
 import { LightboxMedia } from "./LightboxMedia";
 import type { CanopLightboxMotion } from "./useLightbox";
+import { useLightboxFlight } from "./useLightboxFlight";
 
 const MotionBox = motion.create(Box);
 
 export interface LightboxSurfaceProps {
   item: CanopLightboxItem;
+  mediaKey: string;
   titleId: string;
   animation: CanopLightboxMotion;
   hasMultiple: boolean;
@@ -22,27 +21,15 @@ export interface LightboxSurfaceProps {
   closeLabel: string;
   previousLabel: string;
   nextLabel: string;
+  getThumbnail: () => HTMLElement | null;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
-  onKeyDown: (event: KeyboardEvent<HTMLElement>) => void;
 }
-
-const controlSx = {
-  color: "text.primary",
-  ...squircleSurface({
-    radius: "50%",
-    shape: "circle",
-    background: "var(--canop-palette-surface-overlay)",
-    shadow: "var(--canop-drop-shadow-e3)",
-  }),
-  minWidth: "3rem",
-  minHeight: "3rem",
-  [hoverOrKeyboardFocus()]: squircleFill("var(--canop-palette-surface-base)"),
-} as const;
 
 export function LightboxSurface({
   item,
+  mediaKey,
   titleId,
   animation,
   hasMultiple,
@@ -50,22 +37,19 @@ export function LightboxSurface({
   closeLabel,
   previousLabel,
   nextLabel,
+  getThumbnail,
   onClose,
   onPrev,
   onNext,
-  onKeyDown,
 }: LightboxSurfaceProps) {
+  const frameRef = useLightboxFlight({ mediaKey, getThumbnail });
+
   return (
-    <MotionBox
+    <Box
       role="dialog"
       aria-modal="true"
       aria-labelledby={item.title ? titleId : undefined}
       tabIndex={-1}
-      onKeyDown={onKeyDown}
-      initial={animation.initial}
-      animate={animation.animate}
-      exit={animation.exit}
-      transition={animation.transition}
       sx={{
         position: "fixed",
         display: "flex",
@@ -76,39 +60,34 @@ export function LightboxSurface({
         ...withoutFocusRing,
       }}
     >
-      <IconButton
-        aria-label={closeLabel}
+      <LightboxControl
+        icon="close"
+        iconSize="sm"
+        label={closeLabel}
+        placement="corner"
+        animation={animation}
         onClick={onClose}
-        sx={{
-          ...controlSx,
-          position: "absolute",
-          top: "var(--canop-spacing-md)",
-          right: "var(--canop-spacing-md)",
-        }}
-      >
-        <Icon name="close" size="sm" />
-      </IconButton>
+      />
 
       {hasMultiple ? (
-        <IconButton
-          aria-label={previousLabel}
+        <LightboxControl
+          icon="caretLeft"
+          iconSize="md"
+          label={previousLabel}
+          placement="start"
+          animation={animation}
           onClick={onPrev}
-          sx={{
-            ...controlSx,
-            position: "absolute",
-            left: "var(--canop-spacing-md)",
-            top: "50%",
-            transform: "translateY(-50%)",
-          }}
-        >
-          <Icon name="caretLeft" size="md" />
-        </IconButton>
+        />
       ) : null}
 
       <Stack gap="sm" alignItems="center">
-        <LightboxMedia item={item} />
-        <Box
+        <LightboxMedia item={item} frameRef={frameRef} />
+        <MotionBox
           id={titleId}
+          initial={animation.initial}
+          animate={animation.animate}
+          exit={animation.exit}
+          transition={animation.transition}
           sx={{
             textAlign: "center",
           }}
@@ -134,24 +113,19 @@ export function LightboxSurface({
               {counterLabel}
             </Typography>
           ) : null}
-        </Box>
+        </MotionBox>
       </Stack>
 
       {hasMultiple ? (
-        <IconButton
-          aria-label={nextLabel}
+        <LightboxControl
+          icon="caretRight"
+          iconSize="md"
+          label={nextLabel}
+          placement="end"
+          animation={animation}
           onClick={onNext}
-          sx={{
-            ...controlSx,
-            position: "absolute",
-            right: "var(--canop-spacing-md)",
-            top: "50%",
-            transform: "translateY(-50%)",
-          }}
-        >
-          <Icon name="caretRight" size="md" />
-        </IconButton>
+        />
       ) : null}
-    </MotionBox>
+    </Box>
   );
 }

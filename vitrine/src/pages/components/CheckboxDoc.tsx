@@ -160,6 +160,7 @@ const fr = {
     api: { title: "API" },
   },
   props: {
+    indeterminate: "Affiche l'état « partiellement coché », quelle que soit la valeur de checked.",
     checked: "État coché contrôlé de la case.",
     onChange: "Appelé avec le nouvel état lors d'un basculement.",
     label: "Libellé cliquable ; accepte du texte enrichi comme un lien.",
@@ -203,6 +204,7 @@ const en: typeof fr = {
     api: { title: "API" },
   },
   props: {
+    indeterminate: "Displays the partially checked state, whatever checked says.",
     checked: "Controlled checked state of the checkbox.",
     onChange: "Called with the new state on toggle.",
     label: "Clickable label; accepts rich content such as a link.",
@@ -271,6 +273,12 @@ export default function CheckboxDoc() {
       name: "ariaLabel",
       type: "string",
       description: t.props.ariaLabel,
+    },
+    {
+      name: "indeterminate",
+      type: "boolean",
+      defaultValue: "false",
+      description: t.props.indeterminate,
     },
   ];
   return (

@@ -11,7 +11,13 @@ function renderToggle(ui: React.ReactElement) {
 const colors: CanopToggleColor[] = ["primary", "secondary", "accent", "success"];
 
 function thumbOf() {
-  return screen.getByRole("switch").firstElementChild;
+  return screen.getByRole("switch").firstElementChild as HTMLElement;
+}
+
+function thumbPositionInRem() {
+  const thumb = thumbOf();
+  const shift = /translateX\((-?[\d.]+)rem\)/.exec(thumb.style.transform);
+  return parseFloat(getComputedStyle(thumb).left) + Number(shift?.[1] ?? 0);
 }
 
 describe("Toggle", () => {
@@ -45,17 +51,17 @@ describe("Toggle", () => {
 describe("Toggle - tailles et couleurs", () => {
   it("place le curseur à droite du rail medium quand il est activé", () => {
     renderToggle(<Toggle checked onChange={() => {}} ariaLabel="Activer" />);
-    expect(thumbOf()).toHaveStyle({ left: "1.6875rem" });
+    expect(thumbPositionInRem()).toBeCloseTo(1.6875, 4);
   });
 
   it("place le curseur à droite du rail small quand il est activé", () => {
     renderToggle(<Toggle checked onChange={() => {}} size="small" ariaLabel="Activer" />);
-    expect(thumbOf()).toHaveStyle({ left: "1.3125rem" });
+    expect(thumbPositionInRem()).toBeCloseTo(1.3125, 4);
   });
 
   it("ramène le curseur à gauche quand il est éteint", () => {
     renderToggle(<Toggle checked={false} onChange={() => {}} ariaLabel="Activer" />);
-    expect(thumbOf()).toHaveStyle({ left: "0.1875rem" });
+    expect(thumbPositionInRem()).toBeCloseTo(0.1875, 4);
   });
 
   it("applique une déclinaison visuelle distincte pour chacune des quatre couleurs", () => {

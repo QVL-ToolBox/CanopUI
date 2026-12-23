@@ -64,6 +64,8 @@ const fr = {
   controlledDescription:
     "Sans index, la visionneuse gère elle-même sa position et démarre sur initialIndex. Passez index et onIndexChange pour piloter la position depuis votre état, par exemple pour synchroniser une miniature sélectionnée.",
   props: {
+    getThumbnail:
+      "Renvoie la miniature du média d'index donné. L'image part de cette miniature et y retourne à la fermeture. Sans miniature visible, l'ouverture se fait en fondu.",
     open: "Contrôle l'ouverture de la visionneuse.",
     onClose: "Handler appelé à la fermeture (Échap, clic sur le fond, bouton).",
     items: "Médias à afficher, images ou documents.",
@@ -97,6 +99,8 @@ const en: typeof fr = {
   controlledDescription:
     "Without index, the viewer manages its own position and starts at initialIndex. Pass index and onIndexChange to drive the position from your state, for example to sync a selected thumbnail.",
   props: {
+    getThumbnail:
+      "Returns the thumbnail of the media at the given index. The image grows from it and returns to it on close. Without a visible thumbnail, the viewer fades in.",
     open: "Controls the opening of the viewer.",
     onClose: "Handler called on close (Escape, backdrop click, button).",
     items: "Media to display, images or documents.",
@@ -124,6 +128,11 @@ export default function LightboxDoc() {
     { name: "index", type: "number", description: t.props.index },
     { name: "initialIndex", type: "number", defaultValue: "0", description: t.props.initialIndex },
     { name: "onIndexChange", type: "(index: number) => void", description: t.props.onIndexChange },
+    {
+      name: "getThumbnail",
+      type: "(index: number) => HTMLElement | null",
+      description: t.props.getThumbnail,
+    },
   ];
 
   const itemRows: PropRow[] = [

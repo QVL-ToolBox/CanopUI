@@ -1,14 +1,18 @@
-import { useSlidingIndicator } from "../../motion/useSlidingIndicator";
+import { slideIndicatorFrom } from "../../motion/slideIndicatorFrom";
+import { useSlidingIndicator, type SlideIndicator } from "../../motion/useSlidingIndicator";
 import { squircleClipPath } from "../../squircle";
 import { activeIndicatorTransition } from "./activeIndicator";
 import { NAVBAR_ACTIVE_FILL, NAVBAR_ACTIVE_HALO, NAVBAR_ACTIVE_SHADOW } from "./navbarTone";
+
+const slideWithNavbarSpring: SlideIndicator = (pill, from, target) =>
+  slideIndicatorFrom(pill, from, target, activeIndicatorTransition);
 
 export interface NavbarActiveIndicatorProps {
   radius: string;
 }
 
 export function NavbarActiveIndicator({ radius }: NavbarActiveIndicatorProps) {
-  const { frameRef, pillRef } = useSlidingIndicator(activeIndicatorTransition);
+  const { frameRef, pillRef } = useSlidingIndicator(slideWithNavbarSpring);
 
   return (
     <span

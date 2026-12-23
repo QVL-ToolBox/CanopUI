@@ -1,5 +1,5 @@
-import { useTheme } from "@mui/material/styles";
 import { useMemo } from "react";
+import { useThemeMode } from "../../theme/useThemeMode";
 import { lavaBaseColor } from "./lavaPaint";
 import { LAVA_RECIPE, type LavaSettings } from "./lavaRecipe";
 import { resolveShapeHue } from "./shapeHue";
@@ -28,7 +28,7 @@ export function useShapeBackground({
   color,
   animated,
 }: UseShapeBackgroundParams): UseShapeBackgroundResult {
-  const mode = useTheme().palette.mode;
+  const mode = useThemeMode();
   const motion = useLavaMotion(animated);
   const hue = resolveShapeHue(color);
   const masses = density ?? LAVA_RECIPE.masses;

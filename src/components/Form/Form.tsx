@@ -25,9 +25,9 @@ export function Form({
   gap = "md",
   children,
 }: CanopFormProps) {
-  const { handleSubmit } = useForm({ onSubmit });
+  const { formRef, handleSubmit } = useForm({ onSubmit });
   return (
-    <Stack as="form" gap={gap} onSubmit={handleSubmit}>
+    <Stack ref={formRef} as="form" gap={gap} onSubmit={handleSubmit}>
       {children}
       {error ? <Feedback severity="error">{error}</Feedback> : null}
       {submitLabel && (

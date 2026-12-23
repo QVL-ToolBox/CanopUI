@@ -4,6 +4,7 @@ export {
   navigateTo,
   buildLoginUrl,
   buildCguUrl,
+  LEGAL_PATHS,
   REDIRECT_INTENT_PARAM,
   type CanopLoginUrlOptions,
   type CanopCguUrlOptions,

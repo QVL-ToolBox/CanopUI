@@ -369,7 +369,7 @@ La version **0.0** de `canopui` est une version **majeure** : l'API publique est
 **sans alias de rétrocompatibilité**, et l'essentiel des ruptures est automatisable par le codemod.
 Ce qu'elle change, rupture par rupture, est dans [`CHANGELOG.md`](CHANGELOG.md) — section
 `## [0.0.0]`, sous « Migration » pour la marche à suivre. Le journal du chantier, ses pièges et ses
-décisions tranchées : [`docs/CHANTIER-3.0.md`](docs/CHANTIER-3.0.md).
+décisions tranchées : [`docs/archive/CHANTIER-3.0.md`](docs/archive/CHANTIER-3.0.md).
 
 ## Jalons franchis
 

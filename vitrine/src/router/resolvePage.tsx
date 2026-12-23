@@ -1,5 +1,6 @@
 import type { ComponentType, LazyExoticComponent, ReactNode } from "react";
 import type { CanopPageContentMaxWidth } from "@canop/ui";
+import { LEGAL_PATH } from "../legal/legalPath";
 import { CategoryPage } from "../pages/catalog/CategoryPage";
 import { ComponentsIndexPage } from "../pages/components/ComponentsIndexPage";
 import { HomePage } from "../pages/home/HomePage";
@@ -29,6 +30,8 @@ const docsPages: Partial<Record<string, LazyExoticComponent<ComponentType>>> = {
   versions: lazyNamed(() => import("../pages/getting-started/VersionsPage"), "VersionsPage"),
 };
 
+const LegalPage = lazyNamed(() => import("../legal/LegalPage"), "LegalPage");
+
 function docPage(element: ReactNode): ResolvedPage {
   return { element, contentWidth: "lg" };
 }
@@ -55,5 +58,8 @@ export function resolvePage(segments: string[]): ResolvedPage {
   if (head === "docs") return docsRoute(slug);
   if (head === "components") return componentRoute(slug);
   if (head === "categories") return categoryRoute(slug);
+  if (`/${segments.join("/")}` === LEGAL_PATH) {
+    return { element: <LegalPage />, contentWidth: "md" };
+  }
   return docPage(<NotFoundPage />);
 }

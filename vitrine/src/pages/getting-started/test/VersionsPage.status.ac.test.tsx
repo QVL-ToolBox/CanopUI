@@ -6,6 +6,7 @@ import { VersionsPage } from "../VersionsPage";
 
 const RENDU_LENT = 20_000;
 const VERSIONS_ANTERIEURES = [
+  "2.7.0",
   "2.6.3",
   "2.6.2",
   "2.6.1",
@@ -53,10 +54,10 @@ function precede(avant: Element, apres: Element) {
 
 describe("page Versions de la vitrine", () => {
   it(
-    "marque 2.7.0 comme la version en production",
+    "marque 3.0.0 comme la version en production",
     () => {
       monte(<VersionsPage />);
-      expect(within(carteDeVersion("2.7.0")).getByText("En production")).not.toBeNull();
+      expect(within(carteDeVersion("3.0.0")).getByText("En production")).not.toBeNull();
     },
     RENDU_LENT,
   );
@@ -83,11 +84,11 @@ describe("page Versions de la vitrine", () => {
   );
 
   it(
-    "annonce 2.7.0 comme la version publiée",
+    "annonce 3.0.0 comme la version publiée",
     () => {
       monte(<VersionsPage />);
-      expect(screen.getAllByText("2.7.0").length).toBeGreaterThan(0);
-      expect(screen.getByText(/2\.7\.0 publiée le/)).not.toBeNull();
+      expect(screen.getAllByText("3.0.0").length).toBeGreaterThan(0);
+      expect(screen.getByText(/3\.0\.0 publiée le/)).not.toBeNull();
     },
     RENDU_LENT,
   );
@@ -105,13 +106,15 @@ describe("page Versions de la vitrine", () => {
   );
 
   it(
-    "n'affiche plus aucune version 3.x de CanopUI",
+    "n'affiche aucune version 3.x antérieure à la 2.7.0",
     () => {
       monte(<VersionsPage />);
-      expect(
-        screen.queryAllByRole("button", { name: /^Afficher ou masquer la version 3\./ }),
-      ).toHaveLength(0);
-      expect(document.body.textContent ?? "").not.toMatch(/(?<![\d.v])3\.[01]\.\d+(?![\d.])/);
+      const names = screen
+        .getAllByRole("button", { name: /^Afficher ou masquer la version / })
+        .map((button) => button.getAttribute("aria-label") ?? button.textContent ?? "");
+      const position = names.findIndex((name) => name.includes("version 2.7.0"));
+      expect(position).toBeGreaterThan(-1);
+      expect(names.slice(position).filter((name) => name.includes("version 3."))).toEqual([]);
     },
     RENDU_LENT,
   );

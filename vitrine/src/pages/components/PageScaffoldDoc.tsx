@@ -164,7 +164,8 @@ const fr = {
     onNavigate: "Handler appelé lors de la sélection d'un élément de navigation.",
     userName: "Nom de l'utilisateur affiché dans la navigation.",
     onLogout: "Handler appelé lors de la déconnexion.",
-    footer: "Pied de page affiché en bas de l'écran (et dans la barre latérale sur mobile).",
+    footer:
+      "Pied de page affiché en bas de l'écran sur tablette et bureau, dans le menu des paramètres sur mobile.",
     settingsFooter:
       "Contenu affiché en pied du menu des paramètres sur mobile, transmis au SettingsMenu ; il remplace le footer qu'y bascule mobileFooterPlacement settings.",
     sidebarWidget: "Widget libre inséré dans la barre latérale de navigation.",
@@ -172,7 +173,7 @@ const fr = {
     supportHref:
       "Lien vers la page de signalement de bug. Ajouté à la suite du footer sur grand écran, basculé dans la barre de réglages en mobile.",
     mobileFooterPlacement:
-      "Emplacement du pied de page sur mobile : flottant au-dessus du contenu ou intégré aux paramètres.",
+      "Emplacement du pied de page sur mobile. « settings » l'affiche dans le menu des paramètres ; « floating » ne l'affiche pas.",
     actionsPlacement:
       "Emplacement des headerActions : dans l'en-tête, ou empilées dans le coin haut droit de la coquille — sous le bouton des réglages en mobile, sous le sélecteur de langue en tablette et bureau. Réservé à des actions à la taille d'une icône.",
     background:
@@ -251,7 +252,8 @@ const en: typeof fr = {
     onNavigate: "Handler called when a navigation item is selected.",
     userName: "User name shown in the navigation.",
     onLogout: "Handler called on logout.",
-    footer: "Footer shown at the bottom of the screen (and in the sidebar on mobile).",
+    footer:
+      "Footer shown at the bottom of the screen on tablet and desktop, in the settings menu on mobile.",
     settingsFooter:
       "Content shown at the foot of the settings menu on mobile, passed on to the SettingsMenu; it replaces the footer that mobileFooterPlacement settings moves there.",
     sidebarWidget: "Free-form widget inserted into the navigation sidebar.",
@@ -259,7 +261,7 @@ const en: typeof fr = {
     supportHref:
       "Link to the bug report page. Appended after the footer on wide screens, moved into the settings bar on mobile.",
     mobileFooterPlacement:
-      "Footer placement on mobile: floating above the content or embedded in the settings.",
+      "Footer placement on mobile. “settings” shows it in the settings menu; “floating” does not show it.",
     actionsPlacement:
       "headerActions placement: inside the header, or stacked in the shell's top-right corner — under the settings button on mobile, under the language selector on tablet and desktop. Meant for icon-sized actions.",
     background:
@@ -352,7 +354,7 @@ export default function PageScaffoldDoc() {
     {
       name: "mobileFooterPlacement",
       type: '"floating" | "settings"',
-      defaultValue: '"floating"',
+      defaultValue: '"settings"',
       description: t.props.mobileFooterPlacement,
     },
     {

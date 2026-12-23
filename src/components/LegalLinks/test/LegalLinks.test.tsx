@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { CanopThemeProvider } from "../../../theme";
 import { CanopI18nProvider } from "../../../i18n";
+import { LEGAL_PATHS } from "../../../auth/navigation";
 import { LegalLinks, LEGAL_NOTICE_ANCHOR } from "../LegalLinks";
 
 function poser(ui: React.ReactNode, locale: "fr" | "en" = "fr") {
@@ -15,17 +16,33 @@ function poser(ui: React.ReactNode, locale: "fr" | "en" = "fr") {
 const PORTAIL = "https://auth.qvl.test";
 
 describe("LegalLinks", () => {
-  it("pointe les conditions et les mentions legales du portail donne", () => {
+  it("pointe les quatre pages legales du portail donne, dans l'ordre", () => {
     poser(<LegalLinks authPortalUrl={PORTAIL} />);
 
-    expect(screen.getByRole("link", { name: "CGU" })).toHaveAttribute(
+    expect(
+      screen.getAllByRole("link").map((lien) => [lien.textContent, lien.getAttribute("href")]),
+    ).toEqual([
+      ["CGU", `${PORTAIL}${LEGAL_PATHS.cgu}`],
+      ["Mentions légales", `${PORTAIL}${LEGAL_PATHS.notice}`],
+      ["Confidentialité", `${PORTAIL}${LEGAL_PATHS.privacy}`],
+      ["Cookies", `${PORTAIL}${LEGAL_PATHS.cookies}`],
+    ]);
+  });
+
+  it("n'affiche que les liens donnes, pour une app sans compte", () => {
+    poser(<LegalLinks links={[{ href: "/confidentialite", label: "Vie privée" }]} />);
+
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Vie privée" })).toHaveAttribute(
       "href",
-      "https://auth.qvl.test/cgu",
+      "/confidentialite",
     );
-    expect(screen.getByRole("link", { name: "Mentions légales" })).toHaveAttribute(
-      "href",
-      `https://auth.qvl.test/cgu#${LEGAL_NOTICE_ANCHOR}`,
-    );
+  });
+
+  it("passe a la ligne plutot que de deborder sur un ecran etroit", () => {
+    poser(<LegalLinks authPortalUrl={PORTAIL} />);
+
+    expect(getComputedStyle(screen.getByRole("navigation")).flexWrap).toBe("wrap");
   });
 
   it("expose l'ancre, pour qu'elle ne soit plus recopiee ailleurs", () => {
@@ -42,6 +59,8 @@ describe("LegalLinks", () => {
 
     expect(screen.getByRole("link", { name: "Terms" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Legal notice" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Privacy" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Cookies" })).toBeInTheDocument();
   });
 
   it("accepte des libelles imposes", () => {
@@ -76,10 +95,10 @@ describe("LegalLinks", () => {
     expect(lien).toHaveAttribute("href", "/cgu");
   });
 
-  it("empile les liens et retourne le separateur a la verticale", () => {
+  it("empile les quatre liens a la verticale", () => {
     poser(<LegalLinks authPortalUrl={PORTAIL} direction="column" />);
 
-    expect(screen.getByRole("navigation")).toBeInTheDocument();
-    expect(screen.getAllByRole("link")).toHaveLength(2);
+    expect(getComputedStyle(screen.getByRole("navigation")).flexDirection).toBe("column");
+    expect(screen.getAllByRole("link")).toHaveLength(4);
   });
 });

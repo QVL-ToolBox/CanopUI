@@ -45,7 +45,7 @@ const anchorCode = `function MenuDemo() {
 
 const fr = {
   intro:
-    "Le menu contextuel CanopUI. Ancré sur un élément déclencheur ou positionné librement, il regroupe une liste d'actions via le composant MenuItem, avec icônes, état désactivé et entrées destructives.",
+    "Le menu contextuel CanopUI. Ancré sur un élément déclencheur ou positionné librement, il regroupe une liste d'actions via le composant MenuItem, avec icônes, état désactivé et entrées destructives. Sa largeur suit son contenu, entre 10 et 22rem et sans dépasser l'écran ; un libellé trop long passe à la ligne et une liste trop haute défile dans le menu.",
   sections: {
     anchored: "Menu ancré",
     menuApi: "API Menu",
@@ -80,7 +80,7 @@ const fr = {
 
 const en: typeof fr = {
   intro:
-    "The CanopUI context menu. Anchored to a trigger element or freely positioned, it groups a list of actions through the MenuItem component, with icons, disabled state and destructive entries.",
+    "The CanopUI context menu. Anchored to a trigger element or freely positioned, it groups a list of actions through the MenuItem component, with icons, disabled state and destructive entries. Its width follows its content, between 10 and 22rem and never past the screen; a label that is too long wraps, and a list that is too tall scrolls inside the menu.",
   sections: {
     anchored: "Anchored menu",
     menuApi: "Menu API",

@@ -106,7 +106,7 @@ export function PageScaffold({
   background = "canopy",
   backgroundTone = "primary",
   backgroundAnimated = true,
-  mobileFooterPlacement = "floating",
+  mobileFooterPlacement = "settings",
   actionsPlacement = "header",
   mainElement,
   skeleton = true,
@@ -114,6 +114,7 @@ export function PageScaffold({
 }: CanopPageScaffoldProps) {
   const {
     isMobile,
+    footerOnPage,
     headerLayout,
     lightHeader,
     pageContext,
@@ -198,7 +199,7 @@ export function PageScaffold({
           <motion.div variants={enter.item.variants} style={contentItemStyle}>
             <RouteBoundary enabled={skeleton}>{children}</RouteBoundary>
           </motion.div>
-          {!isMobile && (footer || supportHref) ? (
+          {footerOnPage && (footer || supportHref) ? (
             <Box
               component="footer"
               sx={{

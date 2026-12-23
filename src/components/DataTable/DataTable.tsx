@@ -26,7 +26,7 @@ import {
   rowSurfaceRadius,
 } from "./rowSurface";
 import { scrollContainerSx } from "./scrollContainerSx";
-import { scrollRegionFocusSx } from "./scrollRegionFocusSx";
+import { scrollRegionSx } from "./scrollRegionSx";
 import {
   stickyHeaderCellSx,
   stickyHeaderRestOffset,
@@ -34,10 +34,12 @@ import {
   stickyHeaderTableSx,
   stickyHeaderViewportSx,
 } from "./stickyHeaderSx";
+import { preventImageDragGhost } from "../../interaction/nativeGestures";
 import { scrollbarSx } from "../../scrollbar";
 import { columnValue, type CanopColumn } from "./tableColumn";
 import { useKeyboardNav } from "./useKeyboardNav";
 import { useRowDragDrop } from "./useRowDragDrop";
+import { useRowGlide } from "./useRowGlide";
 import { useRowSelection } from "./useRowSelection";
 import { useScrollOverflow } from "./useScrollOverflow";
 import { useScrollbarWidth } from "./useScrollbarWidth";
@@ -131,7 +133,7 @@ export function DataTable<T>({
   const [containerEl, setContainerEl] = useState<HTMLElement | null>(null);
   const scrollEl = hasInternalScroll ? containerEl : null;
   const headerStuckToPage = stickyHeader && !hasInternalScroll;
-  const isScrollable = useScrollOverflow({
+  const { isScrollable, measure: measureOverflow } = useScrollOverflow({
     element: containerEl,
     enabled: !headerStuckToPage,
     includesVertical: hasInternalScroll,
@@ -175,6 +177,14 @@ export function DataTable<T>({
     onRowActivate,
     onRowFocus: setSelectedIndex,
   });
+  useRowGlide({
+    bodyRef,
+    scrollEl,
+    enabled: animated,
+    rowKeys: sortedRows.map(getRowKey),
+    revealedKeys: animatedKeys,
+    onSettled: measureOverflow,
+  });
 
   const visibleColumns = isCompact ? columns.filter((column) => !column.hideOnMobile) : columns;
   const hasActionsColumn = Boolean(actions) || editable;
@@ -216,11 +226,12 @@ export function DataTable<T>({
         ref={setContainerEl}
         role={isScrollable ? "region" : undefined}
         aria-label={isScrollable ? scrollRegionLabel : undefined}
+        onDragStart={preventImageDragGhost}
         onMouseDown={selectable ? handleMarqueeMouseDown : undefined}
         onKeyDown={enableKeyboardNav ? onKeyDown : undefined}
         tabIndex={tabIndex ?? (isScrollable ? 0 : undefined)}
         sx={{
-          ...scrollRegionFocusSx(isScrollable && !enableKeyboardNav),
+          ...scrollRegionSx,
           minWidth: 0,
           ...scrollContainerSx({
             fillHeight,

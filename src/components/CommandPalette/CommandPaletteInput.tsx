@@ -33,7 +33,7 @@ export function CommandPaletteInput({
         gap: tokens.spacing.sm,
         px: tokens.spacing.md,
         py: tokens.spacing.sm,
-        borderBottom: (theme) => `0.0625rem solid ${theme.palette.divider}`,
+        borderBottom: "0.0625rem solid var(--canop-palette-divider)",
         color: "text.secondary",
       }}
     >

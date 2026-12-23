@@ -129,6 +129,12 @@ const fr = {
     maxLength:
       "Nombre maximal de caractères de la saisie : au-delà, la frappe ou le collage est tronqué. Sans limite par défaut.",
   },
+  listProps: {
+    children:
+      "Éléments de la liste, chacun avec une key stable. Un élément ajouté seul glisse jusqu'à sa place ; plusieurs chargés d'un coup apparaissent au repos.",
+    from: "Côté du champ d'où arrivent les nouveaux éléments : above quand QuickAdd est au-dessus de la liste.",
+    gap: "Espacement entre les éléments.",
+  },
 };
 
 const en: typeof fr = {
@@ -159,6 +165,12 @@ const en: typeof fr = {
     maxLength:
       "Maximum number of characters in the entry: beyond it, typing or pasting is truncated. Unlimited by default.",
   },
+  listProps: {
+    children:
+      "Items of the list, each with a stable key. An item added on its own slides into place; several loaded at once appear at rest.",
+    from: "Side of the field the new items come from: above when QuickAdd sits over the list.",
+    gap: "Spacing between items.",
+  },
 };
 
 const texts = { fr, en };
@@ -179,6 +191,17 @@ export default function QuickAddDoc() {
     { name: "disabled", type: "boolean", defaultValue: "false", description: t.props.disabled },
     { name: "autoFocus", type: "boolean", defaultValue: "false", description: t.props.autoFocus },
     { name: "maxLength", type: "number", description: t.props.maxLength },
+  ];
+
+  const listRows: PropRow[] = [
+    { name: "children", type: "ReactNode", required: true, description: t.listProps.children },
+    {
+      name: "from",
+      type: "CanopQuickAddListOrigin",
+      defaultValue: '"above"',
+      description: t.listProps.from,
+    },
+    { name: "gap", type: "CanopStackGap", description: t.listProps.gap },
   ];
 
   return (
@@ -202,7 +225,8 @@ export default function QuickAddDoc() {
         </DemoCard>
       </DocSection>
       <DocSection title={t.sections.api}>
-        <PropsTable rows={propRows} />
+        <PropsTable title="QuickAdd" rows={propRows} />
+        <PropsTable title="QuickAddList" rows={listRows} />
       </DocSection>
     </DocPage>
   );

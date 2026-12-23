@@ -310,7 +310,7 @@ describe("AnswerSheet focus", () => {
     await userEvent.click(screen.getByRole("button", { name: "Fermer la correction" }));
 
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-    expect(origine).toHaveFocus();
+    await waitFor(() => expect(origine).toHaveFocus());
   });
 
   it("rend le focus à l'élément d'origine après Échap", async () => {

@@ -14,6 +14,7 @@ import {
   type CanopSliderColor,
   type CanopSliderSize,
 } from "./sliderHelpers";
+import { SLIDER_THUMB_TRANSFORM, useSliderTilt } from "./useSliderTilt";
 
 export type { CanopSliderColor, CanopSliderSize };
 
@@ -51,6 +52,7 @@ export function Slider({
   color = "primary",
 }: CanopSliderProps) {
   const { labelId, labelledBy, accessibleName } = useFieldLabelling({ label, ariaLabel });
+  const { sliderRef, noteInput } = useSliderTilt({ value, min, max });
   const haloColor = paletteColorVar[color];
   const metrics = sliderMetrics[size];
   const display = (next: number) => (format ? format(next) : formatSliderValue(next, step));
@@ -70,7 +72,11 @@ export function Slider({
       />
       <MuiSlider
         value={value}
-        onChange={(_event: Event, next: number) => onChange(next)}
+        ref={sliderRef}
+        onChange={(event: Event, next: number) => {
+          noteInput(event);
+          onChange(next);
+        }}
         min={min}
         max={max}
         step={step}
@@ -116,6 +122,7 @@ export function Slider({
               background: paletteColorVar[color],
             }),
             borderRadius: metrics.thumbRadius,
+            transform: SLIDER_THUMB_TRANSFORM,
             transition: HALO_TRANSITION,
             [hoverOrKeyboardFocus()]: {
               boxShadow: `0 0 0 0.5rem color-mix(in srgb, ${haloColor} 24%, transparent)`,

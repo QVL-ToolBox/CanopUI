@@ -26,6 +26,7 @@ export function NavbarTileLink({
       <Box
         component="a"
         href={item.href}
+        draggable={false}
         aria-label={item.label}
         aria-current={active ? "page" : undefined}
         onClick={(event: MouseEvent) => navigateFromEvent(event, item.href, onNavigate)}

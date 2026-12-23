@@ -109,6 +109,8 @@ const fr = {
       "Le rendu compact tient dans une cellule ; le tri s'appuie sur la valeur brute via sortValue.",
   },
   props: {
+    animateOnMount:
+      "Remplit les étoiles une à une au premier affichage. Les changements sont toujours animés.",
     value: "Note à afficher. Bornée entre 0 et max, arrondie au dixième.",
     max: "Nombre d'étoiles affichées.",
     showValue: "Affiche la note en chiffres à droite des étoiles.",
@@ -150,6 +152,7 @@ const en: typeof fr = {
       "The compact rendering fits in a cell; sorting relies on the raw value through sortValue.",
   },
   props: {
+    animateOnMount: "Fills the stars one after another on first display. Changes always animate.",
     value: "Score to display. Clamped between 0 and max, rounded to the tenth.",
     max: "Number of stars displayed.",
     showValue: "Displays the score in figures on the right of the stars.",
@@ -181,6 +184,12 @@ export default function RatingDoc() {
       description: t.props.color,
     },
     { name: "label", type: "string", description: t.props.label },
+    {
+      name: "animateOnMount",
+      type: "boolean",
+      defaultValue: "false",
+      description: t.props.animateOnMount,
+    },
   ];
 
   return (

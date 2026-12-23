@@ -15,3 +15,11 @@ export { motionDurationSeconds, motionEasing, type CanopCubicBezier } from "./mo
 export { type CanopEnterDirection, type CanopEnterOffset } from "./enterOffset";
 export { Presence, type PresenceProps } from "./Presence";
 export { PresenceItem, type PresenceItemProps } from "./PresenceItem";
+export { Reveal, type RevealProps } from "./Reveal";
+export { usePageScroll, type UsePageScrollResult } from "./usePageScroll";
+export { useScrollRestoration } from "./useScrollRestoration";
+export { sharedElement, type SharedElementAttributes } from "./sharedElementTransition";
+export {
+  useSharedElementTransition,
+  type SharedElementTransition,
+} from "./useSharedElementTransition";

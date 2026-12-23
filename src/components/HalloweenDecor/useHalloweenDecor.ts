@@ -1,6 +1,7 @@
 import { useTheme } from "@mui/material/styles";
 import { useMemo } from "react";
 import { useReducedMotion } from "../../motion/useReducedMotion";
+import { useThemeMode } from "../../theme/useThemeMode";
 import { decorOverlayZIndex } from "../_shared/decorLayerSx";
 import { useDecorBudget } from "../_shared/useDecorBudget";
 import { useDocumentVisible } from "../_shared/useDocumentVisible";
@@ -19,7 +20,7 @@ interface UseHalloweenDecorResult extends HalloweenScene {
 
 export function useHalloweenDecor(density: CanopHalloweenDecorDensity): UseHalloweenDecorResult {
   const theme = useTheme();
-  const mode = theme.palette.mode;
+  const mode = useThemeMode();
   const reducedMotion = useReducedMotion();
   const visible = useDocumentVisible();
   const budget = useDecorBudget();

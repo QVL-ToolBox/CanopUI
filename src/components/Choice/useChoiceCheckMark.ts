@@ -17,7 +17,6 @@ export interface UseChoiceCheckMarkResult {
 }
 
 const CHECK_MARK_SIZE = "1.5rem";
-const POP = "canop-choice-check-pop";
 
 const ENABLED_CHOICE = ".MuiButtonBase-root:not(.Mui-disabled)";
 const HOVER_OR_KEYBOARD_FOCUS_OF_CHOICE = [
@@ -28,14 +27,6 @@ const HOVER_OR_KEYBOARD_FOCUS_OF_CHOICE = [
 
 const PRIMARY = "var(--canop-palette-primary-main)";
 const RESTING = "var(--canop-palette-text-secondary)";
-
-const popSx: SystemStyleObject<Theme> = {
-  animation: `${POP} var(--canop-motion-duration-slow) var(--canop-motion-ease-spring-soft)`,
-  [`@keyframes ${POP}`]: {
-    "0%": { transform: "scale(0.6)", opacity: 0.4 },
-    "100%": { transform: "scale(1)", opacity: 1 },
-  },
-};
 
 const colorTransition: SystemStyleObject<Theme> = {
   transition: "color var(--canop-motion-duration-fast) var(--canop-motion-ease-standard)",
@@ -51,7 +42,6 @@ export function useChoiceCheckMark({
   padding,
 }: UseChoiceCheckMarkParams): UseChoiceCheckMarkResult {
   const reduced = useReducedMotion();
-  const animatesCheck = checked && !reduced;
 
   return {
     iconState: checked ? "checked" : "empty",
@@ -64,11 +54,7 @@ export function useChoiceCheckMark({
       fontSize: CHECK_MARK_SIZE,
       color: checked ? PRIMARY : RESTING,
       ...(reduced ? {} : colorTransition),
-      "& .MuiSvgIcon-root": {
-        fontSize: "inherit",
-        display: "block",
-        ...(animatesCheck ? popSx : {}),
-      },
+      "& .MuiSvgIcon-root": { fontSize: "inherit", display: "block" },
       ...(checked ? {} : { [HOVER_OR_KEYBOARD_FOCUS_OF_CHOICE]: { color: PRIMARY } }),
     },
   };

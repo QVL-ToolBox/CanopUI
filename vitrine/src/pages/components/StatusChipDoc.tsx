@@ -33,6 +33,7 @@ const fr = {
     api: "API",
   },
   props: {
+    icon: "Icône décorative placée avant le libellé, qui se transforme quand elle change.",
     label: "Texte affiché dans la pastille.",
     tone: "Intention sémantique qui pilote la couleur de la pastille.",
     size: "Taille de la pastille.",
@@ -56,6 +57,7 @@ const en: typeof fr = {
     api: "API",
   },
   props: {
+    icon: "Decorative icon placed before the label, which morphs when it changes.",
     label: "Text displayed inside the chip.",
     tone: "Semantic intent that drives the color of the chip.",
     size: "Size of the chip.",
@@ -86,6 +88,7 @@ export default function StatusChipDoc() {
       defaultValue: '"small"',
       description: t.props.size,
     },
+    { name: "icon", type: "CanopIconName", description: t.props.icon },
   ];
 
   return (

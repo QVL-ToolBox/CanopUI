@@ -4,10 +4,17 @@ import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormHelperText from "@mui/material/FormHelperText";
 import { useId, type MouseEvent, type ReactNode } from "react";
+import { useReducedMotion } from "../../motion";
+import { withoutTextSelection } from "../../interaction/nativeGestures";
 import { SquircleCheckboxIcon } from "./SquircleCheckboxIcon";
+
+const COLOR_TRANSITION =
+  "color var(--canop-motion-duration-fast) var(--canop-motion-ease-standard)";
 
 export interface CanopCheckboxProps {
   checked: boolean;
+  /** Displays the "partially selected" state, announced as `mixed`, whatever `checked` says. */
+  indeterminate?: boolean;
   onChange: (checked: boolean) => void;
   label?: ReactNode;
   sublabel?: ReactNode;
@@ -24,6 +31,7 @@ function isInteractiveTarget(target: EventTarget | null): boolean {
 
 export function Checkbox({
   checked,
+  indeterminate = false,
   onChange,
   label,
   sublabel,
@@ -36,10 +44,12 @@ export function Checkbox({
   const helperTextId = useId();
   const controlId = useId();
   const hasError = Boolean(error);
+  const reduced = useReducedMotion();
 
   const control = (
     <MuiCheckbox
       checked={checked}
+      indeterminate={indeterminate}
       onChange={(event) => onChange(event.target.checked)}
       disabled={disabled}
       size={size}
@@ -48,6 +58,7 @@ export function Checkbox({
       icon={<SquircleCheckboxIcon state="empty" />}
       checkedIcon={<SquircleCheckboxIcon state="checked" />}
       indeterminateIcon={<SquircleCheckboxIcon state="indeterminate" />}
+      sx={reduced ? undefined : { transition: COLOR_TRANSITION }}
       slotProps={{
         input: {
           id: controlId,
@@ -85,7 +96,7 @@ export function Checkbox({
           <Box
             component="label"
             htmlFor={controlId}
-            sx={{ cursor: disabled ? "default" : "pointer" }}
+            sx={{ cursor: disabled ? "default" : "pointer", ...withoutTextSelection }}
           >
             {label}
           </Box>
@@ -116,6 +127,7 @@ export function Checkbox({
           control={control}
           disabled={disabled}
           label={<span onClick={keepInteractiveClicksFromToggling}>{label}</span>}
+          sx={withoutTextSelection}
         />
       ) : (
         control

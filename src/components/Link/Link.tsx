@@ -58,6 +58,7 @@ export function Link({
   return (
     <Root
       {...target}
+      draggable={false}
       underline="hover"
       variant="body1"
       sx={{

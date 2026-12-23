@@ -9,6 +9,7 @@ import {
   reducedOverlayMotion,
   type CanopOverlayMotion,
 } from "../../motion/overlayMotion";
+import { useThemeMode } from "../../theme/useThemeMode";
 
 const CLOSE_DISTANCE = 96;
 const CLOSE_PROJECTION_SECONDS = 0.2;
@@ -74,7 +75,7 @@ export function useSidePanel({ open, onClose }: UseSidePanelOptions): UseSidePan
     if (!openRef.current) setRender(false);
   }, []);
 
-  const scrimOpacity = theme.palette.mode === "dark" ? 0.62 : 0.44;
+  const scrimOpacity = useThemeMode() === "dark" ? 0.62 : 0.44;
 
   const panelMotion = reducedMotion
     ? reducedOverlayMotion

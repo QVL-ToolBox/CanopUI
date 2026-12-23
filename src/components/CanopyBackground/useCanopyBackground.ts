@@ -1,7 +1,7 @@
-import { useTheme } from "@mui/material/styles";
 import { useMemo, useRef, type RefObject, type SyntheticEvent } from "react";
 import { useReducedMotion } from "../../motion";
 import type { CanopThemeMode } from "../../theme";
+import { useThemeMode } from "../../theme/useThemeMode";
 import { clamp } from "../_shared/clamp";
 import {
   resolveCanopyScene,
@@ -40,10 +40,10 @@ export function useCanopyBackground({
   animated,
   veil,
 }: UseCanopyBackgroundParams): UseCanopyBackgroundResult {
-  const theme = useTheme();
+  const themeMode = useThemeMode();
   const reducedMotion = useReducedMotion();
 
-  const mode: CanopThemeMode = sceneMode === "auto" ? theme.palette.mode : sceneMode;
+  const mode: CanopThemeMode = sceneMode === "auto" ? themeMode : sceneMode;
   const scene = useMemo(() => resolveCanopyScene(mode, scenes), [mode, scenes]);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);

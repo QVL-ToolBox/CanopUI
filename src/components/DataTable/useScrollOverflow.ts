@@ -1,9 +1,14 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export interface UseScrollOverflowParams {
   element: HTMLElement | null;
   enabled: boolean;
   includesVertical: boolean;
+}
+
+export interface UseScrollOverflowResult {
+  isScrollable: boolean;
+  measure: () => void;
 }
 
 const SUBPIXEL_ROUNDING = 1;
@@ -22,12 +27,15 @@ export function useScrollOverflow({
   element,
   enabled,
   includesVertical,
-}: UseScrollOverflowParams): boolean {
+}: UseScrollOverflowParams): UseScrollOverflowResult {
   const [isOverflowing, setIsOverflowing] = useState(false);
+
+  const measure = useCallback(() => {
+    if (enabled && element) setIsOverflowing(overflows(element, includesVertical));
+  }, [element, enabled, includesVertical]);
 
   useEffect(() => {
     if (!enabled || !element) return;
-    const measure = () => setIsOverflowing(overflows(element, includesVertical));
     measure();
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(measure);
@@ -35,7 +43,7 @@ export function useScrollOverflow({
     const content = element.querySelector("table");
     if (content) observer.observe(content);
     return () => observer.disconnect();
-  }, [element, enabled, includesVertical]);
+  }, [element, enabled, measure]);
 
-  return enabled && isOverflowing;
+  return { isScrollable: enabled && isOverflowing, measure };
 }

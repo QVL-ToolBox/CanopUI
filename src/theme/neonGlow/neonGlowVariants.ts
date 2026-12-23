@@ -10,6 +10,8 @@ import { neonFlicker } from "./neonFlicker";
 
 export type CanopComponents = NonNullable<ThemeOptions["components"]>;
 
+export type LightUp = (style: CSSObject) => CSSObject;
+
 type GlowVariants<Name extends keyof CanopComponents> =
   NonNullable<CanopComponents[Name]> extends { variants?: infer Variants }
     ? NonNullable<Variants>
@@ -57,167 +59,193 @@ function isGlowingHeading(value: unknown): boolean {
   return GLOWING_HEADINGS.some((heading) => heading === value);
 }
 
-function buttonColorGlow(color: AnyColor): GlowVariants<"MuiButton"> {
+function buttonColorGlow(color: AnyColor, lightUp: LightUp): GlowVariants<"MuiButton"> {
   return [
     {
       props: { variant: "contained", color },
-      style: {
+      style: lightUp({
         [BUTTON_GLOW_VAR]: glowFilter(color, "rest"),
         filter: BUTTON_GLOW,
         [hoverOrKeyboardFocus()]: { [BUTTON_GLOW_VAR]: glowFilter(color, "peak") },
-      },
+      }),
     },
     {
       props: (state) => state.variant !== "contained" && state.color === color,
-      style: {
+      style: lightUp({
         [hoverOrKeyboardFocus()]: {
           [BUTTON_GLOW_VAR]: glowFilter(color, "rest"),
           filter: BUTTON_GLOW,
         },
-      },
+      }),
     },
   ];
 }
 
-function switchColorGlow(color: StandardColor): GlowVariant<"MuiSwitch"> {
+function switchColorGlow(color: StandardColor, lightUp: LightUp): GlowVariant<"MuiSwitch"> {
   return {
     props: { color },
-    style: {
+    style: lightUp({
       [`& .MuiSwitch-switchBase.Mui-checked${ENABLED}`]: {
         "& .MuiSwitch-thumb": { boxShadow: glow(color, "rest") },
         "& + .MuiSwitch-track": { boxShadow: glow(color, "faint") },
       },
-    },
+    }),
   };
 }
 
-function checkboxColorGlow(color: StandardColor): GlowVariant<"MuiCheckbox"> {
-  return { props: { color }, style: checkedIconGlow(CHECKBOX_CHECKED, color) };
+function checkboxColorGlow(color: StandardColor, lightUp: LightUp): GlowVariant<"MuiCheckbox"> {
+  return { props: { color }, style: lightUp(checkedIconGlow(CHECKBOX_CHECKED, color)) };
 }
 
-function radioColorGlow(color: StandardColor): GlowVariant<"MuiRadio"> {
-  return { props: { color }, style: checkedIconGlow(RADIO_CHECKED, color) };
+function radioColorGlow(color: StandardColor, lightUp: LightUp): GlowVariant<"MuiRadio"> {
+  return { props: { color }, style: lightUp(checkedIconGlow(RADIO_CHECKED, color)) };
 }
 
-function sliderColorGlow(color: AnyColor): GlowVariant<"MuiSlider"> {
+function sliderColorGlow(color: AnyColor, lightUp: LightUp): GlowVariant<"MuiSlider"> {
   return {
     props: { color },
-    style: {
+    style: lightUp({
       [`&${ENABLED}`]: {
         "& .MuiSlider-thumb": { filter: glowFilter(color, "rest") },
         "& .MuiSlider-track": { boxShadow: innerGlow(color, "rest") },
       },
-    },
+    }),
   };
 }
 
-function chipColorGlow(color: StandardColor): GlowVariants<"MuiChip"> {
+function chipColorGlow(color: StandardColor, lightUp: LightUp): GlowVariants<"MuiChip"> {
   return [
     {
       props: { variant: "filled", color },
-      style: {
+      style: lightUp({
         boxShadow: innerGlow(color, "rest"),
         "&.MuiChip-clickable": {
           [hoverOrKeyboardFocus()]: { boxShadow: innerGlow(color, "peak") },
         },
-      },
+      }),
     },
     {
       props: { variant: "outlined", color },
-      style: { boxShadow: innerGlow(color, "faint") },
+      style: lightUp({ boxShadow: innerGlow(color, "faint") }),
     },
   ];
 }
 
-function badgeColorGlow(color: AnyColor): GlowVariant<"MuiBadge"> {
+function badgeColorGlow(color: AnyColor, lightUp: LightUp): GlowVariant<"MuiBadge"> {
   return {
     props: { color },
-    style: { "& .MuiBadge-badge": { boxShadow: innerGlow(color, "rest") } },
+    style: lightUp({ "& .MuiBadge-badge": { boxShadow: innerGlow(color, "rest") } }),
   };
 }
 
-function linearProgressColorGlow(color: AnyColor): GlowVariant<"MuiLinearProgress"> {
-  return { props: { color }, style: { boxShadow: glow(color, "faint") } };
+function linearProgressColorGlow(
+  color: AnyColor,
+  lightUp: LightUp,
+): GlowVariant<"MuiLinearProgress"> {
+  return { props: { color }, style: lightUp({ boxShadow: glow(color, "faint") }) };
 }
 
-function circularProgressColorGlow(color: AnyColor): GlowVariant<"MuiCircularProgress"> {
+function circularProgressColorGlow(
+  color: AnyColor,
+  lightUp: LightUp,
+): GlowVariant<"MuiCircularProgress"> {
   return {
     props: { color },
-    style: { "& .MuiCircularProgress-svg": { filter: glowFilter(color, "rest") } },
+    style: lightUp({ "& .MuiCircularProgress-svg": { filter: glowFilter(color, "rest") } }),
   };
 }
 
-function tabsColorGlow(color: TabIndicatorColor): GlowVariant<"MuiTabs"> {
+function tabsColorGlow(color: TabIndicatorColor, lightUp: LightUp): GlowVariant<"MuiTabs"> {
   return {
     props: { indicatorColor: color },
-    style: { "& .MuiTabs-indicator": { boxShadow: glow(color, "rest") } },
+    style: lightUp({ "& .MuiTabs-indicator": { boxShadow: glow(color, "rest") } }),
   };
 }
 
-const buttonGlow: GlowVariants<"MuiButton"> = [
-  ...ALL_COLORS.flatMap(buttonColorGlow),
-  { props: {}, style: { "&.Mui-disabled, &.MuiButton-loading": { filter: "none" } } },
-];
-
-const fieldGlow: GlowVariants<"MuiOutlinedInput"> = [
-  {
-    props: {},
-    style: {
-      transition: GLOW_FILTER_TRANSITION,
-      [validFieldHoverOrSelectKeyboardFocus()]: { filter: glowFilter("primary", "rest") },
-      [fieldHoverOrSelectKeyboardFocus("&.Mui-error")]: { filter: glowFilter("error", "rest") },
+function buttonGlow(lightUp: LightUp): GlowVariants<"MuiButton"> {
+  return [
+    ...ALL_COLORS.flatMap((color) => buttonColorGlow(color, lightUp)),
+    {
+      props: {},
+      style: lightUp({ "&.Mui-disabled, &.MuiButton-loading": { filter: "none" } }),
     },
-  },
-];
+  ];
+}
 
-const switchGlow: GlowVariants<"MuiSwitch"> = [
-  {
-    props: {},
-    style: ({ theme }) => ({
-      "& .MuiSwitch-thumb": { transition: BOX_SHADOW_TRANSITION },
-      "& .MuiSwitch-track": {
-        transition: theme.transitions.create(["opacity", "background-color", "box-shadow"], {
-          duration: theme.transitions.duration.shortest,
+function fieldGlow(lightUp: LightUp): GlowVariants<"MuiOutlinedInput"> {
+  return [
+    {
+      props: {},
+      style: lightUp({
+        transition: GLOW_FILTER_TRANSITION,
+        [validFieldHoverOrSelectKeyboardFocus()]: { filter: glowFilter("primary", "rest") },
+        [fieldHoverOrSelectKeyboardFocus("&.Mui-error")]: { filter: glowFilter("error", "rest") },
+      }),
+    },
+  ];
+}
+
+function switchGlow(lightUp: LightUp): GlowVariants<"MuiSwitch"> {
+  return [
+    {
+      props: {},
+      style: ({ theme }) =>
+        lightUp({
+          "& .MuiSwitch-thumb": { transition: BOX_SHADOW_TRANSITION },
+          "& .MuiSwitch-track": {
+            transition: theme.transitions.create(["opacity", "background-color", "box-shadow"], {
+              duration: theme.transitions.duration.shortest,
+            }),
+          },
         }),
-      },
-    }),
-  },
-  ...STANDARD_COLORS.map(switchColorGlow),
-];
+    },
+    ...STANDARD_COLORS.map((color) => switchColorGlow(color, lightUp)),
+  ];
+}
 
-const checkboxGlow: GlowVariants<"MuiCheckbox"> = [
-  { props: {}, style: ICON_GLOW_TRANSITION },
-  ...STANDARD_COLORS.map(checkboxColorGlow),
-];
+function checkboxGlow(lightUp: LightUp): GlowVariants<"MuiCheckbox"> {
+  return [
+    { props: {}, style: lightUp(ICON_GLOW_TRANSITION) },
+    ...STANDARD_COLORS.map((color) => checkboxColorGlow(color, lightUp)),
+  ];
+}
 
-const radioGlow: GlowVariants<"MuiRadio"> = [
-  { props: {}, style: ICON_GLOW_TRANSITION },
-  ...STANDARD_COLORS.map(radioColorGlow),
-];
+function radioGlow(lightUp: LightUp): GlowVariants<"MuiRadio"> {
+  return [
+    { props: {}, style: lightUp(ICON_GLOW_TRANSITION) },
+    ...STANDARD_COLORS.map((color) => radioColorGlow(color, lightUp)),
+  ];
+}
 
-const chipGlow: GlowVariants<"MuiChip"> = [
-  ...STANDARD_COLORS.flatMap(chipColorGlow),
-  { props: {}, style: { "&.Mui-disabled": { boxShadow: "none" } } },
-];
+function chipGlow(lightUp: LightUp): GlowVariants<"MuiChip"> {
+  return [
+    ...STANDARD_COLORS.flatMap((color) => chipColorGlow(color, lightUp)),
+    { props: {}, style: lightUp({ "&.Mui-disabled": { boxShadow: "none" } }) },
+  ];
+}
 
-const headingGlow: GlowVariants<"MuiTypography"> = [
-  {
-    props: (state) => isGlowingHeading(state.variant),
-    style: { textShadow: neonTextGlow("primary"), ...neonFlicker },
-  },
-];
+function headingGlow(lightUp: LightUp): GlowVariants<"MuiTypography"> {
+  return [
+    {
+      props: (state) => isGlowingHeading(state.variant),
+      style: lightUp({ textShadow: neonTextGlow("primary"), ...neonFlicker }),
+    },
+  ];
+}
 
-export const NEON_GLOW_VARIANTS = {
-  MuiButton: buttonGlow,
-  MuiOutlinedInput: fieldGlow,
-  MuiSwitch: switchGlow,
-  MuiCheckbox: checkboxGlow,
-  MuiRadio: radioGlow,
-  MuiSlider: ALL_COLORS.map(sliderColorGlow),
-  MuiChip: chipGlow,
-  MuiBadge: ALL_COLORS.map(badgeColorGlow),
-  MuiLinearProgress: ALL_COLORS.map(linearProgressColorGlow),
-  MuiCircularProgress: ALL_COLORS.map(circularProgressColorGlow),
-  MuiTabs: TAB_INDICATOR_COLORS.map(tabsColorGlow),
-  MuiTypography: headingGlow,
-} satisfies { [Name in keyof CanopComponents]?: GlowVariants<Name> };
+export function neonGlowVariants(lightUp: LightUp) {
+  return {
+    MuiButton: buttonGlow(lightUp),
+    MuiOutlinedInput: fieldGlow(lightUp),
+    MuiSwitch: switchGlow(lightUp),
+    MuiCheckbox: checkboxGlow(lightUp),
+    MuiRadio: radioGlow(lightUp),
+    MuiSlider: ALL_COLORS.map((color) => sliderColorGlow(color, lightUp)),
+    MuiChip: chipGlow(lightUp),
+    MuiBadge: ALL_COLORS.map((color) => badgeColorGlow(color, lightUp)),
+    MuiLinearProgress: ALL_COLORS.map((color) => linearProgressColorGlow(color, lightUp)),
+    MuiCircularProgress: ALL_COLORS.map((color) => circularProgressColorGlow(color, lightUp)),
+    MuiTabs: TAB_INDICATOR_COLORS.map((color) => tabsColorGlow(color, lightUp)),
+    MuiTypography: headingGlow(lightUp),
+  } satisfies { [Name in keyof CanopComponents]?: GlowVariants<Name> };
+}

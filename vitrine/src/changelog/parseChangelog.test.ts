@@ -75,14 +75,16 @@ describe("parseChangelog", () => {
     expect(versions.slice(renamed)).toEqual(["1.0.0", "0.1.1", "0.1.0", "0.0.2", "0.0.1", "0.0.0"]);
   });
 
-  it("no longer lists any 3.x release of CanopUI", () => {
+  it("lists no 3.x release older than 2.7.0", () => {
     const versions = releases.map((release) => release.version);
-    expect(versions.filter((version) => version.startsWith("3."))).toEqual([]);
-    expect(source).not.toMatch(/^## \[3\.\d+\.\d+\]/m);
+    const olderVersions = versions.slice(versions.indexOf("2.7.0"));
+    expect(olderVersions[0]).toBe("2.7.0");
+    expect(olderVersions.filter((version) => version.startsWith("3."))).toEqual([]);
   });
 
-  it("only mentions a 3.x number for the Prettier third-party dependency", () => {
-    const mentions = [...source.matchAll(/(?<![\d.v])3\.\d+\.\d+(?![\d.])/g)].map(
+  it("only mentions a 3.x number for Prettier up to 2.7.0", () => {
+    const history = source.slice(source.indexOf("## [2.7.0]"));
+    const mentions = [...history.matchAll(/(?<![\d.v])3\.\d+\.\d+(?![\d.])/g)].map(
       ([version]) => version,
     );
     expect(mentions).toEqual(["3.9.6"]);

@@ -5,6 +5,7 @@ import { CanopThemeProvider, palette, paletteDark } from "../../../index";
 import { contrastRatio } from "../../../test/contrastRatio";
 import { derniereValeurDansLeGroupe, derniereValeurEmise } from "../../../test/cssRules";
 import { IconActionButton, type CanopIconActionButtonVariant } from "../IconActionButton";
+import { couleurSurLaPage } from "../../../test/navbarToneKit";
 
 type Mode = "light" | "dark";
 
@@ -150,7 +151,7 @@ describe("AC5 - les variantes existantes d'IconActionButton ne changent pas", ()
     ["danger", "var(--canop-palette-error-main)"],
     ["secondary", "var(--canop-palette-secondary-dark)"],
   ] as const)("garde le fond de la variante %s", (variant, fond) => {
-    expect(fondAuRepos(poserVariante(variant))).toBe(fond);
+    expect(couleurSurLaPage(fondAuRepos(poserVariante(variant)))).toBe(fond);
   });
 
   it.each(["default", "danger", "secondary"] as const)(

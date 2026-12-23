@@ -1,9 +1,12 @@
 import MuiMenu from "@mui/material/Menu";
-import { squircleSurface } from "../../squircle";
 import type { ReactNode } from "react";
 import { Icon, type CanopIconName } from "../Icon";
 import { SkeletonScope } from "../Skeleton/SkeletonScope";
 import { MenuItem } from "./MenuItem";
+import { MenuTransition } from "./MenuTransition";
+import { MenuSourceContext } from "./menuSource";
+import { menuListSx, menuSurfaceSx } from "./menuSurfaceSx";
+import { useMenuSource } from "./useMenuSource";
 
 export interface CanopMenuPosition {
   top: number;
@@ -41,42 +44,45 @@ export function Menu({
   children,
 }: CanopMenuProps) {
   const usePosition = !anchorEl && Boolean(position);
+  const source = useMenuSource({ anchorEl, position });
 
   return (
     <SkeletonScope surface={null}>
-      <MuiMenu
-        open={open}
-        onClose={onClose}
-        anchorEl={anchorEl ?? undefined}
-        anchorReference={usePosition ? "anchorPosition" : "anchorEl"}
-        anchorPosition={position ? { top: position.top, left: position.left } : undefined}
-        elevation={0}
-        slotProps={{
-          list: { role: "menu", "aria-label": ariaLabel, onClick: onItemClick },
-          paper: {
-            sx: squircleSurface({
-              radius: "var(--canop-radius-sm)",
-              background: "var(--canop-palette-surface-overlay)",
-              shadow: "var(--canop-drop-shadow-e2)",
-            }),
-          },
-        }}
-      >
-        {items?.map((item) => (
-          <MenuItem
-            key={item.key ?? item.label}
-            label={item.label}
-            icon={item.icon ? <Icon name={item.icon} size="sm" /> : undefined}
-            disabled={item.disabled}
-            danger={item.danger}
-            onClick={function closeBeforeActingSoAnchorStillExists() {
-              onClose();
-              item.onClick?.();
-            }}
-          />
-        ))}
-        {children}
-      </MuiMenu>
+      <MenuSourceContext.Provider value={source}>
+        <MuiMenu
+          open={open}
+          onClose={onClose}
+          anchorEl={anchorEl ?? undefined}
+          anchorReference={usePosition ? "anchorPosition" : "anchorEl"}
+          anchorPosition={position ? { top: position.top, left: position.left } : undefined}
+          elevation={0}
+          slots={{ transition: MenuTransition }}
+          slotProps={{
+            list: {
+              role: "menu",
+              "aria-label": ariaLabel,
+              onClick: onItemClick,
+              sx: menuListSx,
+            },
+            paper: { sx: menuSurfaceSx },
+          }}
+        >
+          {items?.map((item) => (
+            <MenuItem
+              key={item.key ?? item.label}
+              label={item.label}
+              icon={item.icon ? <Icon name={item.icon} size="sm" /> : undefined}
+              disabled={item.disabled}
+              danger={item.danger}
+              onClick={function closeBeforeActingSoAnchorStillExists() {
+                onClose();
+                item.onClick?.();
+              }}
+            />
+          ))}
+          {children}
+        </MuiMenu>
+      </MenuSourceContext.Provider>
     </SkeletonScope>
   );
 }

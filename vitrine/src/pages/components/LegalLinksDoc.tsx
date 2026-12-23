@@ -1,11 +1,12 @@
-import { LegalLinks, LEGAL_NOTICE_ANCHOR, Stack, Text } from "@canop/ui";
+import Box from "@mui/material/Box";
+import { LegalLinks, LEGAL_PATHS } from "@canop/ui";
 import { DemoCard } from "../../kit/DemoCard";
 import { DocPage } from "../../kit/DocPage";
 import { DocSection } from "../../kit/DocSection";
 import { PropsTable, type PropRow } from "../../kit/PropsTable";
 import { useDocLocale } from "../../i18n/useDocLocale";
 
-const importCode = `import { LegalLinks, LEGAL_NOTICE_ANCHOR } from "@canop/ui";`;
+const importCode = `import { LegalLinks, LEGAL_PATHS } from "@canop/ui";`;
 
 const baseCode = `<LegalLinks authPortalUrl="https://auth.qvl-project.com" />`;
 
@@ -14,98 +15,109 @@ const colonneCode = `<LegalLinks
   direction="column"
 />`;
 
-const routeurCode = `// Le portail qui heberge lui-meme les conditions navigue en interne.
-<LegalLinks
-  authPortalUrl={window.location.origin}
+const listeCode = `<LegalLinks
+  links={[
+    { href: LEGAL_PATHS.notice, label: "Mentions légales" },
+    { href: LEGAL_PATHS.privacy, label: "Confidentialité" },
+  ]}
   renderLink={(href, label) => (
-    <Link href={href} size="small" color="secondary" onClick={(e) => {
-      e.preventDefault();
-      navigate(new URL(href).pathname + new URL(href).hash);
-    }}>
+    <Link component={RouterLink} to={href} size="small" color="secondary">
       {label}
     </Link>
   )}
 />`;
 
 const PORTAIL = "https://auth.qvl-project.com";
+const LARGEUR_ETROITE = "14rem";
 
 const fr = {
   intro:
-    "Le pied de page légal : conditions d'utilisation et mentions légales. Les deux pointent la même page, les mentions légales n'étant qu'une ancre dedans. Cette ancre vivait en dur dans chaque portail, ce qui la rendait impossible à déplacer sans les visiter tous ; elle est désormais ici, et exportée sous LEGAL_NOTICE_ANCHOR pour qui en a besoin ailleurs.",
+    "Le pied de page légal commun : CGU, mentions légales, confidentialité et cookies, servis par le portail d'authentification. Les chemins de ces pages sont exportés sous LEGAL_PATHS. À passer en footer de PageScaffold : il s'affiche en bas de page sur tablette et bureau, dans le menu des paramètres sur mobile.",
   sections: {
     base: "Utilisation",
     direction: "En colonne",
-    routeur: "Portail hôte",
+    liste: "Liens choisis",
     api: "API",
   },
   demos: {
     base: {
-      title: "Deux liens, un séparateur",
+      title: "Quatre liens",
       description:
-        "Les libellés viennent du dictionnaire de la librairie et suivent la langue courante. Le conteneur est un nav nommé, pour qu'un lecteur d'écran l'annonce comme la navigation légale et non comme deux liens perdus.",
+        "Les libellés viennent du dictionnaire de la librairie et suivent la langue courante. Le conteneur est un nav nommé, pour qu'un lecteur d'écran l'annonce comme la navigation légale.",
+    },
+    etroit: {
+      title: "Retour à la ligne",
+      description: "Dans un espace étroit, les liens passent à la ligne et restent centrés.",
     },
     direction: {
       title: "direction column",
-      description:
-        "Le séparateur suit : vertical entre deux liens en rangée, horizontal entre deux liens empilés. C'est la forme qui convient à un pied de page mobile.",
+      description: "Un lien par ligne.",
     },
-    routeur: {
-      title: "renderLink, pour le portail qui héberge les pages",
+    liste: {
+      title: "links et renderLink",
       description:
-        "Par défaut chaque lien est une adresse absolue vers le portail d'authentification. Le portail qui héberge lui-même ces pages n'a pas à se recharger pour y aller : renderLink lui laisse rendre le lien comme il l'entend, et naviguer par son routeur. Sans cette porte, ce portail ne pouvait pas partager le composant et en gardait une copie à lui.",
+        "links remplace les quatre liens par ceux que vous donnez : pour une application sans compte, ou pour le portail qui héberge ces pages. renderLink rend chaque lien avec le composant de votre routeur, pour naviguer sans recharger la page.",
+      notice: "Mentions légales",
+      privacy: "Confidentialité",
     },
-    ancre: "L'ancre exportée :",
   },
   props: {
     authPortalUrl:
-      "Origine du portail qui héberge les conditions, par exemple https://auth.qvl-project.com.",
-    cguPath: "Chemin des conditions sur ce portail.",
-    direction: "Sens de la rangée, dont le séparateur suit l'orientation.",
-    cguLabel: "Libellé du lien vers les conditions. Sans lui, le libellé traduit.",
-    noticeLabel: "Libellé du lien vers les mentions légales. Sans lui, le libellé traduit.",
+      "Origine du portail qui héberge les pages légales, par exemple https://auth.qvl-project.com. Obligatoire sans links.",
+    links: "Liens à afficher à la place des quatre liens du portail. Exclut authPortalUrl.",
+    cguPath: "Chemin des CGU sur ce portail. Avec authPortalUrl seulement.",
+    direction: "Sens de la liste. En rangée, les liens passent à la ligne si besoin.",
+    cguLabel:
+      "Libellé du lien vers les CGU. Sans lui, le libellé traduit. Avec authPortalUrl seulement.",
+    noticeLabel:
+      "Libellé du lien vers les mentions légales. Sans lui, le libellé traduit. Avec authPortalUrl seulement.",
     ariaLabel: "Nom accessible de la navigation légale.",
-    renderLink:
-      "Rend un lien autrement que par une adresse absolue. Sert au portail qui héberge lui-même ces pages, pour naviguer en interne par son routeur.",
+    renderLink: "Rend chaque lien à votre façon, par exemple avec le lien de votre routeur.",
   },
 };
 
 const en: typeof fr = {
   intro:
-    "The legal footer: terms of use and legal notice. Both point at the same page, the legal notice being only an anchor inside it. That anchor used to live hard-coded in every portal, which made it impossible to move without visiting them all; it now lives here, and is exported as LEGAL_NOTICE_ANCHOR for whoever needs it elsewhere.",
+    "The shared legal footer: terms, legal notice, privacy and cookies, served by the authentication portal. The paths of these pages are exported as LEGAL_PATHS. Pass it as the PageScaffold footer: it shows at the bottom of the page on tablet and desktop, in the settings menu on mobile.",
   sections: {
     base: "Usage",
     direction: "Stacked",
-    routeur: "Host portal",
+    liste: "Chosen links",
     api: "API",
   },
   demos: {
     base: {
-      title: "Two links, one separator",
+      title: "Four links",
       description:
-        "Labels come from the library dictionary and follow the current language. The container is a named nav, so a screen reader announces it as the legal navigation rather than two stray links.",
+        "Labels come from the library dictionary and follow the current language. The container is a named nav, so a screen reader announces it as the legal navigation.",
+    },
+    etroit: {
+      title: "Wrapping",
+      description: "In a narrow space, the links wrap and stay centered.",
     },
     direction: {
       title: "direction column",
-      description:
-        "The separator follows: vertical between two links in a row, horizontal between two stacked ones. That is the shape a mobile footer wants.",
+      description: "One link per line.",
     },
-    routeur: {
-      title: "renderLink, for the portal that hosts the pages",
+    liste: {
+      title: "links and renderLink",
       description:
-        "By default each link is an absolute address to the authentication portal. The portal that hosts these pages itself has no reason to reload to reach them: renderLink lets it render the link as it sees fit, and navigate through its own router. Without that door, this portal could not share the component and kept a copy of its own.",
+        "links replaces the four links with the ones you provide: for an application without accounts, or for the portal that hosts these pages. renderLink renders each link with your router's component, to navigate without reloading the page.",
+      notice: "Legal notice",
+      privacy: "Privacy",
     },
-    ancre: "The exported anchor:",
   },
   props: {
     authPortalUrl:
-      "Origin of the portal hosting the terms, for instance https://auth.qvl-project.com.",
-    cguPath: "Path of the terms on that portal.",
-    direction: "Direction of the row, whose separator follows the orientation.",
-    cguLabel: "Label of the terms link. Without it, the translated label.",
-    noticeLabel: "Label of the legal notice link. Without it, the translated label.",
+      "Origin of the portal hosting the legal pages, for instance https://auth.qvl-project.com. Required without links.",
+    links: "Links to show instead of the portal's four links. Excludes authPortalUrl.",
+    cguPath: "Path of the terms on that portal. With authPortalUrl only.",
+    direction: "Direction of the list. In a row, links wrap when needed.",
+    cguLabel: "Label of the terms link. Without it, the translated label. With authPortalUrl only.",
+    noticeLabel:
+      "Label of the legal notice link. Without it, the translated label. With authPortalUrl only.",
     ariaLabel: "Accessible name of the legal navigation.",
-    renderLink:
-      "Renders a link other than as an absolute address. For the portal that hosts these pages itself, to navigate internally through its own router.",
+    renderLink: "Renders each link your way, for instance with your router's link.",
   },
 };
 
@@ -115,12 +127,8 @@ export default function LegalLinksDoc() {
   const t = texts[useDocLocale()];
 
   const propRows: PropRow[] = [
-    {
-      name: "authPortalUrl",
-      type: "string",
-      required: true,
-      description: t.props.authPortalUrl,
-    },
+    { name: "authPortalUrl", type: "string", description: t.props.authPortalUrl },
+    { name: "links", type: "readonly CanopLegalLink[]", description: t.props.links },
     { name: "cguPath", type: "string", defaultValue: '"/cgu"', description: t.props.cguPath },
     {
       name: "direction",
@@ -144,6 +152,15 @@ export default function LegalLinksDoc() {
         <DemoCard title={t.demos.base.title} description={t.demos.base.description} code={baseCode}>
           <LegalLinks authPortalUrl={PORTAIL} />
         </DemoCard>
+        <DemoCard
+          title={t.demos.etroit.title}
+          description={t.demos.etroit.description}
+          code={baseCode}
+        >
+          <Box sx={{ maxWidth: LARGEUR_ETROITE }}>
+            <LegalLinks authPortalUrl={PORTAIL} />
+          </Box>
+        </DemoCard>
       </DocSection>
       <DocSection title={t.sections.direction}>
         <DemoCard
@@ -154,25 +171,18 @@ export default function LegalLinksDoc() {
           <LegalLinks authPortalUrl={PORTAIL} direction="column" />
         </DemoCard>
       </DocSection>
-      <DocSection title={t.sections.routeur}>
+      <DocSection title={t.sections.liste}>
         <DemoCard
-          title={t.demos.routeur.title}
-          description={t.demos.routeur.description}
-          code={routeurCode}
+          title={t.demos.liste.title}
+          description={t.demos.liste.description}
+          code={listeCode}
         >
-          <Stack gap="xs" alignItems="center">
-            <LegalLinks
-              authPortalUrl={PORTAIL}
-              renderLink={(href, label) => (
-                <Text variant="body-sm" tone="muted">
-                  {label} → {href}
-                </Text>
-              )}
-            />
-            <Text variant="caption" tone="muted">
-              {t.demos.ancre} #{LEGAL_NOTICE_ANCHOR}
-            </Text>
-          </Stack>
+          <LegalLinks
+            links={[
+              { href: `${PORTAIL}${LEGAL_PATHS.notice}`, label: t.demos.liste.notice },
+              { href: `${PORTAIL}${LEGAL_PATHS.privacy}`, label: t.demos.liste.privacy },
+            ]}
+          />
         </DemoCard>
       </DocSection>
       <DocSection title={t.sections.api}>

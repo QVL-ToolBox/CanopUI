@@ -223,7 +223,7 @@ describe("AC1 - mode clair inchange", () => {
 
   it("ne donne aucun text-shadow aux titres", () => {
     const scene = monter(<Typography variant="h1">Bonsoir</Typography>, "light");
-    expect(proprieteBrute(scene.firstElementChild!, ["text-shadow"])).toMatch(/^(|none)$/);
+    expect(proprieteResolue(scene.firstElementChild!, ["text-shadow"])).toMatch(/^(|none)$/);
   });
 });
 

@@ -28,6 +28,14 @@ export function buildLoginUrl({
   return loginUrl.toString();
 }
 
+/** Chemins des pages légales sur le portail d'authentification. */
+export const LEGAL_PATHS = {
+  cgu: "/cgu",
+  notice: "/mentions-legales",
+  privacy: "/confidentialite",
+  cookies: "/cookies",
+} as const;
+
 export interface CanopCguUrlOptions {
   authPortalUrl: string;
   cguPath?: string;
@@ -36,7 +44,7 @@ export interface CanopCguUrlOptions {
 
 export function buildCguUrl({
   authPortalUrl,
-  cguPath = "/cgu",
+  cguPath = LEGAL_PATHS.cgu,
   legalNoticeAnchor,
 }: CanopCguUrlOptions): string {
   const cguUrl = new URL(cguPath, authPortalUrl);

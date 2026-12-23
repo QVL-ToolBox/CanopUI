@@ -69,15 +69,41 @@ export function texteDesStyles(): string {
     .join("\n");
 }
 
+export function valeurPosee(nom: string): string {
+  document.head.appendChild(document.createElement("style")).remove();
+  return getComputedStyle(document.documentElement).getPropertyValue(nom).trim();
+}
+
+export function valeurResolue(valeur: string): string {
+  const reference = valeur.trim().match(/^var\((--[\w-]+)\)$/);
+  return reference ? valeurPosee(reference[1]) : valeur.trim();
+}
+
+export function couleurSurLaPage(valeur: string): string {
+  const melange = valeur.match(
+    /^color-mix\(in srgb,\s*(var\(--[\w-]+\))\s+var\(--canop-dark-share\),\s*(var\(--[\w-]+\))\)$/i,
+  );
+  if (!melange) return valeur;
+  const part = valeurPosee("--canop-dark-share");
+  if (part !== "0%" && part !== "100%") throw new Error(`part sombre inattendue : ${part}`);
+  return part === "100%" ? melange[1] : melange[2];
+}
+
+export function variablesPosees(prefixe: string): Record<string, string> {
+  const declarations = texteDesStyles().matchAll(new RegExp(`(${prefixe}[a-z-]+):`, "g"));
+  const noms = new Set(Array.from(declarations, ([, nom]) => nom));
+  return Object.fromEntries(
+    Array.from(noms, (nom) => [nom, valeurPosee(nom)] as const).filter(([, valeur]) => valeur),
+  );
+}
+
 export function variablesNavbarPoseesSurRoot(): Record<string, string> {
-  const blocs = texteDesStyles().match(/:root\{[^}]*\}/g) ?? [];
-  const variables: Record<string, string> = {};
-  for (const bloc of blocs) {
-    for (const [, nom, valeur] of bloc.matchAll(/--canop-navbar-([a-z-]+):([^;}]+)/g)) {
-      variables[nom] = valeur.trim();
-    }
-  }
-  return variables;
+  return Object.fromEntries(
+    Object.entries(variablesPosees("--canop-navbar-")).map(([nom, valeur]) => [
+      nom.replace("--canop-navbar-", ""),
+      valeur.replace(/,(?!\s)/g, ", "),
+    ]),
+  );
 }
 
 interface RegleIndexee {

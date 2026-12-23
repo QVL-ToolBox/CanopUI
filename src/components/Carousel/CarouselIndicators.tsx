@@ -3,6 +3,7 @@ import Stack from "@mui/material/Stack";
 import { tokens } from "../../tokens";
 import { squircleClip } from "../../squircle";
 import { hoverOrKeyboardFocus, withoutFocusRing } from "../../interaction";
+import { withoutTextSelection } from "../../interaction/nativeGestures";
 import { TOUCH_TARGET_MIN, touchPaddingFor } from "../_shared/touchTarget";
 import type { CanopCarouselOrientation } from "./carouselHelpers";
 
@@ -81,6 +82,7 @@ export function CarouselIndicators({
               cursor: "pointer",
               padding: isVertical ? `${HIT_PADDING} 0` : `0 ${HIT_PADDING}`,
               ...withoutFocusRing,
+              ...withoutTextSelection,
               [hoverOrKeyboardFocus(" > *")]: { opacity: 1 },
 
               "@media (pointer: coarse)": {

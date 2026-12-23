@@ -4,10 +4,12 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import Stack from "@mui/material/Stack";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { Button } from "../Button";
 import { Feedback } from "../Feedback";
 import { SkeletonScope } from "../Skeleton/SkeletonScope";
+import { HoldToConfirmButton } from "./HoldToConfirmButton";
+import { HoldToConfirmHint } from "./HoldToConfirmHint";
 
 export interface CanopConfirmDialogProps {
   open: boolean;
@@ -18,6 +20,8 @@ export interface CanopConfirmDialogProps {
   cancelLabel?: string;
   destructive?: boolean;
   loading?: boolean;
+  /** Asks to keep the button pressed for one second before confirming, instead of a click. */
+  holdToConfirm?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 }
@@ -31,9 +35,11 @@ export function ConfirmDialog({
   cancelLabel = "Annuler",
   destructive = false,
   loading = false,
+  holdToConfirm = false,
   onConfirm,
   onCancel,
 }: CanopConfirmDialogProps) {
+  const holdHintId = useId();
   return (
     <SkeletonScope surface={null}>
       <Dialog
@@ -43,10 +49,11 @@ export function ConfirmDialog({
         slotProps={{ paper: { elevation: 0 } }}
       >
         <DialogTitle id="canop-confirm-dialog-title">{title}</DialogTitle>
-        {message || error ? (
+        {message || error || holdToConfirm ? (
           <DialogContent>
             <Stack spacing={2}>
               {message ? <DialogContentText>{message}</DialogContentText> : null}
+              {holdToConfirm ? <HoldToConfirmHint id={holdHintId} /> : null}
               <Feedback severity="error">{error}</Feedback>
             </Stack>
           </DialogContent>
@@ -55,13 +62,24 @@ export function ConfirmDialog({
           <Button variant="secondary" onClick={onCancel} disabled={loading}>
             {cancelLabel}
           </Button>
-          <Button
-            variant={destructive ? "danger" : "primary"}
-            onClick={onConfirm}
-            loading={loading}
-          >
-            {confirmLabel}
-          </Button>
+          {holdToConfirm ? (
+            <HoldToConfirmButton
+              open={open}
+              label={confirmLabel}
+              describedBy={holdHintId}
+              destructive={destructive}
+              loading={loading}
+              onConfirm={onConfirm}
+            />
+          ) : (
+            <Button
+              variant={destructive ? "danger" : "primary"}
+              onClick={onConfirm}
+              loading={loading}
+            >
+              {confirmLabel}
+            </Button>
+          )}
         </DialogActions>
       </Dialog>
     </SkeletonScope>

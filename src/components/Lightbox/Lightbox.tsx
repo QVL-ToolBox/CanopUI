@@ -21,6 +21,12 @@ export interface CanopLightboxProps {
   index?: number;
   initialIndex?: number;
   onIndexChange?: (index: number) => void;
+  /**
+   * Élément miniature du média d'index donné, ou `null` s'il n'est pas affiché. L'image part de
+   * cette miniature et y retourne à la fermeture, qui lui rend aussi le focus. Sans miniature
+   * visible, la visionneuse s'ouvre et se ferme en fondu.
+   */
+  getThumbnail?: (index: number) => HTMLElement | null;
 }
 
 export function Lightbox({
@@ -30,6 +36,7 @@ export function Lightbox({
   index,
   initialIndex,
   onIndexChange,
+  getThumbnail,
 }: CanopLightboxProps) {
   const titleId = useId();
   const { t } = useTranslation();
@@ -41,7 +48,8 @@ export function Lightbox({
     goPrev,
     handleKeyDown,
     onExitComplete,
-    surfaceMotion,
+    getCurrentThumbnail,
+    controlsMotion,
     backdropMotion,
   } = useLightbox({
     open,
@@ -50,13 +58,14 @@ export function Lightbox({
     index,
     initialIndex,
     onIndexChange,
+    getThumbnail,
   });
 
   const item = items[currentIndex];
 
   return (
     <Modal open={render} onClose={onClose} hideBackdrop>
-      <Box sx={{ position: "fixed", inset: 0 }}>
+      <Box onKeyDown={handleKeyDown} sx={{ position: "fixed", inset: 0 }}>
         <AnimatePresence onExitComplete={onExitComplete}>
           {open && item && (
             <OverlayBackdrop
@@ -69,8 +78,10 @@ export function Lightbox({
             <LightboxSurface
               key="canop-lightbox-surface"
               item={item}
+              mediaKey={`${currentIndex}:${item.src}`}
               titleId={titleId}
-              animation={surfaceMotion}
+              animation={controlsMotion}
+              getThumbnail={getCurrentThumbnail}
               hasMultiple={hasMultiple}
               counterLabel={t("canop.lightbox.counter", {
                 current: currentIndex + 1,
@@ -82,7 +93,6 @@ export function Lightbox({
               onClose={onClose}
               onPrev={goPrev}
               onNext={goNext}
-              onKeyDown={handleKeyDown}
             />
           )}
         </AnimatePresence>

@@ -7,6 +7,7 @@ import type { ReactNode, Ref } from "react";
 import { LiquidGlassLayers } from "../../liquidGlass/LiquidGlassLayers";
 import type { CanopDataAttributes } from "../_shared/dataAttributes";
 import { NestedSkeletonScope } from "../Skeleton/NestedSkeletonScope";
+import { preventImageDragGhost } from "../../interaction/nativeGestures";
 import { CardArrow } from "./CardArrow";
 import {
   useCard,
@@ -101,6 +102,7 @@ export function Card({
       aria-label={ariaLabel}
       sx={rootSx}
       style={rootStyle}
+      onDragStart={preventImageDragGhost}
       {...interactionProps}
     >
       {liquidGlass ? (

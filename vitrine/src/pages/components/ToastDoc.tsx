@@ -170,6 +170,7 @@ const fr = {
       "action ajoute un bouton atteignable au clavier. Un clic exécute onClick puis ferme le toast. Le délai est suspendu tant que le pointeur survole le toast ou que le focus s'y trouve, puis repart pour sa durée complète.",
   },
   props: {
+    closable: "Affiche le bouton de fermeture.",
     action:
       "Action proposée dans le toast : libellé du bouton et handler. Le toast se ferme après onClick.",
     open: "Contrôle la visibilité du toast.",
@@ -201,6 +202,7 @@ const en: typeof fr = {
       "action adds a keyboard-reachable button. A click runs onClick then closes the toast. The delay is paused while the pointer hovers the toast or focus is inside it, then restarts in full.",
   },
   props: {
+    closable: "Shows the close button.",
     action:
       "Action offered in the toast: button label and handler. The toast closes after onClick.",
     open: "Controls the visibility of the toast.",
@@ -252,6 +254,7 @@ export default function ToastDoc() {
       type: "{ label: string; onClick: () => void }",
       description: t.props.action,
     },
+    { name: "closable", type: "boolean", description: t.props.closable },
   ];
 
   return (

@@ -2,6 +2,8 @@ import { Button, Card, Checkbox, InputEmail, Link, Stack, Text } from "@canop/ui
 import Box from "@mui/material/Box";
 import { BUTTONDOWN_PRIVACY_URL } from "../../config/newsletter";
 import { useDocLocale } from "../../i18n/useDocLocale";
+import { LEGAL_PATH } from "../../legal/legalPath";
+import { routeHref } from "../../router/routes";
 import { BetaHoneypotField } from "./BetaHoneypotField";
 import { BetaSignupOutcome } from "./BetaSignupOutcome";
 import { betaSignupTexts } from "./betaSignupTexts";
@@ -59,6 +61,10 @@ export function BetaSignupCard() {
             {t.privacyNote}{" "}
             <Link href={BUTTONDOWN_PRIVACY_URL} external size="xsmall" color="muted">
               {t.privacyLink}
+            </Link>
+            {" · "}
+            <Link href={routeHref(LEGAL_PATH)} external size="xsmall" color="muted">
+              {t.legalLink}
             </Link>
           </Text>
         </Stack>

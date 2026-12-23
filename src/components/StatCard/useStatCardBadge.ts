@@ -1,4 +1,5 @@
-import { useTheme, type CSSObject } from "@mui/material/styles";
+import type { CSSObject } from "@mui/material/styles";
+import { useModeColor } from "../../theme/useModeColor";
 import type { CanopIconColor } from "../Icon";
 import { frostedBadgeColor, frostedIconBadgeSx } from "./statCardFrostedSx";
 import type { CanopStatCardVariant } from "./useStatCard";
@@ -26,11 +27,11 @@ export function useStatCardBadge(
   iconColor: CanopIconColor | undefined,
   variant: CanopStatCardVariant,
 ): UseStatCardBadgeResult {
-  const mode = useTheme().palette.mode;
+  const modeColor = useModeColor();
 
   if (variant === "frosted") {
     return {
-      badgeSx: frostedIconBadgeSx(frostedBadgeColor(iconColor), mode),
+      badgeSx: frostedIconBadgeSx(frostedBadgeColor(iconColor), modeColor),
       glyphColor: "inherit",
     };
   }

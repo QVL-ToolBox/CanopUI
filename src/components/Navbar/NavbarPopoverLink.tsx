@@ -27,6 +27,7 @@ export function NavbarPopoverLink({
     <Box
       component="a"
       href={entry.href}
+      draggable={false}
       aria-label={entry.label}
       aria-current={active ? "page" : undefined}
       onClick={(event: MouseEvent) => onSelect(entry.href, event)}

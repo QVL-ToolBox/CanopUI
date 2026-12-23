@@ -42,6 +42,7 @@ export function NavbarLink({
     <Box
       component="a"
       href={href}
+      draggable={false}
       aria-label={label}
       aria-expanded={expanded}
       aria-controls={controls}

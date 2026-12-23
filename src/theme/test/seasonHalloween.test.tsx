@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useTheme } from "@mui/material/styles";
 import {
   CanopThemeProvider,
   canopTheme,
@@ -13,10 +12,15 @@ import {
   tokens,
   useCanopTheme,
 } from "../../index";
+import { valeurPosee } from "../../test/navbarToneKit";
 
 const LIGHT_PUMPKIN = "#a8430a";
 const DARK_PUMPKIN = "#ff8a1f";
 const OFF_SEASON_DAY = new Date(2026, 5, 10, 12);
+
+function couleurPrimaire() {
+  return valeurPosee("--canop-palette-primary-main");
+}
 
 function shapeOf(value: unknown): unknown {
   if (typeof value !== "object" || value === null) return typeof value;
@@ -28,13 +32,11 @@ function shapeOf(value: unknown): unknown {
 }
 
 function SeasonProbe() {
-  const theme = useTheme();
   const { season, resolvedMode, toggleMode } = useCanopTheme();
   return (
     <div>
       <span data-testid="season">{String(season)}</span>
       <span data-testid="resolved">{resolvedMode}</span>
-      <span data-testid="primary">{theme.palette.primary.main}</span>
       <button onClick={toggleMode}>basculer</button>
     </div>
   );
@@ -104,7 +106,7 @@ describe("CanopThemeProvider avec saison", () => {
       </CanopThemeProvider>,
     );
 
-    expect(screen.getByTestId("primary")).toHaveTextContent(paletteHalloween.primary.main);
+    expect(couleurPrimaire()).toBe(paletteHalloween.primary.main);
   });
 
   it("bascule entre palette Halloween claire et sombre", async () => {
@@ -117,11 +119,11 @@ describe("CanopThemeProvider avec saison", () => {
 
     await user.click(screen.getByRole("button", { name: "basculer" }));
     expect(screen.getByTestId("resolved")).toHaveTextContent("dark");
-    expect(screen.getByTestId("primary")).toHaveTextContent(paletteHalloweenDark.primary.main);
+    expect(couleurPrimaire()).toBe(paletteHalloweenDark.primary.main);
 
     await user.click(screen.getByRole("button", { name: "basculer" }));
     expect(screen.getByTestId("resolved")).toHaveTextContent("light");
-    expect(screen.getByTestId("primary")).toHaveTextContent(paletteHalloween.primary.main);
+    expect(couleurPrimaire()).toBe(paletteHalloween.primary.main);
   });
 
   it("garde la palette CanopUI et bascule sans season hors saison", async () => {
@@ -132,9 +134,9 @@ describe("CanopThemeProvider avec saison", () => {
       </CanopThemeProvider>,
     );
 
-    expect(screen.getByTestId("primary")).toHaveTextContent(palette.primary.main);
+    expect(couleurPrimaire()).toBe(palette.primary.main);
     await user.click(screen.getByRole("button", { name: "basculer" }));
-    expect(screen.getByTestId("primary")).toHaveTextContent(paletteDark.primary.main);
+    expect(couleurPrimaire()).toBe(paletteDark.primary.main);
   });
 
   it("expose season halloween via useCanopTheme quand la prop est fournie", () => {
@@ -180,6 +182,6 @@ describe("CanopThemeProvider avec saison", () => {
     );
 
     expect(screen.getByTestId("season")).toHaveTextContent("null");
-    expect(screen.getByTestId("primary")).toHaveTextContent(palette.primary.main);
+    expect(couleurPrimaire()).toBe(palette.primary.main);
   });
 });

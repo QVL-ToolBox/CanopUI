@@ -48,7 +48,7 @@ export function Navbar({
   infoHref,
   supportHref,
   height = "100dvh",
-  mobileFooterPlacement = "floating",
+  mobileFooterPlacement = "settings",
   mainElement = "main",
   hideMobileNavigation = false,
   children,

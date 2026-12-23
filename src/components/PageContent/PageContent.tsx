@@ -1,7 +1,8 @@
 import Box from "@mui/material/Box";
 import { motion } from "framer-motion";
 import type { CSSProperties, ReactNode } from "react";
-import { scrollbarSx } from "../../scrollbar";
+import { smoothScrollSx } from "../../motion/smoothScrollSx";
+import { pageScrollbarSx } from "../../scrollbar/pageScrollbarSx";
 import { Heading } from "../Heading";
 import { SkeletonScope } from "../Skeleton/SkeletonScope";
 import { Stack } from "../Stack";
@@ -20,6 +21,12 @@ export interface CanopPageContentProps {
   hugContent?: boolean;
   maxWidth?: CanopPageContentMaxWidth;
   skeleton?: boolean;
+  /**
+   * Identifie la page pour retrouver sa position de défilement en y revenant. Une clé par entrée
+   * d'historique ne la rétablit qu'au retour arrière ; une clé par chemin, à chaque visite. Sans
+   * elle, le retour arrière de React Router est reconnu et rétablit la position tout seul.
+   */
+  scrollKey?: string;
   children: ReactNode;
 }
 
@@ -31,9 +38,14 @@ export function PageContent({
   hugContent = false,
   maxWidth = "lg",
   skeleton = true,
+  scrollKey,
   children,
 }: CanopPageContentProps) {
-  const { isCompact, contentMaxWidth, enter } = usePageContent({ maxWidth });
+  const { scrollerRef, isCompact, contentMaxWidth, enter } = usePageContent({
+    title,
+    maxWidth,
+    scrollKey,
+  });
 
   const columnStyle: CSSProperties = {
     width: "100%",
@@ -48,6 +60,7 @@ export function PageContent({
 
   return (
     <Box
+      ref={scrollerRef}
       sx={[
         {
           ...(fillHeight && !hugContent ? { display: "flex", flexDirection: "column" } : {}),
@@ -67,7 +80,7 @@ export function PageContent({
           ? {}
           : fillHeight
             ? { overflow: "hidden" }
-            : { overflowY: "auto", ...scrollbarSx() },
+            : { overflowY: "auto", ...smoothScrollSx, ...pageScrollbarSx() },
       ]}
     >
       <motion.div

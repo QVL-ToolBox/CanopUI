@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { tokens } from "../../tokens";
 import { squircleClip } from "../../squircle";
 import { BadgePill } from "./BadgePill";
+import { RollingCount } from "./RollingCount";
 import {
   useBadge,
   type CanopBadgeColor,
@@ -48,17 +49,18 @@ export function Badge({
     placement,
   });
 
+  const rollingCount = <RollingCount value={count} label={displayValue} />;
+
   if (!children) {
     if (invisible) return null;
-    return <BadgePill isDot={isDot} color={color} label={displayValue} ariaLabel={ariaLabel} />;
+    return <BadgePill isDot={isDot} color={color} label={rollingCount} ariaLabel={ariaLabel} />;
   }
 
   return (
     <MuiBadge
       variant={isDot ? "dot" : "standard"}
-      badgeContent={isDot ? undefined : count}
-      max={max}
-      showZero={showZero}
+      badgeContent={isDot ? undefined : rollingCount}
+      invisible={invisible}
       color={color}
       overlap="rectangular"
       anchorOrigin={anchorOrigin}

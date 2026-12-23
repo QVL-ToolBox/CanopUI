@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 import { act } from "@testing-library/react";
 import type { CanopThemeMode } from "../theme";
-import { rendreTonal, texteDesStyles } from "./navbarToneKit";
+import { rendreTonal, texteDesStyles, variablesPosees } from "./navbarToneKit";
 
 export type EtatNeon = "repos" | "survol" | "focusSouris" | "focusClavier";
 
@@ -44,14 +44,7 @@ export function rendreNeon(ui: ReactElement, mode: CanopThemeMode) {
 }
 
 export function variablesNeonSurRoot(): Record<string, string> {
-  const blocs = texteDesStyles().match(/:root\{[^}]*\}/g) ?? [];
-  const variables: Record<string, string> = {};
-  for (const bloc of blocs) {
-    for (const [, nom, valeur] of bloc.matchAll(/(--canop-glow-[a-z-]+):([^;}]+)/g)) {
-      variables[nom] = valeur.trim();
-    }
-  }
-  return variables;
+  return variablesPosees("--canop-glow-");
 }
 
 export function keyframesDeclarees(): string[] {
@@ -68,7 +61,10 @@ function versMarqueurs(partie: string): string {
 }
 
 function specificiteDe(partie: string): number {
-  const nettoyee = partie.replace(/:(not|has|is|where)\(/g, "(").replace(/::[\w-]+/g, " ");
+  const nettoyee = partie
+    .replace(/:where\((?:[^()]|\([^()]*\))*\)/g, " ")
+    .replace(/:(not|has|is)\(/g, "(")
+    .replace(/::[\w-]+/g, " ");
   const ids = (nettoyee.match(/#[\w-]+/g) ?? []).length;
   const classes =
     (nettoyee.match(/\.[\w-]+/g) ?? []).length +
@@ -180,18 +176,20 @@ function substituer(
   garder: (nom: string) => boolean,
 ): string {
   let courante = valeur;
+  let invalide = false;
   for (let passe = 0; passe < 6; passe += 1) {
     courante = courante.replace(
       /var\((--[\w-]+)(?:,\s*([^()]*))?\)/g,
       (brut, nom: string, repli?: string) => {
         if (garder(nom)) return brut;
         const resolue = variableHeritee(element, nom, regles);
-        if (resolue !== "") return resolue;
+        if (resolue === "initial" && repli === undefined) invalide = true;
+        if (resolue !== "" && resolue !== "initial") return resolue;
         return repli?.trim() ?? brut;
       },
     );
   }
-  return courante;
+  return invalide ? "" : courante.trim();
 }
 
 const garderLesVariablesNeon = (nom: string) =>

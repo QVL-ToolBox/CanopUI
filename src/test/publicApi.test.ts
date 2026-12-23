@@ -89,6 +89,11 @@ const motionExports = [
   "Presence",
   "PresenceItem",
   "useCountUp",
+  "Reveal",
+  "usePageScroll",
+  "useScrollRestoration",
+  "sharedElement",
+  "useSharedElementTransition",
 ];
 
 const componentExports = [
@@ -133,6 +138,7 @@ const componentExports = [
   "InputPassword",
   "InputText",
   "LanguageSelector",
+  "LegalDocument",
   "LegalLinks",
   "LEGAL_NOTICE_ANCHOR",
   "useMenuAnchor",
@@ -151,6 +157,7 @@ const componentExports = [
   "PageScaffold",
   "Pressable",
   "QuickAdd",
+  "QuickAddList",
   "PasswordStrength",
   "ProgressBar",
   "Rating",
@@ -276,6 +283,7 @@ const authExports = [
   "navigateTo",
   "buildLoginUrl",
   "buildCguUrl",
+  "LEGAL_PATHS",
   "REDIRECT_INTENT_PARAM",
   "useRouteGuard",
   "RouteGuard",

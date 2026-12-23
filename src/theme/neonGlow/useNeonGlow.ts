@@ -1,5 +1,5 @@
-import { useTheme } from "@mui/material/styles";
+import { useThemeMode } from "../useThemeMode";
 
 export function useNeonGlow(): boolean {
-  return useTheme().palette.mode === "dark";
+  return useThemeMode() === "dark";
 }

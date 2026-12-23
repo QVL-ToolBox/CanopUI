@@ -1,7 +1,9 @@
 import type { CSSProperties, KeyboardEventHandler, MouseEventHandler } from "react";
 import type { SxProps, Theme } from "@mui/material/styles";
 import { useReducedMotion } from "../../motion";
+import { SHAKE_DURATION_SECONDS, shakeKeyframes } from "../../motion/shake";
 import { hoverOrKeyboardFocus, withoutFocusRing } from "../../interaction";
+import { withoutImageDragGhost, withoutTextSelection } from "../../interaction/nativeGestures";
 import { cardArrowSx } from "./cardArrowSx";
 import {
   FROSTED_GLASS,
@@ -40,6 +42,7 @@ interface UseCardParams {
 interface CardInteractionProps {
   component?: "a";
   href?: string;
+  draggable?: false;
   tabIndex?: number;
   role?: "button";
   onKeyDown?: KeyboardEventHandler<HTMLDivElement>;
@@ -128,16 +131,10 @@ const FLASH_RING_COLOR_TRANSITION =
   "background-color var(--canop-motion-duration-base) var(--canop-motion-ease-standard)";
 
 const SHAKE = "canop-card-shake";
-const SHAKE_DURATION = "0.35s";
 
 const shakeSx = {
-  animation: `${SHAKE} ${SHAKE_DURATION} ease`,
-  [`@keyframes ${SHAKE}`]: {
-    "20%": { transform: "translateX(-0.4375rem)" },
-    "45%": { transform: "translateX(0.375rem)" },
-    "70%": { transform: "translateX(-0.25rem)" },
-    "90%": { transform: "translateX(0.125rem)" },
-  },
+  animation: `${SHAKE} ${SHAKE_DURATION_SECONDS}s ease`,
+  [`@keyframes ${SHAKE}`]: shakeKeyframes,
 };
 
 const flashColor: Record<CanopCardFlash, string> = {
@@ -192,7 +189,7 @@ function cardInteractionProps({
   onClick,
   onKeyDown,
 }: CardInteractionParams): CardInteractionProps {
-  if (href !== undefined) return { component: "a", href, onClick };
+  if (href !== undefined) return { component: "a", href, draggable: false, onClick };
   if (isInteractive && onClick) return { tabIndex: 0, role: "button", onKeyDown, onClick };
   return onClick ? { onClick } : {};
 }
@@ -242,6 +239,8 @@ export function useCard({
     overflow: "visible",
     ...(isLink ? BLOCK_LINK : {}),
     ...(fill ? { display: "flex", flexDirection: "column", flex: 1, minHeight: 0 } : {}),
+    ...withoutImageDragGhost,
+    ...(isInteractive || onClick !== undefined ? withoutTextSelection : {}),
     ...(isInteractive
       ? {
           cursor: "pointer",

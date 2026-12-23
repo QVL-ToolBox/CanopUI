@@ -64,6 +64,18 @@ describe("Navbar footer legal", () => {
       mockMatchMedia(true);
     });
 
+    it("place le footer dans le menu de settings par defaut", async () => {
+      const user = userEvent.setup();
+      renderNavbar(
+        <Navbar items={items} footer={<span>Footer legal</span>}>
+          Contenu
+        </Navbar>,
+      );
+      await user.click(screen.getByLabelText("Ouvrir le menu"));
+      const dialog = await screen.findByRole("presentation");
+      expect(within(dialog).getByText("Footer legal")).toBeInTheDocument();
+    });
+
     it("expose un bouton info-lien vers infoHref dans le menu de settings", async () => {
       const user = userEvent.setup();
       renderNavbar(
@@ -113,14 +125,19 @@ describe("Navbar footer legal", () => {
     });
   });
 
-  describe("mobile - placement floating par defaut", () => {
+  describe("mobile - placement floating", () => {
     beforeEach(() => {
       mockMatchMedia(true);
     });
 
     it("ne rend aucun footer flottant hors du menu", () => {
       renderNavbar(
-        <Navbar items={items} footer={<span>Footer legal</span>} infoHref="/cgu">
+        <Navbar
+          items={items}
+          footer={<span>Footer legal</span>}
+          infoHref="/cgu"
+          mobileFooterPlacement="floating"
+        >
           Contenu
         </Navbar>,
       );
@@ -130,7 +147,12 @@ describe("Navbar footer legal", () => {
     it("n'expose pas de bouton info dans le menu en mode floating", async () => {
       const user = userEvent.setup();
       renderNavbar(
-        <Navbar items={items} footer={<span>Footer legal</span>} infoHref="/cgu">
+        <Navbar
+          items={items}
+          footer={<span>Footer legal</span>}
+          infoHref="/cgu"
+          mobileFooterPlacement="floating"
+        >
           Contenu
         </Navbar>,
       );

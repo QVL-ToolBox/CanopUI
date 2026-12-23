@@ -1,20 +1,28 @@
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { LazySeasonBackdrop } from "../components/_shared/LazySeasonBackdrop";
 import { LazySeasonOverlay } from "../components/_shared/LazySeasonOverlay";
 import { SeasonalDecorContext } from "../components/_shared/SeasonalDecorContext";
 import {
-  canopTheme,
+  canopPageTheme,
   createCanopTheme,
   type CanopSeason,
   type CanopThemeMode,
 } from "./createCanopTheme";
 import { CanopThemeContext, type CanopThemePreference } from "./CanopThemeContext";
+import { usePageMode } from "./usePageMode";
 import { useResolvedSeason } from "./useResolvedSeason";
 import { useSeasonalDecor } from "./useSeasonalDecor";
 
 const DEFAULT_STORAGE_KEY = "canop-theme-mode";
+
+const MODE_LEFT_TO_CANOP = {
+  colorSchemeNode: null,
+  storageManager: null,
+  defaultMode: "light",
+  noSsr: true,
+} as const;
 
 function prefersDark(): boolean {
   return (
@@ -92,12 +100,12 @@ export function CanopThemeProvider({
     setMode(resolvedMode === "dark" ? "light" : "dark");
   }, [resolvedMode, setMode]);
 
+  const ownsPage = useContext(CanopThemeContext) === null;
+  usePageMode(resolvedMode, ownsPage);
+
   const theme = useMemo(
-    () =>
-      resolvedMode === "light" && season === null
-        ? canopTheme
-        : createCanopTheme(resolvedMode, season),
-    [resolvedMode, season],
+    () => (ownsPage ? canopPageTheme(season) : createCanopTheme(resolvedMode, season)),
+    [ownsPage, resolvedMode, season],
   );
 
   const ctx = useMemo(
@@ -105,9 +113,9 @@ export function CanopThemeProvider({
     [mode, resolvedMode, season, setMode, toggleMode],
   );
 
-  return (
-    <CanopThemeContext.Provider value={ctx}>
-      <ThemeProvider theme={theme}>
+  const treeUntouchedByModeSwitch = useMemo(
+    () => (
+      <ThemeProvider theme={theme} {...MODE_LEFT_TO_CANOP}>
         <CssBaseline />
         {fallbackBackdropSeason ? (
           <LazySeasonBackdrop season={fallbackBackdropSeason} behindPageContent />
@@ -117,6 +125,11 @@ export function CanopThemeProvider({
         </SeasonalDecorContext.Provider>
         {overlaySeason ? <LazySeasonOverlay season={overlaySeason} /> : null}
       </ThemeProvider>
-    </CanopThemeContext.Provider>
+    ),
+    [theme, fallbackBackdropSeason, contextValue, children, overlaySeason],
+  );
+
+  return (
+    <CanopThemeContext.Provider value={ctx}>{treeUntouchedByModeSwitch}</CanopThemeContext.Provider>
   );
 }

@@ -1,6 +1,4 @@
-import type { AnimationOptions } from "framer-motion";
 import { useContext, useLayoutEffect, useRef, type RefObject } from "react";
-import { slideIndicatorFrom } from "./slideIndicatorFrom";
 import {
   SlidingIndicatorGroupContext,
   enterSlidingIndicatorGroup,
@@ -13,7 +11,9 @@ export interface SlidingIndicatorRefs {
   pillRef: RefObject<HTMLSpanElement | null>;
 }
 
-export function useSlidingIndicator(transition: AnimationOptions): SlidingIndicatorRefs {
+export type SlideIndicator = (pill: HTMLElement, from: DOMRect, target: HTMLElement) => void;
+
+export function useSlidingIndicator(slide: SlideIndicator): SlidingIndicatorRefs {
   const group = useContext(SlidingIndicatorGroupContext);
   const reducedMotion = useReducedMotion();
   const frameRef = useRef<HTMLSpanElement>(null);
@@ -26,9 +26,9 @@ export function useSlidingIndicator(transition: AnimationOptions): SlidingIndica
 
     const entry = { anchor, pill };
     const source = enterSlidingIndicatorGroup(group, entry);
-    if (source && !reducedMotion) slideIndicatorFrom(pill, source, anchor, transition);
+    if (source && !reducedMotion) slide(pill, source, anchor);
     return () => leaveSlidingIndicatorGroup(group, entry);
-  }, [group, reducedMotion, transition]);
+  }, [group, reducedMotion, slide]);
 
   return { frameRef, pillRef };
 }

@@ -1,6 +1,14 @@
-import { createTheme, type CSSObject, type Theme } from "@mui/material/styles";
+import {
+  createTheme,
+  type CSSObject,
+  type PaletteOptions,
+  type Theme,
+  type ThemeOptions,
+} from "@mui/material/styles";
 import { tokens } from "../tokens";
 import { scrollbarSx } from "../scrollbar";
+import { PHONE_MEDIA } from "../scrollbar/phoneMedia";
+import { smoothScrollSx } from "../motion/smoothScrollSx";
 import { mapChromeSx } from "./mapChrome";
 import { squircleClip, squircleClipPath, squircleSurface, superellipseCorner } from "../squircle";
 import { SQUIRCLE_CLIP_VAR } from "../squircle/squircleSx";
@@ -8,7 +16,14 @@ import { hoverOrKeyboardFocus, keyboardFocus } from "../interaction";
 import { validFieldHoverOrSelectKeyboardFocus } from "../interaction/interactionStates";
 import { navbarToneVariables } from "../components/Navbar/navbarTone";
 import { actionFocusMirroringHover } from "./actionFocusMirroringHover";
-import { neonGlowVariables, withNeonGlow } from "./neonGlow";
+import { neonGlowVariables, withNeonGlow, type CanopComponents, type LightUp } from "./neonGlow";
+import {
+  DARK_PAGE,
+  INSIDE_DARK_PAGE,
+  onlyOnDarkPage,
+  PAGE_MODE_ATTRIBUTE,
+  pageModeVariables,
+} from "./pageMode";
 import {
   buttonKeyboardFocus,
   fabKeyboardFocus,
@@ -80,6 +95,11 @@ declare module "@mui/material/Slider" {
 const remToPx = (value: string): number => parseFloat(value) * 16;
 const msToNumber = (value: string): number => parseFloat(value);
 
+const BREAKPOINTS = {
+  unit: tokens.breakpoints.unit,
+  values: { ...tokens.breakpoints.values },
+};
+
 const INPUT_RADIUS = "var(--canop-radius-md)";
 const INPUT_BORDER_WIDTH = "0.125rem";
 const INPUT_OUTLINE_VAR = "--canop-input-outline";
@@ -105,19 +125,19 @@ const OUTLINED_LABEL_SHRUNK_INTO_NOTCH: CSSObject = {
 const INPUT_BACKGROUND =
   "color-mix(in srgb, var(--canop-palette-secondary-light) 32%, var(--canop-palette-background-paper))";
 
-const AUTOFILL_INSET_SHADOW_COVERING_AGENT_BACKGROUND = {
-  boxShadow: `inset 0 0 0 100px var(--canop-input-autofill, ${INPUT_BACKGROUND})`,
-  WebkitBoxShadow: `inset 0 0 0 100px var(--canop-input-autofill, ${INPUT_BACKGROUND})`,
+const AUTOFILL_AGENT_BACKGROUND_CLIPPED_BEHIND_TEXT = {
+  WebkitBackgroundClip: "text",
+  backgroundClip: "text",
+  WebkitBoxShadow: "none",
+  boxShadow: "none",
   WebkitTextFillColor: "var(--canop-palette-text-primary)",
   caretColor: "var(--canop-palette-text-primary)",
 };
 
-const AUTOFILL_EVERY_STATE_SELECTOR = [
-  "& :-webkit-autofill",
-  "& :-webkit-autofill:hover",
-  "& :-webkit-autofill:focus",
-  "& :-webkit-autofill:active",
-].join(", ");
+const AUTOFILL_OUTRANKING_MUI = "&.MuiInputBase-root :-webkit-autofill";
+const AUTOFILL_EVERY_STATE_SELECTOR = ["", ":hover", ":focus", ":active"]
+  .map((state) => `${AUTOFILL_OUTRANKING_MUI}${state}`)
+  .join(", ");
 
 const ALERT_RADIUS = "var(--canop-radius-md)";
 const ALERT_GEOMETRY = { exponent: 4 };
@@ -191,12 +211,34 @@ function paletteFor(mode: CanopThemeMode, season: CanopSeason | null) {
   return mode === "dark" ? tokens.paletteDark : tokens.palette;
 }
 
-function seasonalGlobalStyles(mode: CanopThemeMode, season: CanopSeason | null) {
-  if (season !== "halloween" || mode !== "dark") return {};
-  return { "h1, h2, h3, h4, h5, h6": { textShadow: HALLOWEEN_HEADING_GLOW } };
+function paletteOptionsFor(mode: CanopThemeMode, season: CanopSeason | null): PaletteOptions {
+  const palette = paletteFor(mode, season);
+  return {
+    mode,
+    primary: { ...palette.primary },
+    secondary: { ...palette.secondary },
+    accent: { ...palette.accent },
+    error: { ...palette.error },
+    warning: { ...palette.warning },
+    info: { ...palette.info },
+    success: { ...palette.success },
+    background: { ...palette.background },
+    surface: { ...palette.surface },
+    text: { ...palette.text },
+    divider: palette.divider,
+    action: actionFocusMirroringHover(mode),
+  };
 }
 
-function buildCanopCssVariables(mode: CanopThemeMode): Record<string, string> {
+const HEADINGS = ["h1", "h2", "h3", "h4", "h5", "h6"];
+
+function darkSeasonalStyles(season: CanopSeason | null, scope = ""): CSSObject {
+  if (season !== "halloween") return {};
+  const headings = HEADINGS.map((heading) => `${scope}${heading}`).join(", ");
+  return { [headings]: { textShadow: HALLOWEEN_HEADING_GLOW } };
+}
+
+function elevationVariables(mode: CanopThemeMode): Record<string, string> {
   const elevation = mode === "dark" ? tokens.shadows.dark : tokens.shadows.light;
   const dropElevation = mode === "dark" ? tokens.shadows.dropDark : tokens.shadows.dropLight;
   return {
@@ -210,6 +252,19 @@ function buildCanopCssVariables(mode: CanopThemeMode): Record<string, string> {
     "--canop-drop-shadow-e3": dropElevation.e3,
     "--canop-drop-shadow-e4": dropElevation.e4,
     "--canop-drop-shadow-e5": dropElevation.e5,
+  };
+}
+
+function modeVariables(mode: CanopThemeMode): Record<string, string> {
+  return {
+    ...elevationVariables(mode),
+    ...navbarToneVariables(mode),
+    ...neonGlowVariables(mode),
+  };
+}
+
+function sharedVariables(): Record<string, string> {
+  return {
     "--canop-motion-duration-instant": tokens.motion.duration.instant,
     "--canop-motion-duration-fast": tokens.motion.duration.fast,
     "--canop-motion-duration-base": tokens.motion.duration.base,
@@ -247,35 +302,14 @@ function buildCanopCssVariables(mode: CanopThemeMode): Record<string, string> {
   };
 }
 
-export function createCanopTheme(
-  mode: CanopThemeMode = "light",
-  season: CanopSeason | null = null,
-): Theme {
-  const palette = paletteFor(mode, season);
-  const elevation = mode === "dark" ? tokens.shadows.dark : tokens.shadows.light;
-  const theme = createTheme({
-    cssVariables: {
-      cssVarPrefix: "canop",
-    },
-    breakpoints: {
-      unit: tokens.breakpoints.unit,
-      values: { ...tokens.breakpoints.values },
-    },
-    palette: {
-      mode,
-      primary: { ...palette.primary },
-      secondary: { ...palette.secondary },
-      accent: { ...palette.accent },
-      error: { ...palette.error },
-      warning: { ...palette.warning },
-      info: { ...palette.info },
-      success: { ...palette.success },
-      background: { ...palette.background },
-      surface: { ...palette.surface },
-      text: { ...palette.text },
-      divider: palette.divider,
-      action: actionFocusMirroringHover(mode),
-    },
+interface GlobalModeStyles {
+  root: CSSObject;
+  seasonal: CSSObject;
+}
+
+function baseThemeOptions(): ThemeOptions {
+  return {
+    breakpoints: BREAKPOINTS,
     typography: {
       fontFamily: tokens.typography.fontFamily,
       fontWeightRegular: tokens.typography.fontWeight.regular,
@@ -308,222 +342,228 @@ export function createCanopTheme(
     shape: {
       borderRadius: remToPx(tokens.radius.md),
     },
-    components: withNeonGlow(mode, {
-      MuiCssBaseline: {
-        styleOverrides: {
-          ":root": {
-            ...buildCanopCssVariables(mode),
-            ...navbarToneVariables(mode),
-            ...neonGlowVariables(mode),
-          },
-          "*": scrollbarSx(),
-          "input::-ms-reveal, input::-ms-clear": { display: "none" },
-          ...mapChromeSx(),
-          ...seasonalGlobalStyles(mode, season),
-          "@media (prefers-reduced-motion: reduce)": {
-            "*, *::before, *::after": {
-              animationDuration: "0.01ms !important",
-              animationIterationCount: "1 !important",
-              animationTimeline: "none !important",
-              transitionDuration: "0.01ms !important",
-              transitionDelay: "0.01ms !important",
-              scrollBehavior: "auto !important",
-            },
-          },
-        },
-      },
-      MuiInputLabel: {
-        styleOverrides: {
-          outlined: {
-            "&.MuiInputLabel-shrink": OUTLINED_LABEL_SHRUNK_INTO_NOTCH,
+  };
+}
+
+function canopComponents({ root, seasonal }: GlobalModeStyles): CanopComponents {
+  return {
+    MuiCssBaseline: {
+      styleOverrides: {
+        ...root,
+        "*": scrollbarSx(),
+        [PHONE_MEDIA]: { "html, body": scrollbarSx("hidden") },
+        html: smoothScrollSx,
+        "input::-ms-reveal, input::-ms-clear": { display: "none" },
+        ...mapChromeSx(),
+        ...seasonal,
+        "@media (prefers-reduced-motion: reduce)": {
+          "*, *::before, *::after": {
+            animationDuration: "0.01ms !important",
+            animationIterationCount: "1 !important",
+            animationTimeline: "none !important",
+            transitionDuration: "0.01ms !important",
+            transitionDelay: "0.01ms !important",
+            scrollBehavior: "auto !important",
           },
         },
       },
-      MuiButtonBase: {
-        styleOverrides: { root: rippleClippedToOwnSquircle },
-      },
-      MuiButton: {
-        ...WITHOUT_FOCUS_RIPPLE,
-        styleOverrides: { root: ({ theme: t }) => buttonKeyboardFocus(t) },
-      },
-      MuiFab: {
-        ...WITHOUT_FOCUS_RIPPLE,
-        styleOverrides: { root: ({ theme: t }) => fabKeyboardFocus(t) },
-      },
-      MuiToggleButton: {
-        ...WITHOUT_FOCUS_RIPPLE,
-        styleOverrides: { root: ({ theme: t }) => toggleButtonKeyboardFocus(t) },
-      },
-      MuiTab: WITHOUT_FOCUS_RIPPLE,
-      MuiRadio: {
-        ...WITHOUT_FOCUS_RIPPLE,
-        styleOverrides: { root: ({ theme: t }) => selectionControlKeyboardFocus(t) },
-      },
-      MuiSwitch: {
-        ...WITHOUT_FOCUS_RIPPLE,
-        styleOverrides: { switchBase: ({ theme: t }) => switchBaseKeyboardFocus(t) },
-      },
-      MuiCheckbox: {
-        ...WITHOUT_FOCUS_RIPPLE,
-        styleOverrides: { root: ({ theme: t }) => selectionControlKeyboardFocus(t) },
-      },
-      MuiFormLabel: {
-        styleOverrides: {
-          root: ({ theme: t }) => ({
-            [`&.Mui-focused${ENABLED_FIELD}`]: { color: t.palette.text.secondary },
-          }),
+    },
+    MuiInputLabel: {
+      styleOverrides: {
+        outlined: {
+          "&.MuiInputLabel-shrink": OUTLINED_LABEL_SHRUNK_INTO_NOTCH,
         },
       },
-      MuiTableSortLabel: {
-        styleOverrides: {
-          root: {
-            [keyboardFocus(":not(.Mui-active) .MuiTableSortLabel-icon")]: { opacity: 0.5 },
-          },
+    },
+    MuiButtonBase: {
+      styleOverrides: { root: rippleClippedToOwnSquircle },
+    },
+    MuiButton: {
+      ...WITHOUT_FOCUS_RIPPLE,
+      styleOverrides: { root: ({ theme: t }) => buttonKeyboardFocus(t) },
+    },
+    MuiFab: {
+      ...WITHOUT_FOCUS_RIPPLE,
+      styleOverrides: { root: ({ theme: t }) => fabKeyboardFocus(t) },
+    },
+    MuiToggleButton: {
+      ...WITHOUT_FOCUS_RIPPLE,
+      styleOverrides: { root: ({ theme: t }) => toggleButtonKeyboardFocus(t) },
+    },
+    MuiTab: WITHOUT_FOCUS_RIPPLE,
+    MuiRadio: {
+      ...WITHOUT_FOCUS_RIPPLE,
+      styleOverrides: { root: ({ theme: t }) => selectionControlKeyboardFocus(t) },
+    },
+    MuiSwitch: {
+      ...WITHOUT_FOCUS_RIPPLE,
+      styleOverrides: { switchBase: ({ theme: t }) => switchBaseKeyboardFocus(t) },
+    },
+    MuiCheckbox: {
+      ...WITHOUT_FOCUS_RIPPLE,
+      styleOverrides: { root: ({ theme: t }) => selectionControlKeyboardFocus(t) },
+    },
+    MuiFormLabel: {
+      styleOverrides: {
+        root: {
+          [`&.Mui-focused${ENABLED_FIELD}`]: { color: "var(--canop-palette-text-secondary)" },
         },
       },
-      MuiIconButton: {
-        ...WITHOUT_FOCUS_RIPPLE,
-        styleOverrides: {
-          root: {
-            borderRadius: 0,
-            position: "relative",
-            isolation: "isolate",
-            [SQUIRCLE_CLIP_VAR]: CIRCLE_CLIP,
-            "&::before": {
-              content: '""',
-              position: "absolute",
-              inset: 0,
-              zIndex: -1,
-              pointerEvents: "none",
-              clipPath: ICON_BUTTON_CLIP_FOLLOWING_SURFACE_ELSE_CIRCLE,
-              backgroundColor: "transparent",
-              transition: LAYER_TRANSITION,
-            },
-            [hoverOrKeyboardFocus()]: {
-              backgroundColor: "transparent",
-              "&::before": { backgroundColor: "var(--canop-palette-action-hover)" },
-            },
-            ...centeredRippleFillingSquircle,
-          },
+    },
+    MuiTableSortLabel: {
+      styleOverrides: {
+        root: {
+          [keyboardFocus(":not(.Mui-active) .MuiTableSortLabel-icon")]: { opacity: 0.5 },
         },
       },
-      MuiPopover: {
-        styleOverrides: {
-          paper: {
-            ...squircleSurface({
-              radius: "var(--canop-radius-md)",
-              background: "var(--canop-palette-background-paper)",
-              shadow: "var(--canop-drop-shadow-e2)",
-            }),
+    },
+    MuiIconButton: {
+      ...WITHOUT_FOCUS_RIPPLE,
+      styleOverrides: {
+        root: {
+          borderRadius: 0,
+          position: "relative",
+          isolation: "isolate",
+          [SQUIRCLE_CLIP_VAR]: CIRCLE_CLIP,
+          "&::before": {
+            content: '""',
             position: "absolute",
-            boxShadow: "none",
-            backgroundImage: "none",
+            inset: 0,
+            zIndex: -1,
+            pointerEvents: "none",
+            clipPath: ICON_BUTTON_CLIP_FOLLOWING_SURFACE_ELSE_CIRCLE,
+            backgroundColor: "transparent",
+            transition: LAYER_TRANSITION,
           },
+          [hoverOrKeyboardFocus()]: {
+            backgroundColor: "transparent",
+            "&::before": { backgroundColor: "var(--canop-palette-action-hover)" },
+          },
+          ...centeredRippleFillingSquircle,
         },
       },
-      MuiBadge: {
-        styleOverrides: {
-          badge: {
-            ...squircleClip("0.625rem", { shape: "pill" }),
-            borderRadius: 0,
-          },
-        },
-      },
-      MuiChip: {
-        styleOverrides: {
-          root: {
-            ...squircleClip("0.8125rem", { shape: "pill" }),
-            borderRadius: 0,
-          },
-        },
-      },
-      MuiTooltip: {
-        styleOverrides: {
-          tooltip: {
-            ...squircleClip("var(--canop-radius-xs)"),
-            borderRadius: 0,
-          },
-        },
-      },
-      MuiAlert: {
-        styleOverrides: {
-          root: ({ theme: t }) => ({
-            ...squircleClip(ALERT_RADIUS, ALERT_GEOMETRY),
-            borderRadius: 0,
-            border: "none",
-            position: "relative",
-            isolation: "isolate",
-            "&::before": {
-              content: '""',
-              position: "absolute",
-              inset: 0,
-              zIndex: -1,
-              pointerEvents: "none",
-              clipPath: squircleClipPath(ALERT_RADIUS, ALERT_GEOMETRY),
-              backgroundColor: t.palette.divider,
-            },
-            "&::after": {
-              content: '""',
-              position: "absolute",
-              inset: ALERT_BORDER,
-              zIndex: -1,
-              pointerEvents: "none",
-              clipPath: squircleClipPath(`calc(${ALERT_RADIUS} - ${ALERT_BORDER})`, ALERT_GEOMETRY),
-              backgroundColor: "inherit",
-            },
+    },
+    MuiPopover: {
+      styleOverrides: {
+        paper: {
+          ...squircleSurface({
+            radius: "var(--canop-radius-md)",
+            background: "var(--canop-palette-background-paper)",
+            shadow: "var(--canop-drop-shadow-e2)",
           }),
+          position: "absolute",
+          boxShadow: "none",
+          backgroundImage: "none",
         },
       },
-      MuiDialog: {
-        styleOverrides: {
-          paper: {
-            ...squircleSurface({
-              radius: "var(--canop-radius-lg)",
-              background: "var(--canop-palette-surface-overlay)",
-              shadow: "var(--canop-drop-shadow-e5)",
-            }),
-            boxShadow: "none",
-            backgroundImage: "none",
+    },
+    MuiBadge: {
+      styleOverrides: {
+        badge: {
+          ...squircleClip("0.625rem", { shape: "pill" }),
+          borderRadius: 0,
+        },
+      },
+    },
+    MuiChip: {
+      styleOverrides: {
+        root: {
+          ...squircleClip("0.8125rem", { shape: "pill" }),
+          borderRadius: 0,
+        },
+      },
+    },
+    MuiTooltip: {
+      styleOverrides: {
+        tooltip: {
+          ...squircleClip("var(--canop-radius-xs)"),
+          borderRadius: 0,
+        },
+      },
+    },
+    MuiAlert: {
+      styleOverrides: {
+        root: {
+          ...squircleClip(ALERT_RADIUS, ALERT_GEOMETRY),
+          borderRadius: 0,
+          border: "none",
+          position: "relative",
+          isolation: "isolate",
+          "&::before": {
+            content: '""',
+            position: "absolute",
+            inset: 0,
+            zIndex: -1,
+            pointerEvents: "none",
+            clipPath: squircleClipPath(ALERT_RADIUS, ALERT_GEOMETRY),
+            backgroundColor: "var(--canop-palette-divider)",
+          },
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            inset: ALERT_BORDER,
+            zIndex: -1,
+            pointerEvents: "none",
+            clipPath: squircleClipPath(`calc(${ALERT_RADIUS} - ${ALERT_BORDER})`, ALERT_GEOMETRY),
+            backgroundColor: "inherit",
           },
         },
       },
-      MuiInputBase: {
-        styleOverrides: {
-          root: {
-            [AUTOFILL_EVERY_STATE_SELECTOR]: AUTOFILL_INSET_SHADOW_COVERING_AGENT_BACKGROUND,
-          },
-        },
-      },
-      MuiOutlinedInput: {
-        styleOverrides: {
-          root: ({ theme: t }) => ({
-            ...squircleSurface({
-              radius: INPUT_RADIUS,
-              background: INPUT_BACKGROUND,
-              borderColor: INPUT_OUTLINE,
-              borderWidth: INPUT_BORDER_WIDTH,
-            }),
-            [INPUT_OUTLINE_VAR]: t.palette.primary.main,
-            [`& ${NOTCHED_OUTLINE}`]: { border: "none" },
-            [`& ${NOTCHED_OUTLINE} legend`]: { display: "none" },
-            [validFieldHoverOrSelectKeyboardFocus()]: {
-              [INPUT_OUTLINE_VAR]: t.palette.primary.dark,
-              "&::before": { backgroundColor: INPUT_OUTLINE },
-            },
-            "&.Mui-error": {
-              [INPUT_OUTLINE_VAR]: t.palette.error.main,
-              "&::before": { backgroundColor: INPUT_OUTLINE },
-            },
-            "&.Mui-disabled": {
-              [INPUT_OUTLINE_VAR]: t.palette.action.disabled,
-              "&::before": { backgroundColor: INPUT_OUTLINE },
-            },
-            [FIELD_WITH_FLOATING_LABEL]: OUTLINE_RING_NOTCHED_UNDER_LABEL,
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          ...squircleSurface({
+            radius: "var(--canop-radius-lg)",
+            background: "var(--canop-palette-surface-overlay)",
+            shadow: "var(--canop-drop-shadow-e5)",
           }),
+          boxShadow: "none",
+          backgroundImage: "none",
         },
       },
-    }),
-  });
+    },
+    MuiInputBase: {
+      styleOverrides: {
+        root: {
+          [AUTOFILL_EVERY_STATE_SELECTOR]: AUTOFILL_AGENT_BACKGROUND_CLIPPED_BEHIND_TEXT,
+        },
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          ...squircleSurface({
+            radius: INPUT_RADIUS,
+            background: INPUT_BACKGROUND,
+            borderColor: INPUT_OUTLINE,
+            borderWidth: INPUT_BORDER_WIDTH,
+          }),
+          [INPUT_OUTLINE_VAR]: "var(--canop-palette-primary-main)",
+          [`& ${NOTCHED_OUTLINE}`]: { border: "none" },
+          [`& ${NOTCHED_OUTLINE} legend`]: { display: "none" },
+          [validFieldHoverOrSelectKeyboardFocus()]: {
+            [INPUT_OUTLINE_VAR]: "var(--canop-palette-primary-dark)",
+            "&::before": { backgroundColor: INPUT_OUTLINE },
+          },
+          "&.Mui-error": {
+            [INPUT_OUTLINE_VAR]: "var(--canop-palette-error-main)",
+            "&::before": { backgroundColor: INPUT_OUTLINE },
+          },
+          "&.Mui-disabled": {
+            [INPUT_OUTLINE_VAR]: "var(--canop-palette-action-disabled)",
+            "&::before": { backgroundColor: INPUT_OUTLINE },
+          },
+          [FIELD_WITH_FLOATING_LABEL]: OUTLINE_RING_NOTCHED_UNDER_LABEL,
+        },
+      },
+    },
+  };
+}
+
+type Elevation = Record<"e1" | "e2" | "e3" | "e4" | "e5", string>;
+
+function withElevation(theme: Theme, elevation: Elevation): Theme {
   theme.shadows[1] = elevation.e1;
   theme.shadows[2] = elevation.e2;
   theme.shadows[3] = elevation.e3;
@@ -532,4 +572,71 @@ export function createCanopTheme(
   return theme;
 }
 
+const ELEVATION_FOLLOWING_PAGE: Elevation = {
+  e1: "var(--canop-shadow-e1)",
+  e2: "var(--canop-shadow-e2)",
+  e3: "var(--canop-shadow-e3)",
+  e4: "var(--canop-shadow-e4)",
+  e5: "var(--canop-shadow-e5)",
+};
+
+const ALWAYS_LIT: LightUp = (style) => style;
+
+const WITHOUT_TAP_HIGHLIGHT: CSSObject = { WebkitTapHighlightColor: "transparent" };
+
+export function createCanopTheme(
+  mode: CanopThemeMode = "light",
+  season: CanopSeason | null = null,
+): Theme {
+  const dark = mode === "dark";
+  const components = canopComponents({
+    root: {
+      ":root": { ...sharedVariables(), ...modeVariables(mode), ...WITHOUT_TAP_HIGHLIGHT },
+    },
+    seasonal: dark ? darkSeasonalStyles(season) : {},
+  });
+  const theme = createTheme({
+    ...baseThemeOptions(),
+    cssVariables: { cssVarPrefix: "canop" },
+    palette: paletteOptionsFor(mode, season),
+    components: dark ? withNeonGlow(ALWAYS_LIT, components) : components,
+  });
+  return withElevation(theme, dark ? tokens.shadows.dark : tokens.shadows.light);
+}
+
 export const canopTheme = createCanopTheme();
+
+function createCanopPageTheme(season: CanopSeason | null): Theme {
+  const components = canopComponents({
+    root: {
+      ":root": {
+        ...sharedVariables(),
+        ...modeVariables("light"),
+        ...pageModeVariables("light"),
+        ...WITHOUT_TAP_HIGHLIGHT,
+      },
+      [DARK_PAGE]: { ...modeVariables("dark"), ...pageModeVariables("dark") },
+    },
+    seasonal: darkSeasonalStyles(season, `${INSIDE_DARK_PAGE} `),
+  });
+  const theme = createTheme({
+    ...baseThemeOptions(),
+    cssVariables: { cssVarPrefix: "canop", colorSchemeSelector: PAGE_MODE_ATTRIBUTE },
+    colorSchemes: {
+      light: { palette: paletteOptionsFor("light", season) },
+      dark: { palette: paletteOptionsFor("dark", season) },
+    },
+    components: withNeonGlow(onlyOnDarkPage, components),
+  });
+  return withElevation(theme, ELEVATION_FOLLOWING_PAGE);
+}
+
+const pageThemes = new Map<CanopSeason | null, Theme>();
+
+export function canopPageTheme(season: CanopSeason | null): Theme {
+  const existing = pageThemes.get(season);
+  if (existing) return existing;
+  const created = createCanopPageTheme(season);
+  pageThemes.set(season, created);
+  return created;
+}

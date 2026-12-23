@@ -1,10 +1,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { animate, type AnimationOptions } from "framer-motion";
 import { CanopThemeProvider } from "../../../theme";
-import { motionDurationSeconds, motionEasing } from "../../../motion";
 import { Navbar, type CanopNavbarItem } from "../../Navbar";
 import { SegmentedControl, type CanopSegmentedControlOption } from "../../SegmentedControl";
 import {
@@ -16,10 +15,6 @@ import {
 } from "../../../test/navbarToneKit";
 
 const RESSORT_NAVBAR: AnimationOptions = { type: "spring", stiffness: 520, damping: 42, mass: 0.9 };
-const GLISSEMENT_SEGMENTED: AnimationOptions = {
-  duration: motionDurationSeconds.base,
-  ease: motionEasing.organic,
-};
 const IMAGES_OBSERVEES = 40;
 
 const liens: CanopNavbarItem[] = [
@@ -345,34 +340,40 @@ describe("AC3 — SegmentedControl", () => {
     expect(Math.abs(repos.scaleY - 1)).toBeLessThan(0.01);
   });
 
-  it("garde la duree et la courbe de reference du glissement", async () => {
-    simulerViewport(() => false);
-    positionnerLesSegments();
-    const vue = render(segmented("grid"));
-    await attendreUneImage();
-
-    vue.rerender(segmented("list"));
-    const reference = animationDeReference(1, GLISSEMENT_SEGMENTED);
-    const progressions: { reel: number; attendu: number }[] = [];
-    for (let image = 0; image < IMAGES_OBSERVEES; image += 1) {
+  it.each([
+    { sens: "vers la droite", de: "grid", vers: "list", nom: "Liste", largeur: 160 },
+    { sens: "vers la gauche", de: "list", vers: "grid", nom: "Grille", largeur: 80 },
+  ])(
+    "s'etire en route, s'ecrase contre le bord a l'arrivee puis revient au repos $sens",
+    async ({ de, vers, nom, largeur }) => {
+      simulerViewport(() => false);
+      positionnerLesSegments();
+      const vue = render(segmented(de));
       await attendreUneImage();
-      progressions.push({
-        reel: lireTranslation(transformDuSousArbre(pastilleDuSegment("Liste")), "X"),
-        attendu: reference(),
-      });
-    }
 
-    const enVol = progressions.filter(({ attendu }) => attendu > 0.001);
-    expect(enVol.length).toBeGreaterThan(0);
-    const departs = enVol.map(({ reel, attendu }) => reel / attendu);
-    departs.forEach((depart) => {
-      expect(depart).toBeLessThan(0);
-      expect(Math.abs(depart - departs[0])).toBeLessThan(Math.abs(departs[0]) * 0.02);
-    });
-    progressions
-      .filter(({ attendu }) => attendu <= 0.001)
-      .forEach(({ reel }) => expect(Math.abs(reel)).toBeLessThan(0.5));
-  });
+      vue.rerender(segmented(vers));
+      const pastille = pastilleDuSegment(nom);
+      const releves = [lireTransformee(transformDuSousArbre(pastille))];
+      const observateur = new MutationObserver(() =>
+        releves.push(lireTransformee(transformDuSousArbre(pastille))),
+      );
+      observateur.observe(pastille, {
+        attributes: true,
+        subtree: true,
+        attributeFilter: ["style"],
+      });
+      await waitFor(() => expect(transformDuSousArbre(pastille)).toBe(""), { timeout: 4000 });
+      observateur.disconnect();
+
+      const bordDArrivee = ({ x, scaleX }: Transformee) =>
+        vers === "list" ? x + largeur * scaleX - largeur : -x;
+      const enRoute = releves.filter(({ x, scaleY }) => Math.abs(x) > 5 && scaleY < 0.99);
+      const ecrasees = releves.filter(({ scaleX, scaleY }) => scaleX < 0.99 && scaleY > 1.001);
+      expect(enRoute.length).toBeGreaterThan(0);
+      expect(ecrasees.length).toBeGreaterThan(0);
+      ecrasees.forEach((image) => expect(Math.abs(bordDArrivee(image))).toBeLessThan(1));
+    },
+  );
 
   it("fait sauter la pastille directement sous mouvement reduit", async () => {
     simulerViewport(moinsDeMouvement);

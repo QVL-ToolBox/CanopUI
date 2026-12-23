@@ -39,7 +39,7 @@ function Scroller({ sx, label }: { sx?: object; label: string }) {
 
 const fr = {
   intro:
-    "La barre de défilement fait partie du design system. Le thème l'applique à toute la page, sans qu'aucun composant ait à la demander. scrollbarSx n'est là que pour les cas particuliers : amincir la barre, ou l'effacer.",
+    "La barre de défilement fait partie du design system. Le thème l'applique à toute la page, sans qu'aucun composant ait à la demander. scrollbarSx n'est là que pour les cas particuliers : amincir la barre, ou l'effacer. Sur téléphone (écran tactile étroit), la page principale défile sans barre ; les zones internes gardent la leur.",
   sections: {
     usage: "Par défaut",
     variants: "Variantes",
@@ -64,7 +64,7 @@ const fr = {
 
 const en = {
   intro:
-    "The scrollbar is part of the design system. The theme applies it to the whole page, with no component having to ask. scrollbarSx only exists for the exceptions: a thinner bar, or no bar at all.",
+    "The scrollbar is part of the design system. The theme applies it to the whole page, with no component having to ask. scrollbarSx only exists for the exceptions: a thinner bar, or no bar at all. On a phone (narrow touch screen), the main page scrolls without a bar; inner areas keep theirs.",
   sections: { usage: "By default", variants: "Variants", api: "API" },
   demos: {
     defaultTitle: "No intervention",

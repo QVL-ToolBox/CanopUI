@@ -55,7 +55,7 @@ export function CommandPalette({
               width: { xs: "calc(100% - 2rem)", sm: "40rem" },
               maxWidth: "40rem",
               ...squircleClip("var(--canop-radius-xl)"),
-              backgroundColor: (theme) => theme.palette.surface.raised,
+              backgroundColor: "var(--canop-palette-surface-raised)",
               filter: "none",
               overflow: "hidden",
             },

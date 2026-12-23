@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { PHONE_MEDIA } from "../../../scrollbar/phoneMedia";
 import { CanopThemeProvider } from "../../../theme";
 import { CanopI18nProvider } from "../../../i18n";
 import { PageContent } from "../PageContent";
@@ -178,6 +179,24 @@ describe("PageContent", () => {
         </PageContent>,
       );
       expect(container()).toHaveStyle({ overflowY: "auto" });
+    });
+
+    it("efface sa barre de défilement sur mobile seulement", () => {
+      renderContent(
+        <PageContent title="Titre">
+          <p>contenu</p>
+        </PageContent>,
+      );
+      const classe = Array.from(container().classList).find((nom) => nom.startsWith("css-"));
+      const styles = Array.from(document.querySelectorAll("style"))
+        .map((balise) => balise.textContent ?? "")
+        .join("")
+        .replace(/\s/g, "");
+      const mobile = PHONE_MEDIA.replace(/\s/g, "");
+      const effacement = `.${classe}{scrollbar-width:none;}`;
+
+      expect(styles).toContain(`${mobile}{${effacement}`);
+      expect(styles).not.toContain(`}${effacement}`);
     });
 
     it("supprime le padding bas et n'impose aucun débordement avec hugContent", () => {

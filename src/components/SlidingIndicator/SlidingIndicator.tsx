@@ -1,14 +1,8 @@
-import type { AnimationOptions } from "framer-motion";
-import { motionDurationSeconds, motionEasing } from "../../motion";
+import { squashIndicatorFrom } from "../../motion/squashIndicatorFrom";
 import { useSlidingIndicator } from "../../motion/useSlidingIndicator";
 import { squircleClipPath } from "../../squircle";
 
 const TIGHT_SHADOW = "var(--canop-drop-shadow-e1) var(--canop-drop-shadow-e1)";
-
-const SLIDE_TRANSITION: AnimationOptions = {
-  duration: motionDurationSeconds.base,
-  ease: motionEasing.organic,
-};
 
 export interface CanopSlidingIndicatorProps {
   radius?: string;
@@ -23,7 +17,7 @@ export function SlidingIndicator({
   halo,
   background = "var(--canop-palette-background-paper)",
 }: CanopSlidingIndicatorProps) {
-  const { frameRef, pillRef } = useSlidingIndicator(SLIDE_TRANSITION);
+  const { frameRef, pillRef } = useSlidingIndicator(squashIndicatorFrom);
 
   return (
     <span

@@ -1,14 +1,12 @@
 import Box from "@mui/material/Box";
-import Chip from "@mui/material/Chip";
 import MenuItem from "@mui/material/MenuItem";
 import MuiSelect from "@mui/material/Select";
 import Typography from "@mui/material/Typography";
-import { isValidElement, type ReactNode } from "react";
-import { keyboardFocus } from "../../interaction";
 import { Icon } from "../Icon";
 import { FieldLabel } from "../_shared/FieldLabel";
 import { useFieldLabelling } from "../_shared/useFieldLabelling";
 import type { CanopSelectOption } from "../Select";
+import { MultiSelectChips } from "./MultiSelectChips";
 
 export type CanopMultiSelectOption = CanopSelectOption;
 
@@ -21,32 +19,6 @@ export interface CanopMultiSelectProps {
   placeholder?: string;
 }
 
-const CHIP_INSET_ALIGNED_WITH_TEXT = "0.75rem";
-const CHIP_GAP_COMPENSATION = "-0.25rem";
-
-const CHIP_BACKGROUND = "primary.main";
-
-const CHIP_SX = {
-  backgroundColor: CHIP_BACKGROUND,
-  [keyboardFocus()]: { backgroundColor: CHIP_BACKGROUND },
-  color: "primary.contrastText",
-  "& .MuiChip-icon": {
-    color: "primary.contrastText",
-    marginLeft: CHIP_INSET_ALIGNED_WITH_TEXT,
-    marginRight: CHIP_GAP_COMPENSATION,
-  },
-  "& .MuiChip-deleteIcon": {
-    color: "primary.contrastText",
-    marginRight: CHIP_INSET_ALIGNED_WITH_TEXT,
-    marginLeft: CHIP_GAP_COMPENSATION,
-    "&:hover": { color: "primary.contrastText", opacity: 0.8 },
-  },
-} as const;
-
-function elementIcon(icon: ReactNode) {
-  return isValidElement(icon) ? icon : undefined;
-}
-
 export function MultiSelect({
   options,
   value,
@@ -57,7 +29,6 @@ export function MultiSelect({
 }: CanopMultiSelectProps) {
   const { labelId, labelledBy, accessibleName } = useFieldLabelling({ label, ariaLabel });
   const available = options.filter((option) => !value.includes(option.value));
-  const optionOf = (target: string) => options.find((option) => option.value === target);
 
   const add = (next: string) => {
     if (next && !value.includes(next)) onChange([...value, next]);
@@ -74,28 +45,7 @@ export function MultiSelect({
     >
       <FieldLabel id={labelId} label={label} />
 
-      {value.length > 0 ? (
-        <Box
-          sx={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "0.5rem",
-          }}
-        >
-          {value.map((item) => {
-            const option = optionOf(item);
-            return (
-              <Chip
-                key={item}
-                icon={elementIcon(option?.icon)}
-                label={option?.label ?? item}
-                onDelete={() => remove(item)}
-                sx={CHIP_SX}
-              />
-            );
-          })}
-        </Box>
-      ) : null}
+      <MultiSelectChips options={options} value={value} onRemove={remove} />
 
       <MuiSelect
         size="small"

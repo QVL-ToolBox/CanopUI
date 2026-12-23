@@ -32,6 +32,7 @@ export interface UsePageScaffoldParams {
 
 export interface UsePageScaffoldResult {
   isMobile: boolean;
+  footerOnPage: boolean;
   headerLayout: PageHeaderLayout;
   lightHeader: PageHeaderBrandContent;
   pageContext?: string;
@@ -96,6 +97,7 @@ export function usePageScaffold({
 
   return {
     isMobile,
+    footerOnPage: navbarMode !== "mobile",
     headerLayout: navbarMode === "mobile" ? "light" : "bar",
     lightHeader: resolvePageHeaderBrand({ navbarTitle, navbarTitleLevel, title, titleLevel }),
     pageContext: resolveActiveLabel(items, activeHref),

@@ -1,12 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useTheme } from "@mui/material/styles";
+import { ThemeProvider, useTheme, type Theme } from "@mui/material/styles";
 import { tokens } from "../../tokens";
 import { scrollbarSx } from "../../scrollbar";
+import { PHONE_MEDIA } from "../../scrollbar/phoneMedia";
 import { CanopThemeProvider } from "../CanopThemeProvider";
 import { useCanopTheme } from "../CanopThemeContext";
 import { canopTheme, createCanopTheme } from "../createCanopTheme";
+import { valeurPosee } from "../../test/navbarToneKit";
 
 function ThemeProbe() {
   const theme = useTheme();
@@ -130,20 +132,47 @@ describe("CanopThemeProvider", () => {
     expect(screen.getByTestId("probe")).toHaveTextContent("var(--canop-palette-primary-main)");
   });
 
-  it("est en mode clair par défaut et bascule en sombre via mode", () => {
-    const { rerender } = render(
-      <CanopThemeProvider>
-        <ModeProbe />
-      </CanopThemeProvider>,
+  it("est en mode clair par défaut et bascule en sombre via mode, sans changer de thème MUI", () => {
+    const handed: Theme[] = [];
+    function Probe() {
+      handed.push(useTheme());
+      return <span data-testid="mode">{useCanopTheme().resolvedMode}</span>;
+    }
+    const tree = (mode?: "dark") => (
+      <CanopThemeProvider mode={mode}>
+        <Probe />
+      </CanopThemeProvider>
     );
-    expect(screen.getByTestId("mode")).toHaveTextContent("light");
-    rerender(
-      <CanopThemeProvider mode="dark">
-        <ModeProbe />
-      </CanopThemeProvider>,
-    );
-    expect(screen.getByTestId("mode")).toHaveTextContent("dark");
+    const expectMode = (
+      mode: "light" | "dark",
+      colors: typeof tokens.palette | typeof tokens.paletteDark,
+    ) => {
+      expect(screen.getByTestId("mode").textContent).toBe(mode);
+      expect(document.documentElement).toHaveAttribute("data-canop-mode", mode);
+      expect(valeurPosee("--canop-palette-primary-main")).toBe(colors.primary.main);
+      expect(valeurPosee("--canop-palette-background-default")).toBe(colors.background.default);
+      expect(valeurPosee("--canop-palette-text-primary")).toBe(colors.text.primary);
+    };
+    const { rerender } = render(tree());
+    expectMode("light", tokens.palette);
+
+    rerender(tree("dark"));
+
+    expectMode("dark", tokens.paletteDark);
+    expect(new Set(handed).size).toBe(1);
   });
+
+  it.each(["light", "dark"] as const)(
+    "laisse à createCanopTheme(%s) son mode dans un ThemeProvider MUI",
+    (mode) => {
+      render(
+        <ThemeProvider theme={createCanopTheme(mode)}>
+          <ModeProbe />
+        </ThemeProvider>,
+      );
+      expect(screen.getByTestId("mode").textContent).toBe(mode);
+    },
+  );
 });
 
 function ThemeSwitcher() {
@@ -206,6 +235,8 @@ describe("useCanopTheme — bascule runtime", () => {
       "matchMedia",
       vi.fn().mockReturnValue({
         matches: true,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
         addEventListener: vi.fn(),
         removeEventListener: vi.fn(),
       }),
@@ -286,6 +317,13 @@ describe("createCanopTheme — barre de defilement", () => {
     expect(universal["@supports not selector(::-webkit-scrollbar)"]).toBeDefined();
   });
 
+  it("efface la barre de la page sur telephone seulement, sans toucher aux zones internes", () => {
+    const styleOverrides: unknown = createCanopTheme().components?.MuiCssBaseline?.styleOverrides;
+    const mobile = readStyleBlock(styleOverrides, PHONE_MEDIA);
+
+    expect(mobile).toEqual({ "html, body": scrollbarSx("hidden") });
+  });
+
   it("expose les couleurs de la barre en variables surchargeables", () => {
     const styleOverrides: unknown = createCanopTheme().components?.MuiCssBaseline?.styleOverrides;
     const root = readStyleBlock(styleOverrides, ":root");
@@ -314,6 +352,14 @@ describe("createCanopTheme — barre de defilement", () => {
 
     expect(root["--canop-scrollbar-thumb-top"]).toContain("primary-dark");
     expect(root["--canop-scrollbar-thumb-bottom"]).toContain("primary-light");
+  });
+});
+
+describe("createCanopTheme — toucher", () => {
+  it("retire de toute la page le rectangle que le navigateur peint au toucher", () => {
+    const styleOverrides: unknown = createCanopTheme().components?.MuiCssBaseline?.styleOverrides;
+
+    expect(readStyleBlock(styleOverrides, ":root").WebkitTapHighlightColor).toBe("transparent");
   });
 });
 

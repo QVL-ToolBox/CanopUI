@@ -43,6 +43,7 @@ export function FileCardPreview({
           component="img"
           src={previewUrl}
           alt={name}
+          draggable={false}
           sx={{
             width: "100%",
             height: "100%",

@@ -16,6 +16,8 @@ export interface CanopDeleteButtonProps {
   disabled?: boolean;
   size?: string;
   iconSize?: CanopIconSize;
+  /** Asks to keep the button pressed for one second before confirming, instead of a click. */
+  holdToConfirm?: boolean;
 }
 
 export function DeleteButton({
@@ -29,6 +31,7 @@ export function DeleteButton({
   disabled = false,
   size = "2.5rem",
   iconSize,
+  holdToConfirm = false,
 }: CanopDeleteButtonProps) {
   const { t } = useTranslation();
   const { open, busy, failed, openDialog, closeDialog, confirm } = useDeleteButton({ onConfirm });
@@ -53,6 +56,7 @@ export function DeleteButton({
         cancelLabel={cancelLabel ?? t("canop.deleteButton.cancel")}
         destructive
         loading={busy}
+        holdToConfirm={holdToConfirm}
         onConfirm={confirm}
         onCancel={closeDialog}
       />

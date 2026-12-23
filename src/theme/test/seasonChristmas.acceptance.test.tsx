@@ -16,6 +16,7 @@ import {
   useCanopTheme,
   type CanopNavbarItem,
 } from "../../index";
+import { valeurPosee } from "../../test/navbarToneKit";
 import { reglesEmises, type CanopRegleEmise } from "../../test/cssRules";
 import {
   mockMatchMedia,
@@ -365,13 +366,7 @@ function isHiddenBelowSm(element: Element): boolean {
 
 function SeasonProbe() {
   const { season } = useCanopTheme();
-  const theme = useTheme();
-  return (
-    <>
-      <span data-testid="season">{String(season)}</span>
-      <span data-testid="primary">{theme.palette.primary.main}</span>
-    </>
-  );
+  return <span data-testid="season">{String(season)}</span>;
 }
 
 function TooltipProbe({ onTheme }: { onTheme: (theme: Theme) => void }) {
@@ -452,7 +447,7 @@ describe("AC1 — theme de Noel actif sans prop season pendant la periode", () =
     renderProvider(<SeasonProbe />);
 
     expect(screen.getByTestId("season")).toHaveTextContent("christmas");
-    expect(screen.getByTestId("primary")).toHaveTextContent(paletteChristmas.primary.main);
+    expect(valeurPosee("--canop-palette-primary-main")).toBe(paletteChristmas.primary.main);
   });
 
   it("pose le decor de Noel sans code cote portail pendant la periode", async () => {
@@ -479,7 +474,7 @@ describe("AC2 — hors periode, rendu inchange et Halloween intact", () => {
     );
 
     expect(screen.getByTestId("season")).toHaveTextContent("null");
-    expect(screen.getByTestId("primary")).toHaveTextContent(palette.primary.main);
+    expect(valeurPosee("--canop-palette-primary-main")).toBe(palette.primary.main);
     expect(decorLayers()).toHaveLength(0);
   });
 
@@ -494,7 +489,7 @@ describe("AC2 — hors periode, rendu inchange et Halloween intact", () => {
     );
 
     expect(screen.getByTestId("season")).toHaveTextContent("halloween");
-    expect(screen.getByTestId("primary")).toHaveTextContent(paletteHalloween.primary.main);
+    expect(valeurPosee("--canop-palette-primary-main")).toBe(paletteHalloween.primary.main);
     await halloweenDecorMounted();
     const upper = decorLayers().find((layer) => layer.querySelector(halloweenUpperSelector));
     expect(upper?.parentElement).toBe(document.body);
@@ -513,7 +508,8 @@ describe("AC3 — palettes de Noel en clair et en sombre", () => {
 
     renderProvider(<SeasonProbe />, { season: "christmas", mode });
 
-    expect(screen.getByTestId("primary")).toHaveTextContent(expected);
+    expect(document.documentElement).toHaveAttribute("data-canop-mode", mode);
+    expect(valeurPosee("--canop-palette-primary-main")).toBe(expected);
   });
 
   it("distingue les palettes de Noel des palettes CanopUI", () => {
@@ -864,7 +860,7 @@ describe("AC9 — forcer, couper, palette sans decor", () => {
     );
 
     expect(screen.getByTestId("season")).toHaveTextContent("christmas");
-    expect(screen.getByTestId("primary")).toHaveTextContent(paletteChristmas.primary.main);
+    expect(valeurPosee("--canop-palette-primary-main")).toBe(paletteChristmas.primary.main);
     await christmasDecorMounted();
   });
 
@@ -896,7 +892,7 @@ describe("AC9 — forcer, couper, palette sans decor", () => {
     );
 
     expect(screen.getByTestId("season")).toHaveTextContent("null");
-    expect(screen.getByTestId("primary")).toHaveTextContent(palette.primary.main);
+    expect(valeurPosee("--canop-palette-primary-main")).toBe(palette.primary.main);
     expect(decorLayers()).toHaveLength(0);
   });
 
@@ -918,7 +914,7 @@ describe("AC9 — forcer, couper, palette sans decor", () => {
       await new Promise((resolve) => setTimeout(resolve, 300));
 
       expect(screen.getByTestId("season")).toHaveTextContent("christmas");
-      expect(screen.getByTestId("primary")).toHaveTextContent(paletteChristmas.primary.main);
+      expect(valeurPosee("--canop-palette-primary-main")).toBe(paletteChristmas.primary.main);
       expect(decorLayers()).toHaveLength(0);
       expect(document.body.querySelector(sleighSelector)).toBeNull();
       expect(document.body.querySelector('[data-part="wire"]')).toBeNull();

@@ -14,6 +14,11 @@ export const FILL_HEIGHT = BULB_CENTER_Y - FILL_TOP;
 export const NECK_Y = BULB_CENTER_Y - RESERVOIR_RADIUS;
 export const EMPTY_OFFSET = NECK_Y - FILL_TOP;
 
+export function ratioOf(value: number, min: number, max: number): number {
+  if (max <= min) return 0;
+  return Math.min(Math.max((value - min) / (max - min), 0), 1);
+}
+
 export function columnTop(ratio: number): number {
   return NECK_Y - ratio * EMPTY_OFFSET;
 }

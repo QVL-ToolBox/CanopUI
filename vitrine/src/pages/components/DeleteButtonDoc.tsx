@@ -77,6 +77,8 @@ const fr = {
       "La taille de l'icône est choisie explicitement, indépendamment de celle du bouton.",
   },
   props: {
+    holdToConfirm:
+      "Dans la modale de suppression, demande un appui maintenu d'une seconde avant de supprimer.",
     onConfirm:
       "Action de suppression exécutée après confirmation. Un retour de promesse déclenche l'état de chargement de la boîte de dialogue.",
     ariaLabel: "Libellé accessible du bouton de suppression.",
@@ -120,6 +122,7 @@ const en: typeof fr = {
       "The icon size is picked explicitly among the catalog sizes, independently from the button size.",
   },
   props: {
+    holdToConfirm: "In the deletion dialog, requires a one-second press and hold before deleting.",
     onConfirm:
       "Delete action executed after confirmation. Returning a promise triggers the loading state of the dialog.",
     ariaLabel: "Accessible label of the delete button.",
@@ -207,6 +210,12 @@ export default function DeleteButtonDoc() {
       type: '"xs" | "sm" | "md" | "lg" | "xl"',
       defaultValue: '"md"',
       description: t.props.iconSize,
+    },
+    {
+      name: "holdToConfirm",
+      type: "boolean",
+      defaultValue: "false",
+      description: t.props.holdToConfirm,
     },
   ];
 

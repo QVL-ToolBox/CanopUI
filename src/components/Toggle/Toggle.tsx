@@ -2,10 +2,15 @@ import Box from "@mui/material/Box";
 import { squircleSurface } from "../../squircle";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { motion } from "framer-motion";
 import { withoutFocusRing } from "../../interaction";
+import { withoutTextSelection } from "../../interaction/nativeGestures";
 import { GLOW_FILTER_TRANSITION, glowFilter, useNeonGlow } from "../../theme/neonGlow";
 import { paletteColorVar, type CanopPaletteColorName } from "../_shared/paletteColorVar";
 import { useFieldLabelling } from "../_shared/useFieldLabelling";
+import { useToggleThumb } from "./useToggleThumb";
+
+const MotionBox = motion.create(Box);
 
 export type CanopToggleColor = Extract<
   CanopPaletteColorName,
@@ -42,7 +47,11 @@ export function Toggle({
   const { labelId, labelledBy, accessibleName } = useFieldLabelling({ label, ariaLabel });
   const glowing = useNeonGlow() && checked && !disabled;
   const s = sizes[size];
-  const thumbLeft = checked ? s.track.w - s.thumb - s.offset : s.offset;
+  const { thumbStyle, pressHandlers } = useToggleThumb({
+    checked,
+    disabled,
+    travelRem: (s.track.w - s.thumb - 2 * s.offset) / 16,
+  });
   const toggle = () => !disabled && onChange(!checked);
 
   const control = (
@@ -55,6 +64,7 @@ export function Toggle({
       aria-labelledby={labelledBy}
       disabled={disabled}
       onClick={toggle}
+      {...pressHandlers}
       sx={[
         {
           width: `${s.track.w / 16}rem`,
@@ -71,15 +81,17 @@ export function Toggle({
           opacity: disabled ? 0.5 : 1,
           cursor: disabled ? "default" : "pointer",
           ...withoutFocusRing,
+          ...withoutTextSelection,
         },
         { "&::before": { transition: TRACK_FILL_TRANSITION } },
         glowing && { filter: glowFilter(color, "rest") },
       ]}
     >
-      <Box
+      <MotionBox
+        style={thumbStyle}
         sx={{
           top: `${s.offset / 16}rem`,
-          left: `${thumbLeft / 16}rem`,
+          left: `${s.offset / 16}rem`,
           width: `${s.thumb / 16}rem`,
           height: `${s.thumb / 16}rem`,
           bgcolor: "common.white",
@@ -91,7 +103,6 @@ export function Toggle({
             shadow: "var(--canop-drop-shadow-e1)",
           }),
           position: "absolute",
-          transition: "left 200ms cubic-bezier(0.4, 0, 0.2, 1)",
         }}
       />
     </Box>

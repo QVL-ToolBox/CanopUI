@@ -1,16 +1,14 @@
 import Box from "@mui/material/Box";
+import Fade from "@mui/material/Fade";
 import Portal from "@mui/material/Portal";
 import Snackbar from "@mui/material/Snackbar";
-import { squircleClip } from "../../squircle";
-import { tokens } from "../../tokens";
-import type { CanopFeedbackSeverity } from "../Feedback";
-import { Icon, type CanopIconName } from "../Icon";
-import { ToastActionButton } from "./ToastActionButton";
+import { useTheme } from "@mui/material/styles";
+import { ToastSurface, type CanopToastSeverity } from "./ToastSurface";
 import { useToastHandlers, type CanopToastAction } from "./useToastHandlers";
+import { useToastStack } from "./useToastStack";
 
 export type { CanopToastAction } from "./useToastHandlers";
-
-export type CanopToastSeverity = Extract<CanopFeedbackSeverity, "success" | "error" | "info">;
+export type { CanopToastSeverity } from "./ToastSurface";
 
 export interface CanopToastProps {
   open: boolean;
@@ -24,14 +22,10 @@ export interface CanopToastProps {
   duration?: number;
 
   action?: CanopToastAction;
-}
 
-const severityStyles: Record<CanopToastSeverity, { bg: string; fg: string; icon: CanopIconName }> =
-  {
-    success: { bg: "primary.main", fg: "primary.contrastText", icon: "check" },
-    error: { bg: "error.main", fg: "error.contrastText", icon: "cancel" },
-    info: { bg: "secondary.main", fg: "secondary.contrastText", icon: "shield" },
-  };
+  /** Shows the close button. It also appears on its own as soon as messages are stacked. */
+  closable?: boolean;
+}
 
 const DEFAULT_TOAST_DURATION = 3000;
 const ACTION_TOAST_DURATION = 6000;
@@ -43,46 +37,38 @@ export function Toast({
   severity = "success",
   duration,
   action,
+  closable = false,
 }: CanopToastProps) {
-  const style = severityStyles[severity];
+  const { zIndex } = useTheme();
   const hideDuration = duration ?? (action ? ACTION_TOAST_DURATION : DEFAULT_TOAST_DURATION);
   const { handleSnackbarClose, handleAction } = useToastHandlers(onClose, action);
+  const { id, depth, paused, stacked, placement, handlers } = useToastStack();
   return (
     <Portal>
       <Snackbar
         open={open}
-        autoHideDuration={hideDuration}
+        autoHideDuration={paused ? null : hideDuration}
         resumeHideDuration={hideDuration}
         onClose={handleSnackbarClose}
         anchorOrigin={{ vertical: "top", horizontal: "center" }}
+        slots={{ transition: Fade }}
+        style={{ zIndex: zIndex.snackbar - depth }}
+        sx={{ pointerEvents: "none" }}
+        {...handlers}
       >
-        <Box
-          sx={{
-            maxWidth: "35rem",
-            filter: "var(--canop-drop-shadow-e3)",
-          }}
-        >
-          <Box
-            role="status"
-            sx={[
-              {
-                display: "flex",
-                alignItems: "center",
-                gap: "0.625rem",
-                paddingX: "1.75rem",
-                paddingY: "0.875rem",
-                color: style.fg,
-                bgcolor: style.bg,
-                fontSize: "1.05rem",
-                fontWeight: 500,
-              },
-              squircleClip(tokens.radius.md),
-            ]}
-          >
-            <Icon name={style.icon} variant="solid" size="md" color="inherit" />
-            {message}
-            {action && <ToastActionButton label={action.label} onClick={handleAction} />}
-          </Box>
+        <Box sx={{ maxWidth: "35rem" }}>
+          <ToastSurface
+            id={id}
+            open={open}
+            message={message}
+            severity={severity}
+            actionLabel={action?.label}
+            closable={closable}
+            stacked={stacked}
+            placement={placement}
+            onAction={handleAction}
+            onClose={onClose}
+          />
         </Box>
       </Snackbar>
     </Portal>

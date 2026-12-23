@@ -20,6 +20,8 @@ export interface CanopRatingProps {
   size?: CanopIconSize;
   color?: CanopRatingColor;
   label?: string;
+  /** Fills the stars one after another when the rating first appears. Changes always animate. */
+  animateOnMount?: boolean;
 }
 
 export function Rating({
@@ -29,6 +31,7 @@ export function Rating({
   size = "sm",
   color = "accent",
   label,
+  animateOnMount = false,
 }: CanopRatingProps) {
   const boundedMax = normalizeRatingMax(max);
   const boundedValue = normalizeRatingValue(value, boundedMax);
@@ -49,6 +52,7 @@ export function Rating({
         size={size}
         color={color}
         ariaLabel={ratingAriaLabel(boundedValue, boundedMax, label)}
+        animateOnMount={animateOnMount}
       />
       {showValue ? (
         <RatingValue color={color} size={size} text={formatRatingValue(boundedValue)} />

@@ -1,6 +1,6 @@
 import MuiIconButton from "@mui/material/IconButton";
-import { useTheme } from "@mui/material/styles";
 import { squircleFill, squircleSurface } from "../../squircle";
+import { useModeColor, type ModeColor } from "../../theme/useModeColor";
 import type { MouseEventHandler, PointerEventHandler, Ref } from "react";
 import { Icon, type CanopIconName, type CanopIconSize } from "../Icon";
 import { Spinner } from "../Spinner";
@@ -29,31 +29,37 @@ export interface CanopIconActionButtonProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
 }
 
-function bgFor(isDark: boolean) {
+type VariantColors = Record<CanopIconActionButtonVariant, string>;
+
+const WHITE = "var(--canop-palette-common-white)";
+const SECONDARY_MAIN = "var(--canop-palette-secondary-main)";
+const SECONDARY_DARK = "var(--canop-palette-secondary-dark)";
+
+function bgFor(modeColor: ModeColor): VariantColors {
   return {
     default: "primary.main",
     danger: "error.main",
-    secondary: isDark ? "secondary.main" : "secondary.dark",
+    secondary: modeColor(SECONDARY_DARK, SECONDARY_MAIN),
     accent: "accent.main",
-  } as const;
+  };
 }
 
-function hoverBgFor(isDark: boolean) {
+function hoverBgFor(modeColor: ModeColor): VariantColors {
   return {
     default: "primary.dark",
     danger: "error.dark",
-    secondary: isDark ? "secondary.dark" : "secondary.main",
+    secondary: modeColor(SECONDARY_MAIN, SECONDARY_DARK),
     accent: "accent.dark",
-  } as const;
+  };
 }
 
-function fgFor(isDark: boolean) {
+function fgFor(modeColor: ModeColor): VariantColors {
   return {
-    default: isDark ? "primary.contrastText" : "common.white",
+    default: modeColor(WHITE, "var(--canop-palette-primary-contrastText)"),
     danger: "common.white",
-    secondary: isDark ? "secondary.contrastText" : "common.white",
+    secondary: modeColor(WHITE, "var(--canop-palette-secondary-contrastText)"),
     accent: "accent.contrastText",
-  } as const;
+  };
 }
 
 export function IconActionButton({
@@ -72,10 +78,10 @@ export function IconActionButton({
   ref,
   ...dataAttributes
 }: CanopIconActionButtonProps) {
-  const isDark = useTheme().palette.mode === "dark";
-  const bgMap = bgFor(isDark);
-  const hoverBgMap = hoverBgFor(isDark);
-  const fgMap = fgFor(isDark);
+  const modeColor = useModeColor();
+  const bgMap = bgFor(modeColor);
+  const hoverBgMap = hoverBgFor(modeColor);
+  const fgMap = fgFor(modeColor);
   const restBg = disabled ? "var(--canop-palette-action-disabledBackground)" : bgMap[variant];
   const { tooltipTitle, tooltipDescribesButton, ariaBusy, spinnerSize, buttonType, handleClick } =
     useIconActionButton({

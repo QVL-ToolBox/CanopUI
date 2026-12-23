@@ -7,6 +7,7 @@ import {
   reducedOverlayMotion,
   type CanopOverlayMotion,
 } from "../../motion/overlayMotion";
+import { focusableThumbnail } from "./lightboxFlight";
 
 interface UseLightboxParams {
   open: boolean;
@@ -15,6 +16,7 @@ interface UseLightboxParams {
   index?: number;
   initialIndex?: number;
   onIndexChange?: (index: number) => void;
+  getThumbnail?: (index: number) => HTMLElement | null;
 }
 
 export type CanopLightboxMotion = CanopOverlayMotion;
@@ -27,7 +29,8 @@ interface UseLightboxResult {
   goPrev: () => void;
   handleKeyDown: (event: KeyboardEvent<HTMLElement>) => void;
   onExitComplete: () => void;
-  surfaceMotion: CanopLightboxMotion;
+  getCurrentThumbnail: () => HTMLElement | null;
+  controlsMotion: CanopLightboxMotion;
   backdropMotion: CanopLightboxMotion;
 }
 
@@ -38,10 +41,10 @@ const enterTransition: Transition = {
   ease: motionEasing.organic,
 };
 
-const scaleMotion: CanopLightboxMotion = {
-  initial: { opacity: 0, scale: 0.96 },
-  animate: { opacity: 1, scale: 1 },
-  exit: { opacity: 0, scale: 0.98, transition: overlayExitTransition },
+const fadeMotion: CanopLightboxMotion = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  exit: { opacity: 0, transition: overlayExitTransition },
   transition: enterTransition,
 };
 
@@ -52,11 +55,13 @@ export function useLightbox({
   index,
   initialIndex = 0,
   onIndexChange,
+  getThumbnail,
 }: UseLightboxParams): UseLightboxResult {
   const reduced = useReducedMotion();
   const [render, setRender] = useState(open);
   const [internalIndex, setInternalIndex] = useState(initialIndex);
   const openRef = useRef(open);
+  const focusTargetRef = useRef<HTMLElement | null>(null);
   const isControlled = index !== undefined;
   const currentIndex = isControlled ? index : internalIndex;
 
@@ -68,9 +73,22 @@ export function useLightbox({
     }
   }, [open, isControlled, initialIndex]);
 
+  const getCurrentThumbnail = useCallback(
+    () => getThumbnail?.(currentIndex) ?? null,
+    [currentIndex, getThumbnail],
+  );
+
   const onExitComplete = useCallback(() => {
-    if (!openRef.current) setRender(false);
-  }, []);
+    if (openRef.current) return;
+    focusTargetRef.current = focusableThumbnail(getCurrentThumbnail());
+    setRender(false);
+  }, [getCurrentThumbnail]);
+
+  useEffect(() => {
+    if (render) return;
+    focusTargetRef.current?.focus();
+    focusTargetRef.current = null;
+  }, [render]);
 
   const setIndex = useCallback(
     (next: number) => {
@@ -100,6 +118,7 @@ export function useLightbox({
         goPrev();
       } else if (event.key === "Escape") {
         event.preventDefault();
+        event.stopPropagation();
         onClose();
       }
     },
@@ -114,7 +133,8 @@ export function useLightbox({
     goPrev,
     handleKeyDown,
     onExitComplete,
-    surfaceMotion: reduced ? reducedOverlayMotion : scaleMotion,
+    getCurrentThumbnail,
+    controlsMotion: reduced ? reducedOverlayMotion : fadeMotion,
     backdropMotion: buildOverlayBackdropMotion(BACKDROP_OPACITY, reduced),
   };
 }

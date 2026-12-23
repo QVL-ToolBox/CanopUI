@@ -123,6 +123,8 @@ const fr = {
       "destructive applique la variante danger ; loading matérialise le traitement asynchrone en cours.",
   },
   props: {
+    holdToConfirm:
+      "Demande un appui maintenu d'une seconde sur le bouton de confirmation, à la souris, au doigt ou au clavier. Relâcher avant la fin annule.",
     open: "Contrôle l'ouverture du dialogue.",
     title: "Titre du dialogue, généralement formulé sous forme de question.",
     message: "Contenu explicatif affiché sous le titre. Masqué si absent.",
@@ -155,6 +157,8 @@ const en: typeof fr = {
       "destructive applies the danger variant; loading reflects the asynchronous processing in progress.",
   },
   props: {
+    holdToConfirm:
+      "Requires a one-second press and hold on the confirm button, with mouse, touch or keyboard. Releasing early cancels.",
     open: "Controls the opening of the dialog.",
     title: "Title of the dialog, usually phrased as a question.",
     message: "Explanatory content displayed below the title. Hidden when absent.",
@@ -232,6 +236,12 @@ export default function ConfirmDialogDoc() {
       type: "() => void",
       required: true,
       description: t.props.onCancel,
+    },
+    {
+      name: "holdToConfirm",
+      type: "boolean",
+      defaultValue: "false",
+      description: t.props.holdToConfirm,
     },
   ];
 

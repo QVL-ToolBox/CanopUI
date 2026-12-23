@@ -1,4 +1,4 @@
-import { useTheme, type PaletteMode } from "@mui/material/styles";
+import { useModeColor, type ModeColor } from "../../theme/useModeColor";
 
 export type CanopStatCardVariant = "stat" | "frosted";
 
@@ -28,14 +28,16 @@ const statInks: Record<Verdict, string> = {
   neutral: SECONDARY_INK,
 };
 
-const frostedInks: Record<PaletteMode, Record<Verdict, string>> = {
-  light: {
-    favorable: "var(--canop-palette-success-dark)",
-    unfavorable: "var(--canop-palette-error-dark)",
-    neutral: SECONDARY_INK,
-  },
-  dark: statInks,
+const frostedLightInks: Record<Verdict, string> = {
+  favorable: "var(--canop-palette-success-dark)",
+  unfavorable: "var(--canop-palette-error-dark)",
+  neutral: SECONDARY_INK,
 };
+
+function frostedInk(verdict: Verdict, modeColor: ModeColor): string {
+  if (verdict === "neutral") return SECONDARY_INK;
+  return modeColor(frostedLightInks[verdict], statInks[verdict]);
+}
 
 function resolveTrend(variation: number): CanopStatCardTrend {
   if (variation > 0) return "up";
@@ -59,15 +61,15 @@ export function useStatCard({
   variant = "stat",
   formatVariation = defaultVariationText,
 }: UseStatCardParams): UseStatCardResult {
-  const mode = useTheme().palette.mode;
+  const modeColor = useModeColor();
   const hasVariation = variation !== undefined;
   const trend = hasVariation ? resolveTrend(variation) : "flat";
-  const inks = variant === "frosted" ? frostedInks[mode] : statInks;
+  const verdict = verdictOf(trend, positiveIsGood);
 
   return {
     hasVariation,
     trend,
-    variationColor: inks[verdictOf(trend, positiveIsGood)],
+    variationColor: variant === "frosted" ? frostedInk(verdict, modeColor) : statInks[verdict],
     variationText: hasVariation ? formatVariation(variation) : "",
   };
 }

@@ -9,6 +9,7 @@ export interface BetaSignupTexts {
   consentMissing: string;
   privacyNote: string;
   privacyLink: string;
+  legalLink: string;
   submit: string;
   sent: string;
 }
@@ -24,6 +25,7 @@ const fr: BetaSignupTexts = {
   privacyNote:
     "L'inscription s'ouvre chez Buttondown, service hébergé aux États-Unis, qui gère ton email pour le compte de CanopUI, uniquement pour ces annonces.",
   privacyLink: "Politique de confidentialité de Buttondown",
+  legalLink: "Informations légales de CanopUI",
   submit: "S'inscrire",
   sent: "Termine ton inscription dans l'onglet ouvert, puis confirme depuis ta boîte mail.",
 };
@@ -39,6 +41,7 @@ const en: BetaSignupTexts = {
   privacyNote:
     "Sign-up opens on Buttondown, a US-hosted service that handles your email on behalf of CanopUI, only for these announcements.",
   privacyLink: "Buttondown privacy policy",
+  legalLink: "CanopUI legal information",
   submit: "Sign up",
   sent: "Finish signing up in the tab that just opened, then confirm from your inbox.",
 };

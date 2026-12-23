@@ -1,4 +1,5 @@
-import type { CSSObject, PaletteMode } from "@mui/material/styles";
+import type { CSSObject } from "@mui/material/styles";
+import type { ModeColor } from "../../theme/useModeColor";
 import { tokens } from "../../tokens";
 import { colorShare } from "../_shared/colorShare";
 import type { CanopPaletteColorName } from "../_shared/paletteColorVar";
@@ -16,27 +17,18 @@ export function frostedBadgeColor(iconColor: CanopIconColor | undefined): CanopP
   return iconColor;
 }
 
-function lightBadgeSx(color: CanopPaletteColorName): CSSObject {
+export function frostedIconBadgeSx(color: CanopPaletteColorName, modeColor: ModeColor): CSSObject {
+  const light = paletteShade(color, "light");
+  const main = paletteShade(color, "main");
+  const from = modeColor(light, colorShare(light, 26));
+  const to = modeColor(main, colorShare(main, 10));
+  const glass = modeColor("transparent", colorShare(GLASS_BASE, 80));
+  const highlight = modeColor(colorShare(WHITE, 60), colorShare(WHITE, 45));
   return {
-    background: `linear-gradient(145deg, ${paletteShade(color, "light")}, ${paletteShade(color, "main")})`,
-    color: paletteShade(color, "contrastText"),
-    boxShadow: `inset 0 0.0625rem 0 ${colorShare(WHITE, 60)}`,
+    background: `linear-gradient(145deg, ${from}, ${to}), ${glass}`,
+    color: modeColor(paletteShade(color, "contrastText"), main),
+    boxShadow: `inset 0 0.0625rem 0 ${highlight}`,
   };
-}
-
-function darkBadgeSx(color: CanopPaletteColorName): CSSObject {
-  return {
-    background: [
-      `linear-gradient(145deg, ${colorShare(paletteShade(color, "light"), 26)}, ${colorShare(paletteShade(color, "main"), 10)})`,
-      colorShare(GLASS_BASE, 80),
-    ].join(", "),
-    color: paletteShade(color, "main"),
-    boxShadow: `inset 0 0.0625rem 0 ${colorShare(WHITE, 45)}`,
-  };
-}
-
-export function frostedIconBadgeSx(color: CanopPaletteColorName, mode: PaletteMode): CSSObject {
-  return mode === "dark" ? darkBadgeSx(color) : lightBadgeSx(color);
 }
 
 export function frostedVariationChipSx(color: string): CSSObject {
