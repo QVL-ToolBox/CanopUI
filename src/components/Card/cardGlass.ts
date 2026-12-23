@@ -1,23 +1,15 @@
 import type { CSSProperties } from "react";
 import { FROSTED_CARD_LIQUID_GLASS } from "../../liquidGlass/frostedCardLiquidGlass";
 import {
-  liquidGlassBackdropFilter,
-  liquidGlassBackground,
-  liquidGlassFallbackBackground,
-} from "../../liquidGlass/liquidGlassSx";
+  FROSTED_GLASS_SURFACE,
+  type CanopGlassSurface,
+} from "../../liquidGlass/frostedGlassSurface";
+import { liquidGlassBackdropFilter } from "../../liquidGlass/liquidGlassSx";
 import { tokens } from "../../tokens";
 
-export interface CardGlass {
-  background: string;
-  backdropFilter: string;
-  opaqueFallback: { background: string } | { backgroundColor: string };
-}
+export type CardGlass = CanopGlassSurface;
 
-export const FROSTED_GLASS: CardGlass = {
-  background: liquidGlassBackground(FROSTED_CARD_LIQUID_GLASS),
-  backdropFilter: liquidGlassBackdropFilter(FROSTED_CARD_LIQUID_GLASS),
-  opaqueFallback: { background: liquidGlassFallbackBackground(FROSTED_CARD_LIQUID_GLASS) },
-};
+export const FROSTED_GLASS: CardGlass = FROSTED_GLASS_SURFACE;
 
 export function frostedRefractionStyle(refractionFilterId?: string): CSSProperties | undefined {
   if (!refractionFilterId) return undefined;

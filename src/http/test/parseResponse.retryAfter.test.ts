@@ -145,8 +145,8 @@ describe("paquet - export public", () => {
     expect(publicApi.CanopApiError).toBe(CanopApiError);
   });
 
-  it("expose la version 2.6.3", () => {
-    expect(publicApi.CANOP_VERSION).toBe("2.6.3");
+  it("expose la version 2.7.0", () => {
+    expect(publicApi.CANOP_VERSION).toBe("2.7.0");
   });
 });
 

@@ -59,6 +59,18 @@ const titleFooterCode = `<PageScaffold
   </PageContent>
 </PageScaffold>`;
 
+const frostedHeaderCode = `<PageScaffold
+  navbarTitle="MonPortail"
+  title="Tableau de bord"
+  headerVariant="frosted"
+  activeHref="/tableau-de-bord"
+  items={items}
+>
+  <PageContent>
+    <Card variant="frosted">Le fond de page reste visible, flouté, sous l'en-tête.</Card>
+  </PageContent>
+</PageScaffold>`;
+
 const mobileHeaderCode = `const [sessionRunning, setSessionRunning] = useState(false);
 
 <PageScaffold
@@ -90,8 +102,15 @@ const fr = {
   sections: {
     basic: "Usage de base",
     titleFooter: "Titre et pied de page",
+    frostedHeader: "En-tête en verre dépoli",
     mobileHeader: "En-tête mobile léger",
     api: "API",
+  },
+  frostedHeader: {
+    title: "headerVariant frosted",
+    description:
+      "L'en-tête prend le verre de la carte frosted : même teinte, même flou, même liseré, et un fond opaque quand le navigateur ne sait pas flouter. Hauteur, marges et contenu ne changent pas. Sur mobile, le verre couvre aussi la zone sûre du haut.",
+    content: "Le fond de page reste visible, flouté, sous l'en-tête.",
   },
   mobileHeader: {
     title: "Nom de l'app, pastilles et navigation masquable",
@@ -115,6 +134,8 @@ const fr = {
   },
   props: {
     subtitle: "Ligne de précision sous le titre de page. Non affichée sur mobile.",
+    headerVariant:
+      "Rendu de l'en-tête : surface (bandeau du thème sur tablette et bureau, sans bandeau sur mobile) ou frosted, le verre de la carte frosted, sur mobile comme sur bureau.",
     headerActions:
       "Actions de l'en-tête de page, dont actionsPlacement décide de la place. Sur mobile, à droite des pastilles headerInfo.",
     headerInfo:
@@ -168,8 +189,15 @@ const en: typeof fr = {
   sections: {
     basic: "Basic usage",
     titleFooter: "Title and footer",
+    frostedHeader: "Frosted glass header",
     mobileHeader: "Light mobile header",
     api: "API",
+  },
+  frostedHeader: {
+    title: "headerVariant frosted",
+    description:
+      "The header takes the frosted card's glass: same tint, same blur, same rim, and an opaque background when the browser cannot blur. Height, margins and content do not change. On mobile, the glass also covers the top safe area.",
+    content: "The page background stays visible, blurred, under the header.",
   },
   mobileHeader: {
     title: "App name, info pills and hideable navigation",
@@ -193,6 +221,8 @@ const en: typeof fr = {
   },
   props: {
     subtitle: "Clarifying line below the page title. Not shown on mobile.",
+    headerVariant:
+      "Header rendering: surface (theme banner on tablet and desktop, no banner on mobile) or frosted, the frosted card's glass, on mobile as on desktop.",
     headerActions:
       "Page header actions, whose position actionsPlacement decides. On mobile, to the right of the headerInfo pills.",
     headerInfo:
@@ -365,6 +395,12 @@ export default function PageScaffoldDoc() {
     { name: "headerActions", type: "ReactNode", description: t.props.headerActions },
     { name: "headerInfo", type: "CanopPageHeaderInfo[]", description: t.props.headerInfo },
     {
+      name: "headerVariant",
+      type: '"surface" | "frosted"',
+      defaultValue: '"surface"',
+      description: t.props.headerVariant,
+    },
+    {
       name: "hideMobileNavigation",
       type: "boolean",
       defaultValue: "false",
@@ -431,6 +467,33 @@ export default function PageScaffoldDoc() {
             >
               <PageContent>
                 <Card>Consultez et déposez vos documents.</Card>
+              </PageContent>
+            </PageScaffold>
+          </DemoScreen>
+        </DemoCard>
+      </DocSection>
+      <DocSection title={t.sections.frostedHeader}>
+        <DemoCard
+          title={t.frostedHeader.title}
+          description={t.frostedHeader.description}
+          code={frostedHeaderCode}
+          align="stretch"
+        >
+          <DemoScreen height={SCREEN_HEIGHT}>
+            <PageScaffold
+              height="100%"
+              mainElement="div"
+              navbarTitle="MonPortail"
+              navbarTitleLevel="text"
+              title="Tableau de bord"
+              titleLevel="text"
+              headerVariant="frosted"
+              activeHref="/tableau-de-bord"
+              items={demoItems}
+              userName="Aurélie Martin"
+            >
+              <PageContent>
+                <Card variant="frosted">{t.frostedHeader.content}</Card>
               </PageContent>
             </PageScaffold>
           </DemoScreen>

@@ -73,9 +73,12 @@ export function liquidGlassBackdropFilter(
     .join(" ");
 }
 
-function rimGradient(strength: number): string {
+const SQUIRCLE_RIM_ANGLE = "135deg";
+const EDGE_RIM_ANGLE = "90deg";
+
+function rimGradient(strength: number, angle = SQUIRCLE_RIM_ANGLE): string {
   return [
-    "linear-gradient(135deg,",
+    `linear-gradient(${angle},`,
     `${share(WHITE, strength * 95)} 0%,`,
     `${share(WHITE, strength * 35)} 28%,`,
     "transparent 52%,",
@@ -111,6 +114,33 @@ export function liquidGlassLayersSx(
       ? {
           "&::before": rimSx(radius, SOFT_RIM_WIDTH, specular * SOFT_RIM_SHARE),
           "&::after": rimSx(radius, CRISP_RIM_WIDTH, specular),
+        }
+      : {}),
+  };
+}
+
+function bottomEdgeRimSx(height: string, strength: number): CSSObject {
+  return {
+    content: '""',
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height,
+    zIndex: -1,
+    pointerEvents: "none",
+    background: rimGradient(strength, EDGE_RIM_ANGLE),
+  };
+}
+
+export function liquidGlassBottomRimSx({ specular }: CanopLiquidGlassParams): CSSObject {
+  return {
+    position: "relative",
+    isolation: "isolate",
+    ...(specular > 0
+      ? {
+          "&::before": bottomEdgeRimSx(SOFT_RIM_WIDTH, specular * SOFT_RIM_SHARE),
+          "&::after": bottomEdgeRimSx(CRISP_RIM_WIDTH, specular),
         }
       : {}),
   };

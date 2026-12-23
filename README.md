@@ -188,6 +188,18 @@ session plein écran et rend sa hauteur au contenu. Tablette et bureau inchangé
 </PageScaffold>
 ```
 
+### En-tête en verre — `headerVariant="frosted"`
+
+`headerVariant` (`"surface"` par défaut, rendu inchangé) passe l'en-tête de `PageScaffold` au verre de la
+carte `frosted`, sur mobile comme sur bureau : mêmes paramètres du moteur (`FROSTED_CARD_LIQUID_GLASS`),
+liseré spéculaire en bas, fond opaque sans `backdrop-filter`. Hauteur et marges identiques (2026-12-23, #413).
+
+```tsx
+<PageScaffold navbarTitle="Roadeo" headerVariant="frosted" items={tabs}>
+  {children}
+</PageScaffold>
+```
+
 ### Focus — pas de style propre, le survol au clavier
 
 Les composants n'ont aucun style de focus : un clic ne laisse ni anneau ni halo. Au clavier,

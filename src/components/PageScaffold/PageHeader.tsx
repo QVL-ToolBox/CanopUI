@@ -6,6 +6,11 @@ import { avoidPageTopRight } from "../_shared/pageTopRightInset";
 import { titleTag, type CanopTitleLevel } from "../_shared/titleLevel";
 import { PageHeaderInfoList } from "./PageHeaderInfoList";
 import { hasPageHeaderInfo, type CanopPageHeaderInfo } from "./pageHeaderInfo";
+import {
+  DEFAULT_PAGE_HEADER_VARIANT,
+  pageHeaderBarSurfaceSx,
+  type CanopPageHeaderVariant,
+} from "./pageHeaderVariant";
 
 const { app } = tokens.typography;
 
@@ -19,6 +24,7 @@ export interface CanopPageHeaderProps {
   actions?: ReactNode;
   info?: CanopPageHeaderInfo[];
   compact?: boolean;
+  variant?: CanopPageHeaderVariant;
 }
 
 export function PageHeader({
@@ -29,6 +35,7 @@ export function PageHeader({
   actions,
   info,
   compact = false,
+  variant = DEFAULT_PAGE_HEADER_VARIANT,
 }: CanopPageHeaderProps) {
   const infoList = hasPageHeaderInfo(info) ? info : undefined;
   if (!title && !context && !subtitle && !actions && !infoList) return null;
@@ -42,7 +49,6 @@ export function PageHeader({
         justifyContent: "space-between",
         alignItems: { xs: "flex-start", sm: "center" },
         flexShrink: 0,
-        bgcolor: "background.paper",
         color: "text.primary",
         paddingLeft: GUTTER,
         paddingRight: {
@@ -50,7 +56,7 @@ export function PageHeader({
           md: avoidPageTopRight(GUTTER.md),
         },
         paddingY: { xs: "1rem", md: "1.5rem" },
-        boxShadow: "var(--canop-shadow-e2)",
+        ...pageHeaderBarSurfaceSx[variant],
       }}
     >
       <Stack

@@ -4,6 +4,17 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/) et le versioni
 
 ## [Non publié]
 
+## [2.7.0] - 2026-12-23
+
+### Ajouté
+
+- **`PageScaffold` : prop `headerVariant` (#413).** `"surface"` par défaut, rendu strictement inchangé (bandeau `background.paper` ombré sur tablette et bureau, ligne sans bandeau sur mobile). `"frosted"` pose sur l'en-tête, en mobile comme en bureau, le verre de la carte `frosted`, calculé par le même moteur et les mêmes paramètres (`FROSTED_CARD_LIQUID_GLASS`) : teinte, flou et saturation en `backdrop-filter`, fond opaque `surface.base` teinté quand le navigateur ne gère pas `backdrop-filter`, liseré spéculaire du moteur posé sur le bord bas, sans ombre portée. Pas de découpe squircle, de réfraction SVG ni d'ombre interne sur cette barre rectangulaire pleine largeur. Hauteur, marges, contenu et focus inchangés ; sur mobile, le verre couvre aussi la zone sûre du haut. Type `CanopPageHeaderVariant` exporté.
+- **Vitrine : démo « En-tête en verre dépoli »** et ligne `headerVariant` dans la table des props de `PageScaffold`.
+
+### Modifié
+
+- **Moteur de verre :** le fond, le flou et le repli opaque de la carte `frosted` sont désormais définis une seule fois dans `liquidGlass` et partagés par `Card` et l'en-tête ; le liseré spéculaire accepte un bord droit en plus du contour squircle. Rendu de `Card` inchangé.
+
 ## [2.6.3] - 2026-12-18
 
 ### Corrigé

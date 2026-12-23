@@ -17,11 +17,17 @@ import { PageBackdrop, type CanopPageBackground } from "./PageBackdrop";
 import { PageHeader } from "./PageHeader";
 import { PageHeaderLight } from "./PageHeaderLight";
 import type { CanopPageHeaderInfo } from "./pageHeaderInfo";
+import { DEFAULT_PAGE_HEADER_VARIANT, type CanopPageHeaderVariant } from "./pageHeaderVariant";
 import { PageSeasonalBackdrop } from "./PageSeasonalBackdrop";
 import { RouteBoundary } from "./RouteBoundary";
 import { usePageScaffold, type CanopActionsPlacement } from "./usePageScaffold";
 
-export type { CanopPageBackground, CanopActionsPlacement, CanopPageHeaderInfo };
+export type {
+  CanopPageBackground,
+  CanopActionsPlacement,
+  CanopPageHeaderInfo,
+  CanopPageHeaderVariant,
+};
 
 export interface CanopPageScaffoldProps {
   title?: string;
@@ -29,6 +35,7 @@ export interface CanopPageScaffoldProps {
   subtitle?: string;
   headerActions?: ReactNode;
   headerInfo?: CanopPageHeaderInfo[];
+  headerVariant?: CanopPageHeaderVariant;
   hideMobileNavigation?: boolean;
   navbarTitle?: string;
   navbarTitleLevel?: CanopNavbarTitleLevel;
@@ -81,6 +88,7 @@ export function PageScaffold({
   subtitle,
   headerActions,
   headerInfo,
+  headerVariant = DEFAULT_PAGE_HEADER_VARIANT,
   hideMobileNavigation = false,
   navbarTitle,
   navbarTitleLevel,
@@ -172,6 +180,7 @@ export function PageScaffold({
                 hiddenTitle={lightHeader.hiddenTitle}
                 info={headerInfo}
                 actions={inlineActions}
+                variant={headerVariant}
               />
             ) : (
               <PageHeader
@@ -182,6 +191,7 @@ export function PageScaffold({
                 actions={inlineActions}
                 info={headerInfo}
                 compact={isMobile}
+                variant={headerVariant}
               />
             )}
           </motion.div>

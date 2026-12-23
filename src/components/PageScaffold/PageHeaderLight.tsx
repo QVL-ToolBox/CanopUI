@@ -14,13 +14,25 @@ import { PageHeaderBrand } from "./PageHeaderBrand";
 import { PageHeaderInfoList } from "./PageHeaderInfoList";
 import type { PageHeaderBrandContent } from "./pageHeaderBrandContent";
 import { hasPageHeaderInfo, type CanopPageHeaderInfo } from "./pageHeaderInfo";
+import {
+  DEFAULT_PAGE_HEADER_VARIANT,
+  pageHeaderLightSurfaceSx,
+  type CanopPageHeaderVariant,
+} from "./pageHeaderVariant";
 
 export interface PageHeaderLightProps extends PageHeaderBrandContent {
   info?: CanopPageHeaderInfo[];
   actions?: ReactNode;
+  variant?: CanopPageHeaderVariant;
 }
 
-export function PageHeaderLight({ brand, hiddenTitle, info, actions }: PageHeaderLightProps) {
+export function PageHeaderLight({
+  brand,
+  hiddenTitle,
+  info,
+  actions,
+  variant = DEFAULT_PAGE_HEADER_VARIANT,
+}: PageHeaderLightProps) {
   const infoList = hasPageHeaderInfo(info) ? info : undefined;
   if (!brand && !infoList && !actions) return null;
 
@@ -39,6 +51,7 @@ export function PageHeaderLight({ brand, hiddenTitle, info, actions }: PageHeade
         paddingLeft: `calc(${SAFE_AREA_LEFT} + ${NAVBAR_MOBILE_EDGE})`,
         paddingRight: avoidPageTopRight(NAVBAR_MOBILE_EDGE),
         color: "text.primary",
+        ...pageHeaderLightSurfaceSx[variant],
       }}
     >
       {brand ? <PageHeaderBrand brand={brand} /> : null}

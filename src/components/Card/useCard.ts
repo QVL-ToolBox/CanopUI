@@ -9,6 +9,7 @@ import {
   frostedRefractionStyle,
   type CardGlass,
 } from "./cardGlass";
+import { WITHOUT_BACKDROP_FILTER_SUPPORT } from "../../liquidGlass/frostedGlassSurface";
 import { CARD_TRANSFORM_TRANSITION } from "./cardTransitions";
 import { useCardClick, type CardActionsIsolationProps } from "./useCardClick";
 import { useCardLiquidGlass, type CardLiquidGlass } from "./useCardLiquidGlass";
@@ -108,9 +109,6 @@ const statBackground =
 
 const OPAQUE_SURFACE_OPACITY = "100%";
 const NO_SURFACE_BLUR = "none";
-
-const WITHOUT_STANDARD_OR_PREFIXED_BACKDROP_FILTER =
-  "@supports not ((backdrop-filter: blur(0.0625rem)) or (-webkit-backdrop-filter: blur(0.0625rem)))";
 
 const BLUR_CLIPPED_TO_SQUIRCLE = { clipPath: `var(${SQUIRCLE_CLIP_VAR})` };
 
@@ -240,7 +238,7 @@ export function useCard({
     minWidth: 0,
     backdropFilter: glass.backdropFilter,
     WebkitBackdropFilter: glass.backdropFilter,
-    [WITHOUT_STANDARD_OR_PREFIXED_BACKDROP_FILTER]: { "&::before": glass.opaqueFallback },
+    [WITHOUT_BACKDROP_FILTER_SUPPORT]: { "&::before": glass.opaqueFallback },
     overflow: "visible",
     ...(isLink ? BLOCK_LINK : {}),
     ...(fill ? { display: "flex", flexDirection: "column", flex: 1, minHeight: 0 } : {}),
