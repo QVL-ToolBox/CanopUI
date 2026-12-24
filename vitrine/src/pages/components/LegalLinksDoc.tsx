@@ -32,7 +32,7 @@ const LARGEUR_ETROITE = "14rem";
 
 const fr = {
   intro:
-    "Le pied de page légal commun : CGU, mentions légales, confidentialité et cookies, servis par le portail d'authentification. Les chemins de ces pages sont exportés sous LEGAL_PATHS. À passer en footer de PageScaffold : il s'affiche en bas de page sur tablette et bureau, dans le menu des paramètres sur mobile.",
+    "Le pied de page légal commun : CGU, mentions légales, confidentialité et cookies, servis par le portail d'authentification. Les chemins de ces pages sont exportés sous LEGAL_PATHS. À passer en footer de PageScaffold : il s'affiche en fin de page sur tablette et bureau. Sur mobile, il se réduit à un bouton « i » vers une page de choix, en fin de page et dans le menu des paramètres.",
   sections: {
     base: "Utilisation",
     direction: "En colonne",
@@ -71,6 +71,8 @@ const fr = {
       "Libellé du lien vers les CGU. Sans lui, le libellé traduit. Avec authPortalUrl seulement.",
     noticeLabel:
       "Libellé du lien vers les mentions légales. Sans lui, le libellé traduit. Avec authPortalUrl seulement.",
+    infoHref:
+      "Page où mène le bouton « i » sur mobile. Par défaut, la page de choix du portail, ou le lien s'il est seul et sans renderLink.",
     ariaLabel: "Nom accessible de la navigation légale.",
     renderLink: "Rend chaque lien à votre façon, par exemple avec le lien de votre routeur.",
   },
@@ -78,7 +80,7 @@ const fr = {
 
 const en: typeof fr = {
   intro:
-    "The shared legal footer: terms, legal notice, privacy and cookies, served by the authentication portal. The paths of these pages are exported as LEGAL_PATHS. Pass it as the PageScaffold footer: it shows at the bottom of the page on tablet and desktop, in the settings menu on mobile.",
+    "The shared legal footer: terms, legal notice, privacy and cookies, served by the authentication portal. The paths of these pages are exported as LEGAL_PATHS. Pass it as the PageScaffold footer: it shows at the end of the page on tablet and desktop. On mobile, it shrinks to an “i” button leading to a choice page, at the end of the page and in the settings menu.",
   sections: {
     base: "Usage",
     direction: "Stacked",
@@ -116,6 +118,8 @@ const en: typeof fr = {
     cguLabel: "Label of the terms link. Without it, the translated label. With authPortalUrl only.",
     noticeLabel:
       "Label of the legal notice link. Without it, the translated label. With authPortalUrl only.",
+    infoHref:
+      "Page the “i” button leads to on mobile. Defaults to the portal choice page, or the link when there is only one and no renderLink.",
     ariaLabel: "Accessible name of the legal navigation.",
     renderLink: "Renders each link your way, for instance with your router's link.",
   },
@@ -138,6 +142,7 @@ export default function LegalLinksDoc() {
     },
     { name: "cguLabel", type: "string", description: t.props.cguLabel },
     { name: "noticeLabel", type: "string", description: t.props.noticeLabel },
+    { name: "infoHref", type: "string", description: t.props.infoHref },
     { name: "ariaLabel", type: "string", description: t.props.ariaLabel },
     {
       name: "renderLink",

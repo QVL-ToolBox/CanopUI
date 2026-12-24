@@ -7,8 +7,11 @@ import { Heading } from "../Heading";
 import { SkeletonScope } from "../Skeleton/SkeletonScope";
 import { Stack } from "../Stack";
 import { tokens } from "../../tokens";
+import { PageFooter } from "../_shared/PageFooter";
+import { PageFooterContext, useClaimedPageFooter } from "../_shared/pageFooterSlot";
 import { keepAbovePageBottom } from "../_shared/pageBottomInset";
 import { pageGutters } from "../_shared/pageGutters";
+import { useNavbarMode } from "../Navbar/useNavbarMode";
 import { usePageContent, type CanopPageContentMaxWidth } from "./usePageContent";
 
 export type { CanopPageContentMaxWidth } from "./usePageContent";
@@ -30,6 +33,20 @@ export interface CanopPageContentProps {
   children: ReactNode;
 }
 
+const footerBleedSx = {
+  flexShrink: 0,
+  marginTop: tokens.spacing.xl,
+  marginX: Object.fromEntries(
+    Object.entries(pageGutters).map(([breakpoint, gutter]) => [breakpoint, `-${gutter}`]),
+  ),
+} as const;
+
+const compactFooterSx = {
+  flexShrink: 0,
+  marginTop: tokens.spacing.md,
+  paddingBottom: `calc(${keepAbovePageBottom()} + ${tokens.spacing.sm})`,
+} as const;
+
 export function PageContent({
   title,
   footer,
@@ -47,11 +64,16 @@ export function PageContent({
     scrollKey,
   });
 
+  const pageFooter = useClaimedPageFooter(!fillHeight && !hugContent);
+  const footerCompact = useNavbarMode() === "mobile";
+  const bottomGap = pageFooter ? 0 : keepAbovePageBottom();
+
   const columnStyle: CSSProperties = {
     width: "100%",
     maxWidth: contentMaxWidth,
     marginInline: "auto",
-    paddingBottom: keepAbovePageBottom(),
+    paddingBottom: bottomGap,
+    ...(pageFooter ? { flex: "1 0 auto" } : {}),
     textAlign: align === "center" ? "center" : "left",
     ...(fillHeight && !hugContent
       ? { flex: 1, minHeight: 0, display: "flex", flexDirection: "column" }
@@ -81,6 +103,9 @@ export function PageContent({
           : fillHeight
             ? { overflow: "hidden" }
             : { overflowY: "auto", ...smoothScrollSx, ...pageScrollbarSx() },
+        pageFooter
+          ? { display: "flex", flexDirection: "column", paddingBottom: { xs: 0, md: 0 } }
+          : {},
       ]}
     >
       <motion.div
@@ -96,11 +121,16 @@ export function PageContent({
         ) : null}
         <Stack gap="md" fill={fillHeight}>
           <SkeletonScope surface="page" enabled={skeleton}>
-            {children}
+            <PageFooterContext.Provider value={null}>{children}</PageFooterContext.Provider>
           </SkeletonScope>
         </Stack>
         {footer}
       </motion.div>
+      {pageFooter ? (
+        <Box sx={footerCompact ? compactFooterSx : footerBleedSx}>
+          <PageFooter compact={footerCompact}>{pageFooter}</PageFooter>
+        </Box>
+      ) : null}
     </Box>
   );
 }

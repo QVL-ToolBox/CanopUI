@@ -5,6 +5,7 @@ import { useTranslation } from "../../i18n";
 import { hoverOrKeyboardFocus } from "../../interaction";
 import { squircleSurface } from "../../squircle";
 import { tokens } from "../../tokens";
+import { LegalLinksDisplayContext } from "../LegalLinks/legalLinksDisplay";
 import { Icon } from "../Icon";
 import { NavbarDivider } from "../Navbar/NavbarDivider";
 import { navbarHoverSx } from "../Navbar/navbarInteraction";
@@ -59,7 +60,9 @@ export function SettingsMenuFooter({
       <NavbarDivider />
       {footer ? (
         <Stack direction="row" spacing={tokens.spacing.xs} useFlexGap sx={footerContentSx}>
-          {footer}
+          <LegalLinksDisplayContext.Provider value="menuButton">
+            {footer}
+          </LegalLinksDisplayContext.Provider>
         </Stack>
       ) : null}
       {showLinks ? (

@@ -10,6 +10,8 @@ interface LegalLinksCommonProps {
   direction?: CanopStackDirection;
   ariaLabel?: string;
   renderLink?: (href: string, label: string) => ReactNode;
+  /** Page où mène le bouton « i » sur mobile. Par défaut, la page de choix du portail, ou le lien s'il est seul et sans `renderLink`. */
+  infoHref?: string;
 }
 
 interface LegalLinksFromPortal extends LegalLinksCommonProps {

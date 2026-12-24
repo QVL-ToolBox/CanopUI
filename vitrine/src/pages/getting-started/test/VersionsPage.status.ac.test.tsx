@@ -6,6 +6,7 @@ import { VersionsPage } from "../VersionsPage";
 
 const RENDU_LENT = 20_000;
 const VERSIONS_ANTERIEURES = [
+  "3.0.0",
   "2.7.0",
   "2.6.3",
   "2.6.2",
@@ -54,10 +55,10 @@ function precede(avant: Element, apres: Element) {
 
 describe("page Versions de la vitrine", () => {
   it(
-    "marque 3.0.0 comme la version en production",
+    "marque 3.1.0 comme la version en production",
     () => {
       monte(<VersionsPage />);
-      expect(within(carteDeVersion("3.0.0")).getByText("En production")).not.toBeNull();
+      expect(within(carteDeVersion("3.1.0")).getByText("En production")).not.toBeNull();
     },
     RENDU_LENT,
   );
@@ -84,11 +85,11 @@ describe("page Versions de la vitrine", () => {
   );
 
   it(
-    "annonce 3.0.0 comme la version publiée",
+    "annonce 3.1.0 comme la version publiée",
     () => {
       monte(<VersionsPage />);
-      expect(screen.getAllByText("3.0.0").length).toBeGreaterThan(0);
-      expect(screen.getByText(/3\.0\.0 publiée le/)).not.toBeNull();
+      expect(screen.getAllByText("3.1.0").length).toBeGreaterThan(0);
+      expect(screen.getByText(/3\.1\.0 publiée le/)).not.toBeNull();
     },
     RENDU_LENT,
   );

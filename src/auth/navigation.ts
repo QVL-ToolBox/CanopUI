@@ -30,6 +30,7 @@ export function buildLoginUrl({
 
 /** Chemins des pages légales sur le portail d'authentification. */
 export const LEGAL_PATHS = {
+  info: "/informations-legales",
   cgu: "/cgu",
   notice: "/mentions-legales",
   privacy: "/confidentialite",

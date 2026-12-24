@@ -1,9 +1,11 @@
-import { Fragment } from "react";
+import { Fragment, useContext } from "react";
 import { useTranslation } from "../../i18n";
 import { Link } from "../Link";
 import { Stack } from "../Stack";
+import { LegalInfoButton } from "./LegalInfoButton";
+import { LegalLinksDisplayContext } from "./legalLinksDisplay";
 import type { CanopLegalLinksProps } from "./legalLinksTypes";
-import { useLegalLinks } from "./useLegalLinks";
+import { legalInfoHref, useLegalLinks } from "./useLegalLinks";
 
 export const LEGAL_NOTICE_ANCHOR = "mentions-legales";
 
@@ -11,6 +13,12 @@ export function LegalLinks(props: CanopLegalLinksProps) {
   const { direction = "row", ariaLabel, renderLink } = props;
   const { t } = useTranslation();
   const links = useLegalLinks(props);
+  const display = useContext(LegalLinksDisplayContext);
+  const infoHref = legalInfoHref(props);
+
+  if (display !== "links" && infoHref !== undefined) {
+    return <LegalInfoButton href={infoHref} raised={display === "pageButton"} />;
+  }
 
   return (
     <Stack

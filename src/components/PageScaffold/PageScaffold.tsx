@@ -1,7 +1,8 @@
 import Box from "@mui/material/Box";
 import { motion } from "framer-motion";
-import type { CSSProperties, ReactNode } from "react";
+import { useMemo, type CSSProperties, type ReactNode } from "react";
 import { useTranslation } from "../../i18n";
+import { LegalLinksDisplayContext } from "../LegalLinks/legalLinksDisplay";
 import { Link } from "../Link";
 import {
   Navbar,
@@ -11,6 +12,8 @@ import {
 } from "../Navbar";
 import type { CanopBackgroundTone } from "../_shared/backgroundTone";
 import type { CanopMainElement } from "../_shared/mainElement";
+import { PageFooter } from "../_shared/PageFooter";
+import { PageFooterContext, usePageFooterSlot } from "../_shared/pageFooterSlot";
 import { bleedThroughPageBottom } from "../_shared/pageBottomInset";
 import type { CanopTitleLevel } from "../_shared/titleLevel";
 import { PageBackdrop, type CanopPageBackground } from "./PageBackdrop";
@@ -59,8 +62,6 @@ export interface CanopPageScaffoldProps {
   skeleton?: boolean;
   children: ReactNode;
 }
-
-const footerPaddingX = { xs: "0.75rem", md: "2.5rem" };
 
 const foregroundStyle: CSSProperties = {
   position: "relative",
@@ -134,6 +135,27 @@ export function PageScaffold({
     backgroundAnimated,
   });
   const { t } = useTranslation();
+  const pageFooter = useMemo(() => {
+    if (!footerOnPage) {
+      return footer && mobileFooterPlacement === "settings" ? (
+        <LegalLinksDisplayContext.Provider value="pageButton">
+          {footer}
+        </LegalLinksDisplayContext.Provider>
+      ) : undefined;
+    }
+    if (!footer && !supportHref) return undefined;
+    return (
+      <>
+        {footer}
+        {supportHref ? (
+          <Link href={supportHref} size="small">
+            {t("canop.navbar.reportBug")}
+          </Link>
+        ) : null}
+      </>
+    );
+  }, [footer, footerOnPage, mobileFooterPlacement, supportHref, t]);
+  const { slot, claimedByPage } = usePageFooterSlot(pageFooter);
 
   return (
     <Navbar
@@ -197,31 +219,12 @@ export function PageScaffold({
             )}
           </motion.div>
           <motion.div variants={enter.item.variants} style={contentItemStyle}>
-            <RouteBoundary enabled={skeleton}>{children}</RouteBoundary>
+            <PageFooterContext.Provider value={slot}>
+              <RouteBoundary enabled={skeleton}>{children}</RouteBoundary>
+            </PageFooterContext.Provider>
           </motion.div>
-          {footerOnPage && (footer || supportHref) ? (
-            <Box
-              component="footer"
-              sx={{
-                flexShrink: 0,
-                paddingX: footerPaddingX,
-                paddingTop: "0.75rem",
-                paddingBottom: "1rem",
-                display: "flex",
-                flexWrap: "wrap",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "1rem",
-                color: "text.secondary",
-              }}
-            >
-              {footer}
-              {supportHref ? (
-                <Link href={supportHref} size="small" color="muted">
-                  {t("canop.navbar.reportBug")}
-                </Link>
-              ) : null}
-            </Box>
+          {footerOnPage && pageFooter && !claimedByPage ? (
+            <PageFooter compact={false}>{pageFooter}</PageFooter>
           ) : null}
         </motion.div>
       </Box>

@@ -129,7 +129,7 @@ const fr = {
     titleFooter: {
       title: "title et footer",
       description:
-        "title alimente l'en-tête de la zone de contenu, footer un pied de page centré en bas d'écran.",
+        "title alimente l'en-tête de la zone de contenu, footer un pied de page centré en fin de page.",
     },
   },
   props: {
@@ -165,11 +165,12 @@ const fr = {
     userName: "Nom de l'utilisateur affiché dans la navigation.",
     onLogout: "Handler appelé lors de la déconnexion.",
     footer:
-      "Pied de page affiché en bas de l'écran sur tablette et bureau, dans le menu des paramètres sur mobile.",
+      "Pied de page affiché en fin de page, à la suite du contenu. Sur mobile, il est aussi dans le menu des paramètres.",
     settingsFooter:
       "Contenu affiché en pied du menu des paramètres sur mobile, transmis au SettingsMenu ; il remplace le footer qu'y bascule mobileFooterPlacement settings.",
     sidebarWidget: "Widget libre inséré dans la barre latérale de navigation.",
-    infoHref: "Lien d'information exposé dans la navigation.",
+    infoHref:
+      "Lien d'information exposé dans la navigation. Inutile avec un LegalLinks en footer, qui a déjà son bouton « i » sur mobile.",
     supportHref:
       "Lien vers la page de signalement de bug. Ajouté à la suite du footer sur grand écran, basculé dans la barre de réglages en mobile.",
     mobileFooterPlacement:
@@ -217,7 +218,7 @@ const en: typeof fr = {
     titleFooter: {
       title: "title and footer",
       description:
-        "title feeds the content area header, footer a centered footer at the bottom of the screen.",
+        "title feeds the content area header, footer a centered footer at the end of the page.",
     },
   },
   props: {
@@ -253,11 +254,12 @@ const en: typeof fr = {
     userName: "User name shown in the navigation.",
     onLogout: "Handler called on logout.",
     footer:
-      "Footer shown at the bottom of the screen on tablet and desktop, in the settings menu on mobile.",
+      "Footer shown at the end of the page, after the content. On mobile, it is also in the settings menu.",
     settingsFooter:
       "Content shown at the foot of the settings menu on mobile, passed on to the SettingsMenu; it replaces the footer that mobileFooterPlacement settings moves there.",
     sidebarWidget: "Free-form widget inserted into the navigation sidebar.",
-    infoHref: "Information link exposed in the navigation.",
+    infoHref:
+      "Information link exposed in the navigation. Not needed with a LegalLinks footer, which already has its “i” button on mobile.",
     supportHref:
       "Link to the bug report page. Appended after the footer on wide screens, moved into the settings bar on mobile.",
     mobileFooterPlacement:

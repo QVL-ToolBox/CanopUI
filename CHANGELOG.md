@@ -2,6 +2,17 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/) et le versioning [semver](https://semver.org/lang/fr/). Seules les versions de `canopui` à partir de la 0.0.0 sont listées ici (taguées `v3.0.0` à `v3.1.1` à l'époque) ; les versions plus anciennes n'y figurent plus.
 
+## [3.1.0] - 2026-12-24
+
+### Ajouté
+
+- **`LegalLinks` : bouton « i » sur mobile (#436).** Dans le footer d'un `PageScaffold` et dans le menu des paramètres, les liens se réduisent à un bouton « i », nommé « Informations légales » pour les lecteurs d'écran. Il mène à `/informations-legales` sur le portail d'authentification, page servie à partir de `@canop/auth-portals` 0.9.0, ou à `infoHref`. En mode `links` sans `infoHref`, un lien seul et sans `renderLink` est ouvert directement, les autres listes restent affichées. Ne pas l'associer à la prop `infoHref` du scaffold, qui ajouterait un second « i ».
+- **`LEGAL_PATHS.info` (#436)** : chemin de la page de choix, `/informations-legales`.
+
+### Modifié
+
+- **`PageScaffold` : footer en fin de page (#436).** Il défile avec le `PageContent` au lieu de rester collé en bas de l'écran, et touche le bas quand la page est courte. Il apparaît aussi en fin de page sur mobile, sauf avec `mobileFooterPlacement="floating"`. Une page sans `PageContent` défilant (`fillHeight`, `hugContent`) garde l'ancien emplacement : bas de l'écran sur ordinateur, menu des paramètres seul sur mobile. Liens dans la couleur du texte.
+
 ## [3.0.0] - 2026-12-23
 
 Version majeure : la palette du thème ne suit plus le mode, voir la rupture dans « Modifié » et le guide [`docs/MIGRATION-3.0.md`](docs/MIGRATION-3.0.md).

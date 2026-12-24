@@ -2,6 +2,14 @@ import { LEGAL_PATHS } from "../../auth/navigation";
 import { useTranslation } from "../../i18n";
 import type { CanopLegalLink, CanopLegalLinksProps } from "./legalLinksTypes";
 
+export function legalInfoHref(props: CanopLegalLinksProps): string | undefined {
+  if (props.infoHref !== undefined) return props.infoHref;
+  if (props.authPortalUrl !== undefined) {
+    return new URL(LEGAL_PATHS.info, props.authPortalUrl).toString();
+  }
+  return props.links.length === 1 && !props.renderLink ? props.links[0]?.href : undefined;
+}
+
 export function useLegalLinks(props: CanopLegalLinksProps): readonly CanopLegalLink[] {
   const { t } = useTranslation();
 

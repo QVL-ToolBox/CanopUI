@@ -1,6 +1,13 @@
 {
-  "editor": { "name": "À COMPLÉTER", "address": "À COMPLÉTER" },
-  "contact": { "email": "À COMPLÉTER" },
-  "publicationDirector": "À COMPLÉTER",
-  "host": { "name": "À COMPLÉTER", "address": "À COMPLÉTER", "contact": "À COMPLÉTER" }
+  "editor": {
+    "name": "Martin Queval",
+    "address": "6 rue Alexandra David-Néel, 76000 Rouen, France"
+  },
+  "contact": { "email": "martin.queval04@gmail.com" },
+  "publicationDirector": "Martin Queval",
+  "host": {
+    "name": "Martin Queval",
+    "address": "6 rue Alexandra David-Néel, 76000 Rouen, France",
+    "contact": "martin.queval04@gmail.com"
+  }
 }
